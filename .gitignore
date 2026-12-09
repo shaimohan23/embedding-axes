@@ -1,0 +1,21 @@
+# Downloaded embeddings and other local caches. Large, and under upstream licenses.
+data/*
+!data/.gitkeep
+*.partial
+
+# Generated experiment outputs. Do not commit these as if they were findings.
+results/*
+!results/.gitkeep
+
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/

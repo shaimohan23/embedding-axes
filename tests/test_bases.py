@@ -1,0 +1,70 @@
+"""Synthetic tests for rotations and basis wrappers."""
+
+import py_compile
+from pathlib import Path
+
+import numpy as np
+
+from embaxes.bases import fit_ica, fit_sparse_dictionary, pca_varimax, varimax, varimax_criterion
+from embaxes.validate import match_components
+
+
+def test_first_script_parses():
+    script = Path(__file__).resolve().parents[1] / "scripts" / "01_glove_ica_topwords.py"
+    py_compile.compile(str(script), doraise=True)
+
+
+def test_varimax_recovers_rotated_sparse_loadings():
+    rng = np.random.default_rng(0)
+    n_variables, n_factors = 40, 4
+    block = n_variables // n_factors
+    sparse = np.zeros((n_variables, n_factors))
+    for factor in range(n_factors):
+        sparse[factor * block : (factor + 1) * block, factor] = rng.uniform(1.0, 2.0, size=block)
+    orthogonal, _ = np.linalg.qr(rng.normal(size=(n_factors, n_factors)))
+    scrambled = sparse @ orthogonal
+
+    recovered, rotation = varimax(scrambled, max_iter=200)
+    assert rotation.shape == (n_factors, n_factors)
+    assert np.allclose(rotation.T @ rotation, np.eye(n_factors), atol=1e-6)
+    assert varimax_criterion(recovered) >= varimax_criterion(scrambled) - 1e-6
+
+    match = match_components(sparse.T, recovered.T)
+    assert match.mean_abs_cosine > 0.99
+
+
+def test_varimax_single_factor_is_unchanged():
+    loadings = np.array([[1.0], [2.0], [0.0], [-1.0]])
+    rotated, rotation = varimax(loadings)
+    assert np.allclose(rotated, loadings)
+    assert np.allclose(rotation, [[1.0]])
+
+
+def test_pca_varimax_shapes_and_orthogonal_rotation():
+    rng = np.random.default_rng(0)
+    matrix = rng.normal(size=(40, 8))
+    components, scores, rotation, _model = pca_varimax(matrix, n_components=3, random_state=0)
+    assert components.shape == (3, 8)
+    assert scores.shape == (40, 3)
+    assert rotation.shape == (3, 3)
+    assert np.allclose(rotation.T @ rotation, np.eye(3), atol=1e-6)
+
+
+def test_fit_ica_shapes():
+    rng = np.random.default_rng(0)
+    sources = rng.laplace(size=(300, 3))
+    mixing = rng.normal(size=(3, 5))
+    observed = sources @ mixing
+    fitted, model = fit_ica(observed, n_components=3, random_state=0, max_iter=200)
+    assert fitted.shape == (300, 3)
+    assert model.components_.shape[0] == 3
+
+
+def test_sparse_dictionary_shapes():
+    rng = np.random.default_rng(0)
+    matrix = rng.normal(size=(60, 5))
+    components, codes, _model = fit_sparse_dictionary(
+        matrix, n_components=3, random_state=0, max_iter=3
+    )
+    assert components.shape == (3, 5)
+    assert codes.shape == (60, 3)
