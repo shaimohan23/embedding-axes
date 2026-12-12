@@ -255,7 +255,8 @@ def _write_naming_words(path: Path, basis: str, word_lists, zipf_min, n_words, a
 def _version(package: str) -> str:
     import importlib.metadata as metadata
 
-    return metadata.version(package)
+    names = {"sklearn": "scikit-learn"}
+    return metadata.version(names.get(package, package))
 
 
 if __name__ == "__main__":

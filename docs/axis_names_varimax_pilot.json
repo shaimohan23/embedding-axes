@@ -1,0 +1,1514 @@
+{
+  "basis": "varimax-pca",
+  "author": "agent",
+  "written_before_scoring": true,
+  "note": "Pilot names were written by the coding agent from the naming-split positive top-20 words only, before any held-out scoring. No LLM API was called. Axes without a coherent theme are labeled unclear.",
+  "naming_words_sha256": "826c1fc15af0cda8caeb81b2a4a173b59dce2b6f4765e3e934c6469790620624",
+  "zipf_min": 3.25,
+  "n_words": 34823,
+  "split_seed": 0,
+  "k": 20,
+  "n_unclear": 270,
+  "axes": [
+    {
+      "index": 0,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 1,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 2,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 3,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 4,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 5,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 6,
+      "label": "sports victories",
+      "description": "Words for scoring, winning, and championship games."
+    },
+    {
+      "index": 7,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 8,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 9,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 10,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 11,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 12,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 13,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 14,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 15,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 16,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 17,
+      "label": "tech companies and filings",
+      "description": "Words for technology firms, securities filings, and software."
+    },
+    {
+      "index": 18,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 19,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 20,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 21,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 22,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 23,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 24,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 25,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 26,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 27,
+      "label": "European football clubs",
+      "description": "Names of European soccer clubs and cities."
+    },
+    {
+      "index": 28,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 29,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 30,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 31,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 32,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 33,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 34,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 35,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 36,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 37,
+      "label": "sports and entertainment coverage",
+      "description": "Words for sports leagues and entertainment news."
+    },
+    {
+      "index": 38,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 39,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 40,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 41,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 42,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 43,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 44,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 45,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 46,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 47,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 48,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 49,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 50,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 51,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 52,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 53,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 54,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 55,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 56,
+      "label": "Middle Eastern politics",
+      "description": "Arabic names and words for Iraqi and Syrian politics."
+    },
+    {
+      "index": 57,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 58,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 59,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 60,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 61,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 62,
+      "label": "legal proceedings",
+      "description": "Words for judges, deportation, extradition, and convictions."
+    },
+    {
+      "index": 63,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 64,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 65,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 66,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 67,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 68,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 69,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 70,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 71,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 72,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 73,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 74,
+      "label": "sports playoffs",
+      "description": "Words for playoffs, all-star teams, and title games."
+    },
+    {
+      "index": 75,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 76,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 77,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 78,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 79,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 80,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 81,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 82,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 83,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 84,
+      "label": "digital media formats",
+      "description": "Words for audio, video, web, and computer formats."
+    },
+    {
+      "index": 85,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 86,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 87,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 88,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 89,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 90,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 91,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 92,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 93,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 94,
+      "label": "infectious diseases",
+      "description": "Words for flu, ebola, malaria, and vaccination."
+    },
+    {
+      "index": 95,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 96,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 97,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 98,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 99,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 100,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 101,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 102,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 103,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 104,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 105,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 106,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 107,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 108,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 109,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 110,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 111,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 112,
+      "label": "European names and cities",
+      "description": "European personal names and city names."
+    },
+    {
+      "index": 113,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 114,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 115,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 116,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 117,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 118,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 119,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 120,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 121,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 122,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 123,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 124,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 125,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 126,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 127,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 128,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 129,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 130,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 131,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 132,
+      "label": "Christian churches",
+      "description": "Words for Christian clergy, churches, and ordination."
+    },
+    {
+      "index": 133,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 134,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 135,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 136,
+      "label": "orchestral music",
+      "description": "Words for orchestras, violins, and opera."
+    },
+    {
+      "index": 137,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 138,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 139,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 140,
+      "label": "wild mammals",
+      "description": "Words for deer and other wild mammals and habitats."
+    },
+    {
+      "index": 141,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 142,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 143,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 144,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 145,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 146,
+      "label": "debts and payments",
+      "description": "Words for debts, insurance, discounts, and subsidies."
+    },
+    {
+      "index": 147,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 148,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 149,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 150,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 151,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 152,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 153,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 154,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 155,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 156,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 157,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 158,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 159,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 160,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 161,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 162,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 163,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 164,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 165,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 166,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 167,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 168,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 169,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 170,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 171,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 172,
+      "label": "British and Irish public life",
+      "description": "British and Irish political and cultural names."
+    },
+    {
+      "index": 173,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 174,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 175,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 176,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 177,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 178,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 179,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 180,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 181,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 182,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 183,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 184,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 185,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 186,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 187,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 188,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 189,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 190,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 191,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 192,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 193,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 194,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 195,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 196,
+      "label": "payments and debts",
+      "description": "Words for payments, dividends, wages, and debts."
+    },
+    {
+      "index": 197,
+      "label": "cooking ingredients",
+      "description": "Words for vegetables, spices, and cooking ingredients."
+    },
+    {
+      "index": 198,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 199,
+      "label": "performers",
+      "description": "Words for singers, musicians, and other performers."
+    },
+    {
+      "index": 200,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 201,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 202,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 203,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 204,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 205,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 206,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 207,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 208,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 209,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 210,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 211,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 212,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 213,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 214,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 215,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 216,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 217,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 218,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 219,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 220,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 221,
+      "label": "phones and software",
+      "description": "Words for smartphones, apps, and software."
+    },
+    {
+      "index": 222,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 223,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 224,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 225,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 226,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 227,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 228,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 229,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 230,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 231,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 232,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 233,
+      "label": "books and novels",
+      "description": "Words for printed books, novels, and reprints."
+    },
+    {
+      "index": 234,
+      "label": "durations of time",
+      "description": "Hyphenated spans of weeks, months, and years."
+    },
+    {
+      "index": 235,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 236,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 237,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 238,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 239,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 240,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 241,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 242,
+      "label": "computer hardware",
+      "description": "Words for disks, chips, lasers, and computer parts."
+    },
+    {
+      "index": 243,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 244,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 245,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 246,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 247,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 248,
+      "label": "all-star sports honors",
+      "description": "Words for all-conference, all-state, and all-rookie honors."
+    },
+    {
+      "index": 249,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 250,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 251,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 252,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 253,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 254,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 255,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 256,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 257,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 258,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 259,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 260,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 261,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 262,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 263,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 264,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 265,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 266,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 267,
+      "label": "nazi military aviation",
+      "description": "Words for Nazis and military aircraft."
+    },
+    {
+      "index": 268,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 269,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 270,
+      "label": "musical performance",
+      "description": "Words for repertoire, solos, recitals, and Grammy-winning music."
+    },
+    {
+      "index": 271,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 272,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 273,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 274,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 275,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 276,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 277,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 278,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 279,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 280,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 281,
+      "label": "beaches and outings",
+      "description": "Words for beaches, boating, surfing, and excursions."
+    },
+    {
+      "index": 282,
+      "label": "regional infrastructure",
+      "description": "Words for roads, schools, utilities, and investment."
+    },
+    {
+      "index": 283,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 284,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 285,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 286,
+      "label": "American football scoring",
+      "description": "Words for touchdowns, punts, and quarters of a football game."
+    },
+    {
+      "index": 287,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 288,
+      "label": "all-star team selections",
+      "description": "Words for all-pro, all-conference, and similar selections."
+    },
+    {
+      "index": 289,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 290,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 291,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 292,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 293,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 294,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 295,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 296,
+      "label": "cooking",
+      "description": "Words for flour, cheese, pasta, and other foods being cooked."
+    },
+    {
+      "index": 297,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 298,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 299,
+      "label": "unclear",
+      "description": "Unclear."
+    }
+  ]
+}

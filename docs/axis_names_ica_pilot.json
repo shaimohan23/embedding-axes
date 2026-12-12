@@ -1,0 +1,1514 @@
+{
+  "basis": "ica",
+  "author": "agent",
+  "written_before_scoring": true,
+  "note": "Pilot names were written by the coding agent from the naming-split positive top-20 words only, before any held-out scoring. No LLM API was called. Axes without a coherent theme are labeled unclear.",
+  "naming_words_sha256": "517c592c02277cd1eaed0ba6c4c4aa9635771a7668096101ca2e5641b1ab6236",
+  "zipf_min": 3.25,
+  "n_words": 34823,
+  "split_seed": 0,
+  "k": 20,
+  "n_unclear": 94,
+  "axes": [
+    {
+      "index": 0,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 1,
+      "label": "administrative regions",
+      "description": "Words for provinces, districts, and bordering regions."
+    },
+    {
+      "index": 2,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 3,
+      "label": "political ideologies",
+      "description": "Words for political wings, militants, and ideological factions."
+    },
+    {
+      "index": 4,
+      "label": "units of measurement",
+      "description": "Words for distances, weights, currencies, and other units."
+    },
+    {
+      "index": 5,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 6,
+      "label": "race and ethnicity",
+      "description": "Words for racial, ethnic, and immigrant groups."
+    },
+    {
+      "index": 7,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 8,
+      "label": "disputes and strained relations",
+      "description": "Words for feuds, diplomatic rifts, and bitter quarrels."
+    },
+    {
+      "index": 9,
+      "label": "criminal charges",
+      "description": "Words for felonies, indictments, and criminal convictions."
+    },
+    {
+      "index": 10,
+      "label": "laws and bans",
+      "description": "Words for regulations, prohibitions, and legal restrictions."
+    },
+    {
+      "index": 11,
+      "label": "cancellation and withdrawal",
+      "description": "Words for postponing, scrapping, resigning, and calling things off."
+    },
+    {
+      "index": 12,
+      "label": "calendar dates",
+      "description": "Words for months, weekdays, and time-zone abbreviations."
+    },
+    {
+      "index": 13,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 14,
+      "label": "country names",
+      "description": "Names of countries."
+    },
+    {
+      "index": 15,
+      "label": "eight- prefixed compounds",
+      "description": "Hyphenated words that start with eight, such as eight-game and eight-yard."
+    },
+    {
+      "index": 16,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 17,
+      "label": "sex and reproduction",
+      "description": "Words for sexuality, marriage, contraception, and pregnancy."
+    },
+    {
+      "index": 18,
+      "label": "recorded media formats",
+      "description": "Words for discs, tapes, and other recorded-music formats."
+    },
+    {
+      "index": 19,
+      "label": "shocking events",
+      "description": "Words for horrifying, thrilling, and disturbing events."
+    },
+    {
+      "index": 20,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 21,
+      "label": "tennis",
+      "description": "Words for tennis players, seeds, and tournament rounds."
+    },
+    {
+      "index": 22,
+      "label": "opinions and attitudes",
+      "description": "Words for shifting opinions, attitudes, and ideologies."
+    },
+    {
+      "index": 23,
+      "label": "public events",
+      "description": "Words for appearances, scandals, mergers, and other occurrences."
+    },
+    {
+      "index": 24,
+      "label": "Canadian provinces",
+      "description": "Names of Canadian provinces and places."
+    },
+    {
+      "index": 25,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 26,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 27,
+      "label": "athletic competitions",
+      "description": "Words for races, relays, championships, and winter sports."
+    },
+    {
+      "index": 28,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 29,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 30,
+      "label": "US presidential politics",
+      "description": "Words for American presidential candidates and campaigns."
+    },
+    {
+      "index": 31,
+      "label": "body parts",
+      "description": "Words for parts of the body."
+    },
+    {
+      "index": 32,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 33,
+      "label": "the Netherlands",
+      "description": "Words for the Netherlands, Dutch institutions, and Dutch cities."
+    },
+    {
+      "index": 34,
+      "label": "cooking",
+      "description": "Words for ingredients and steps in a recipe."
+    },
+    {
+      "index": 35,
+      "label": "Scotland",
+      "description": "Scottish names, places, and institutions."
+    },
+    {
+      "index": 36,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 37,
+      "label": "diplomatic meetings",
+      "description": "Words for ministers, delegations, and diplomatic talks."
+    },
+    {
+      "index": 38,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 39,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 40,
+      "label": "editing and corrections",
+      "description": "Words for fixing errors in a text."
+    },
+    {
+      "index": 41,
+      "label": "mining and metals",
+      "description": "Words for mines, ores, and metals."
+    },
+    {
+      "index": 42,
+      "label": "buildings and institutions",
+      "description": "Words for schools, churches, hotels, and other buildings."
+    },
+    {
+      "index": 43,
+      "label": "electric power generation",
+      "description": "Words for power plants, turbines, and electricity."
+    },
+    {
+      "index": 44,
+      "label": "building architecture",
+      "description": "Words for building height, materials, and architectural style."
+    },
+    {
+      "index": 45,
+      "label": "royalty and monarchs",
+      "description": "Words for kings, queens, thrones, and dynasties."
+    },
+    {
+      "index": 46,
+      "label": "outdoor tourism",
+      "description": "Words for camping, trails, resorts, and tourist trips."
+    },
+    {
+      "index": 47,
+      "label": "Hispanic male names",
+      "description": "Spanish and Latin American male given names."
+    },
+    {
+      "index": 48,
+      "label": "named wars",
+      "description": "Names of wars and international conflicts."
+    },
+    {
+      "index": 49,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 50,
+      "label": "infectious diseases",
+      "description": "Words for contagious diseases, epidemics, and vaccines."
+    },
+    {
+      "index": 51,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 52,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 53,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 54,
+      "label": "US states and cities",
+      "description": "Names of American states and cities."
+    },
+    {
+      "index": 55,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 56,
+      "label": "taxes and payments",
+      "description": "Words for taxes, salaries, dividends, and other payments."
+    },
+    {
+      "index": 57,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 58,
+      "label": "US presidents",
+      "description": "Names of American presidents and related historical figures."
+    },
+    {
+      "index": 59,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 60,
+      "label": "problems and crises",
+      "description": "Words for challenges, weaknesses, and unresolved crises."
+    },
+    {
+      "index": 61,
+      "label": "guns and explosives",
+      "description": "Words for firearms, artillery, and ammunition."
+    },
+    {
+      "index": 62,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 63,
+      "label": "economic indicators",
+      "description": "Words for inflation, growth, deficits, and economic forecasts."
+    },
+    {
+      "index": 64,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 65,
+      "label": "all-star sports honors",
+      "description": "Words for all-conference, all-state, and similar sports honors."
+    },
+    {
+      "index": 66,
+      "label": "change over time",
+      "description": "Words for gradual change, recovery, and progression."
+    },
+    {
+      "index": 67,
+      "label": "alcoholic drinks",
+      "description": "Words for beer, wine, liquor, and drinking."
+    },
+    {
+      "index": 68,
+      "label": "television and radio",
+      "description": "Words for broadcast channels, programs, and air times."
+    },
+    {
+      "index": 69,
+      "label": "harm and damage",
+      "description": "Words for undermining, injuring, and eroding something."
+    },
+    {
+      "index": 70,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 71,
+      "label": "pleasant personalities",
+      "description": "Words for gracious, cheerful, and easy-going temperaments."
+    },
+    {
+      "index": 72,
+      "label": "websites and social media",
+      "description": "Names of websites, social networks, and online services."
+    },
+    {
+      "index": 73,
+      "label": "short abbreviations",
+      "description": "Very short abbreviations and letter codes."
+    },
+    {
+      "index": 74,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 75,
+      "label": "passive participles",
+      "description": "Past participles used in passive constructions such as being repaired."
+    },
+    {
+      "index": 76,
+      "label": "French language and places",
+      "description": "French words, names, and places."
+    },
+    {
+      "index": 77,
+      "label": "intensifying adverbs",
+      "description": "Adverbs that intensify an adjective, such as extremely or horribly."
+    },
+    {
+      "index": 78,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 79,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 80,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 81,
+      "label": "multi-game sports series",
+      "description": "Words for best-of series, overtimes, and multi-game matches."
+    },
+    {
+      "index": 82,
+      "label": "African countries",
+      "description": "Names of African countries and peoples."
+    },
+    {
+      "index": 83,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 84,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 85,
+      "label": "Balkan conflict",
+      "description": "Words for the Balkans, the Hague, and war-crimes politics."
+    },
+    {
+      "index": 86,
+      "label": "cheering and shouting",
+      "description": "Words for crowd noise, laughter, and crying out."
+    },
+    {
+      "index": 87,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 88,
+      "label": "Atlanta and Georgia",
+      "description": "Names tied to Atlanta, Georgia, and its newspapers."
+    },
+    {
+      "index": 89,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 90,
+      "label": "interest rates",
+      "description": "Words for yields, discounts, maturities, and interest rates."
+    },
+    {
+      "index": 91,
+      "label": "celebrations and festivals",
+      "description": "Words for parties, festivals, weddings, and commemorations."
+    },
+    {
+      "index": 92,
+      "label": "ships and navies",
+      "description": "Words for ships, submarines, and naval voyages."
+    },
+    {
+      "index": 93,
+      "label": "construction materials",
+      "description": "Words for metals, insulation, rubber, and other materials."
+    },
+    {
+      "index": 94,
+      "label": "golf",
+      "description": "Words for golf courses, scores, and tournaments."
+    },
+    {
+      "index": 95,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 96,
+      "label": "visas and permits",
+      "description": "Words for passports, visas, patents, and official permits."
+    },
+    {
+      "index": 97,
+      "label": "books and publishing",
+      "description": "Words for novels, memoirs, and published books."
+    },
+    {
+      "index": 98,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 99,
+      "label": "nutrition",
+      "description": "Words for fats, calories, vitamins, and diet."
+    },
+    {
+      "index": 100,
+      "label": "Japan",
+      "description": "Japanese places, companies, and cultural words."
+    },
+    {
+      "index": 101,
+      "label": "ice hockey",
+      "description": "Names of National Hockey League teams and hockey terms."
+    },
+    {
+      "index": 102,
+      "label": "a- prefixed compounds",
+      "description": "Hyphenated phrases that start with a, such as a-mile and a-share."
+    },
+    {
+      "index": 103,
+      "label": "movies and Hollywood",
+      "description": "Words for films, studios, actors, and the box office."
+    },
+    {
+      "index": 104,
+      "label": "weather",
+      "description": "Words for temperature, rain, humidity, and the sky."
+    },
+    {
+      "index": 105,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 106,
+      "label": "military units",
+      "description": "Words for brigades, squadrons, marines, and command."
+    },
+    {
+      "index": 107,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 108,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 109,
+      "label": "critical acclaim",
+      "description": "Words for reviews, praise, and audience reception."
+    },
+    {
+      "index": 110,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 111,
+      "label": "awards and prizes",
+      "description": "Words for awards, nominations, and trophies."
+    },
+    {
+      "index": 112,
+      "label": "mortgages and banking",
+      "description": "Words for loans, lenders, defaults, and collateral."
+    },
+    {
+      "index": 113,
+      "label": "Christian churches",
+      "description": "Words for Christian denominations, clergy, and theology."
+    },
+    {
+      "index": 114,
+      "label": "comparative adjectives",
+      "description": "Comparative adjectives such as smarter, taller, and richer."
+    },
+    {
+      "index": 115,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 116,
+      "label": "emotional reactions",
+      "description": "Words for being frightened, amused, ashamed, or exhausted."
+    },
+    {
+      "index": 117,
+      "label": "Southeast Asia",
+      "description": "Names of Southeast Asian countries and cities."
+    },
+    {
+      "index": 118,
+      "label": "murders",
+      "description": "Words for killings, assassinations, and murder victims."
+    },
+    {
+      "index": 119,
+      "label": "investigations and intelligence",
+      "description": "Words for investigations, subpoenas, and intelligence agencies."
+    },
+    {
+      "index": 120,
+      "label": "drugs and organized crime",
+      "description": "Words for narcotics, smuggling, gangs, and cartels."
+    },
+    {
+      "index": 121,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 122,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 123,
+      "label": "piles and waste",
+      "description": "Words for heaps, debris, dumps, and discarded things."
+    },
+    {
+      "index": 124,
+      "label": "family relatives",
+      "description": "Words for parents, siblings, cousins, and grandparents."
+    },
+    {
+      "index": 125,
+      "label": "mental disorders",
+      "description": "Words for psychiatric and neurological disorders."
+    },
+    {
+      "index": 126,
+      "label": "superheroes and monsters",
+      "description": "Words for comic-book heroes, monsters, and fantasy creatures."
+    },
+    {
+      "index": 127,
+      "label": "medicines",
+      "description": "Words for prescription drugs, doses, and medical treatments."
+    },
+    {
+      "index": 128,
+      "label": "bombings and fatal attacks",
+      "description": "Words for explosions, bombers, and deadly crashes."
+    },
+    {
+      "index": 129,
+      "label": "software and computing",
+      "description": "Words for operating systems, browsers, and programming."
+    },
+    {
+      "index": 130,
+      "label": "India",
+      "description": "Indian states, cities, and political names."
+    },
+    {
+      "index": 131,
+      "label": "photographed people",
+      "description": "Words for people posing, sitting, and being photographed."
+    },
+    {
+      "index": 132,
+      "label": "hip-hop",
+      "description": "Names of rappers and words for rap and hip-hop."
+    },
+    {
+      "index": 133,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 134,
+      "label": "Korea",
+      "description": "Korean names, places, and companies."
+    },
+    {
+      "index": 135,
+      "label": "retail stores",
+      "description": "Words for shops, supermarkets, and retail chains."
+    },
+    {
+      "index": 136,
+      "label": "California",
+      "description": "California cities and place names."
+    },
+    {
+      "index": 137,
+      "label": "mobile phones",
+      "description": "Words for smartphones, carriers, and mobile devices."
+    },
+    {
+      "index": 138,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 139,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 140,
+      "label": "historical periods",
+      "description": "Words for centuries and historical eras."
+    },
+    {
+      "index": 141,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 142,
+      "label": "decline and descent",
+      "description": "Words for slipping, descending, and moving toward a brink."
+    },
+    {
+      "index": 143,
+      "label": "ancient empires",
+      "description": "Words for Greek, Roman, Byzantine, and Ottoman antiquity."
+    },
+    {
+      "index": 144,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 145,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 146,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 147,
+      "label": "Germany",
+      "description": "German names, places, and German words."
+    },
+    {
+      "index": 148,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 149,
+      "label": "surveys and measurements",
+      "description": "Words for polls, measurements, and statistical results."
+    },
+    {
+      "index": 150,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 151,
+      "label": "geology",
+      "description": "Words for rocks, strata, volcanoes, and erosion."
+    },
+    {
+      "index": 152,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 153,
+      "label": "Romance-language function words",
+      "description": "Short function words from Spanish, French, and related languages."
+    },
+    {
+      "index": 154,
+      "label": "mountains and climbing",
+      "description": "Words for peaks, slopes, glaciers, and climbing."
+    },
+    {
+      "index": 155,
+      "label": "superlatives",
+      "description": "Superlative adjectives such as fastest, tallest, and largest."
+    },
+    {
+      "index": 156,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 157,
+      "label": "basketball",
+      "description": "Names of National Basketball Association teams and basketball terms."
+    },
+    {
+      "index": 158,
+      "label": "condolences and respect",
+      "description": "Words for sympathy, thanks, salutes, and devotion."
+    },
+    {
+      "index": 159,
+      "label": "world capitals",
+      "description": "Names of capital cities around the world."
+    },
+    {
+      "index": 160,
+      "label": "smoking",
+      "description": "Words for cigarettes, cigars, and smoking."
+    },
+    {
+      "index": 161,
+      "label": "goals and achievement",
+      "description": "Words for objectives, targets, and accomplishing goals."
+    },
+    {
+      "index": 162,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 163,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 164,
+      "label": "ordinal numbers",
+      "description": "Spelled-out ordinals such as fifty-fourth and forty-third."
+    },
+    {
+      "index": 165,
+      "label": "coups and repression",
+      "description": "Words for coups, dictators, invasions, and repression."
+    },
+    {
+      "index": 166,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 167,
+      "label": "popular music",
+      "description": "Words for bands, albums, singers, and popular genres."
+    },
+    {
+      "index": 168,
+      "label": "Australian rugby",
+      "description": "Words for Australian and New Zealand rugby."
+    },
+    {
+      "index": 169,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 170,
+      "label": "New York",
+      "description": "New York places and New York newspapers."
+    },
+    {
+      "index": 171,
+      "label": "street protests",
+      "description": "Words for demonstrations, chanting, and street clashes."
+    },
+    {
+      "index": 172,
+      "label": "the US Congress",
+      "description": "Words for the Senate, bills, and American lawmakers."
+    },
+    {
+      "index": 173,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 174,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 175,
+      "label": "professions",
+      "description": "Names of skilled professions such as poet, painter, and physician."
+    },
+    {
+      "index": 176,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 177,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 178,
+      "label": "Arabic and Islamic names",
+      "description": "Arabic personal names and Islamic religious titles."
+    },
+    {
+      "index": 179,
+      "label": "railways",
+      "description": "Words for trains, railroads, and rail transit."
+    },
+    {
+      "index": 180,
+      "label": "verbs of effort",
+      "description": "Verbs for trying to change, organize, or manage something."
+    },
+    {
+      "index": 181,
+      "label": "colors",
+      "description": "Words for colors and coloring."
+    },
+    {
+      "index": 182,
+      "label": "rivers and water",
+      "description": "Words for dams, rivers, lakes, and flowing water."
+    },
+    {
+      "index": 183,
+      "label": "stock prices",
+      "description": "Words for stock indexes, trading, and market moves."
+    },
+    {
+      "index": 184,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 185,
+      "label": "animals",
+      "description": "Words for mammals, birds, fish, and other animals."
+    },
+    {
+      "index": 186,
+      "label": "mathematics",
+      "description": "Words for equations, algebra, and mathematical objects."
+    },
+    {
+      "index": 187,
+      "label": "treaties and agreements",
+      "description": "Words for accords, truces, and negotiated deals."
+    },
+    {
+      "index": 188,
+      "label": "warnings and danger",
+      "description": "Words for alerts, hazards, and safety warnings."
+    },
+    {
+      "index": 189,
+      "label": "cricket",
+      "description": "Words for cricket batting, bowling, and matches."
+    },
+    {
+      "index": 190,
+      "label": "lawsuits",
+      "description": "Words for suits, libel, patents, and litigation."
+    },
+    {
+      "index": 191,
+      "label": "jobs and wages",
+      "description": "Words for workers, jobs, and wages."
+    },
+    {
+      "index": 192,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 193,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 194,
+      "label": "prisons and captivity",
+      "description": "Words for prisons, inmates, torture, and captivity."
+    },
+    {
+      "index": 195,
+      "label": "American football",
+      "description": "Names of National Football League teams and football terms."
+    },
+    {
+      "index": 196,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 197,
+      "label": "clothing",
+      "description": "Words for garments and things people wear."
+    },
+    {
+      "index": 198,
+      "label": "courts and trials",
+      "description": "Words for judges, juries, appeals, and verdicts."
+    },
+    {
+      "index": 199,
+      "label": "baseball",
+      "description": "Names of baseball teams and baseball terms."
+    },
+    {
+      "index": 200,
+      "label": "moral condemnation",
+      "description": "Words that harshly condemn behavior as cowardly or disgraceful."
+    },
+    {
+      "index": 201,
+      "label": "astronomy",
+      "description": "Words for stars, orbits, galaxies, and astronomers."
+    },
+    {
+      "index": 202,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 203,
+      "label": "rooms and interiors",
+      "description": "Words for bedrooms, bathrooms, and rooms inside a building."
+    },
+    {
+      "index": 204,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 205,
+      "label": "interjections",
+      "description": "Exclamations and casual speech sounds."
+    },
+    {
+      "index": 206,
+      "label": "remaining unchanged",
+      "description": "Words for staying untouched, unaffected, or the same."
+    },
+    {
+      "index": 207,
+      "label": "engines",
+      "description": "Words for engines, cylinders, and mechanical drive trains."
+    },
+    {
+      "index": 208,
+      "label": "emotions",
+      "description": "Words for anger, jealousy, longing, and other feelings."
+    },
+    {
+      "index": 209,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 210,
+      "label": "computer hardware",
+      "description": "Words for processors, chips, disks, and computer parts."
+    },
+    {
+      "index": 211,
+      "label": "kinds of organizations",
+      "description": "Words for nonprofits, family-owned firms, and similar organizations."
+    },
+    {
+      "index": 212,
+      "label": "universities",
+      "description": "Words for universities, degrees, and academic faculties."
+    },
+    {
+      "index": 213,
+      "label": "Italy",
+      "description": "Italian names, cities, and Italian words."
+    },
+    {
+      "index": 214,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 215,
+      "label": "nuclear proliferation",
+      "description": "Words for nuclear inspections, sanctions, and weapons programs."
+    },
+    {
+      "index": 216,
+      "label": "mail and identity documents",
+      "description": "Words for letters, postage, passports, and ballots."
+    },
+    {
+      "index": 217,
+      "label": "electronics and signals",
+      "description": "Words for cameras, antennas, audio gear, and transmitters."
+    },
+    {
+      "index": 218,
+      "label": "French function words",
+      "description": "French particles and contractions such as de and la."
+    },
+    {
+      "index": 219,
+      "label": "English male given names",
+      "description": "Common English male first names."
+    },
+    {
+      "index": 220,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 221,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 222,
+      "label": "durations of time",
+      "description": "Hyphenated spans such as seven-year and six-week."
+    },
+    {
+      "index": 223,
+      "label": "terrorism",
+      "description": "Words for militants, bombers, and terrorist attacks."
+    },
+    {
+      "index": 224,
+      "label": "English counties",
+      "description": "Names of English counties and towns."
+    },
+    {
+      "index": 225,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 226,
+      "label": "spaceflight",
+      "description": "Words for astronauts, NASA, orbits, and spacecraft."
+    },
+    {
+      "index": 227,
+      "label": "quality ratings",
+      "description": "Words for reviews, ratings, and judgments of quality."
+    },
+    {
+      "index": 228,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 229,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 230,
+      "label": "restaurant food",
+      "description": "Words for meals, fast food, and restaurant dishes."
+    },
+    {
+      "index": 231,
+      "label": "personal virtues",
+      "description": "Words for skill, patience, honesty, and similar virtues."
+    },
+    {
+      "index": 232,
+      "label": "Chinese surnames",
+      "description": "Chinese family names."
+    },
+    {
+      "index": 233,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 234,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 235,
+      "label": "action verbs",
+      "description": "Third-person verbs for physical or social actions."
+    },
+    {
+      "index": 236,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 237,
+      "label": "agriculture",
+      "description": "Words for crops, livestock, and farming."
+    },
+    {
+      "index": 238,
+      "label": "horse racing",
+      "description": "Words for racehorses, stakes races, and breeding."
+    },
+    {
+      "index": 239,
+      "label": "corporate acquisitions",
+      "description": "Words for earnings, takeovers, and corporate ownership."
+    },
+    {
+      "index": 240,
+      "label": "aircraft",
+      "description": "Words for jets, airlines, airports, and flight."
+    },
+    {
+      "index": 241,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 242,
+      "label": "classical music",
+      "description": "Words for orchestras, composers, and classical instruments."
+    },
+    {
+      "index": 243,
+      "label": "organism shapes",
+      "description": "Words for biological shapes and colors, such as lance-shaped."
+    },
+    {
+      "index": 244,
+      "label": "cell biology",
+      "description": "Words for cells, enzymes, genes, and molecular pathways."
+    },
+    {
+      "index": 245,
+      "label": "European football clubs",
+      "description": "Names of European soccer clubs and competitions."
+    },
+    {
+      "index": 246,
+      "label": "development and reform",
+      "description": "Words for sustainable development, reform, and prosperity."
+    },
+    {
+      "index": 247,
+      "label": "Ireland",
+      "description": "Irish names and places."
+    },
+    {
+      "index": 248,
+      "label": "disaster relief",
+      "description": "Words for humanitarian aid after disasters."
+    },
+    {
+      "index": 249,
+      "label": "oil drilling",
+      "description": "Words for crude oil, drilling, and petroleum companies."
+    },
+    {
+      "index": 250,
+      "label": "chemicals",
+      "description": "Words for chemical compounds, gases, and pollution."
+    },
+    {
+      "index": 251,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 252,
+      "label": "rents and fees",
+      "description": "Words for rent, tickets, auctions, and fees."
+    },
+    {
+      "index": 253,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 254,
+      "label": "roads and highways",
+      "description": "Words for highways, interchanges, and road types."
+    },
+    {
+      "index": 255,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 256,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 257,
+      "label": "scientific theories",
+      "description": "Words for theories, reasoning, and scientific argument."
+    },
+    {
+      "index": 258,
+      "label": "visual art",
+      "description": "Words for paintings, sculpture, and art exhibitions."
+    },
+    {
+      "index": 259,
+      "label": "doubt and speculation",
+      "description": "Words for speculating, doubting, and disagreeing."
+    },
+    {
+      "index": 260,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 261,
+      "label": "deputy titles",
+      "description": "Hyphenated offices such as vice-chairman and under-secretary."
+    },
+    {
+      "index": 262,
+      "label": "Russia and the former Soviet Union",
+      "description": "Russian and post-Soviet names and places."
+    },
+    {
+      "index": 263,
+      "label": "automobiles",
+      "description": "Names of car brands and vehicle types."
+    },
+    {
+      "index": 264,
+      "label": "gerunds",
+      "description": "English gerunds such as storing, preserving, and collecting."
+    },
+    {
+      "index": 265,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 266,
+      "label": "auto racing",
+      "description": "Words for Formula racing, drivers, and race circuits."
+    },
+    {
+      "index": 267,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 268,
+      "label": "grammar and languages",
+      "description": "Words for grammar, dialects, and linguistic units."
+    },
+    {
+      "index": 269,
+      "label": "storms and disasters",
+      "description": "Words for cyclones, floods, earthquakes, and hurricanes."
+    },
+    {
+      "index": 270,
+      "label": "informal speech",
+      "description": "Casual spoken American English, including gonna and gotta."
+    },
+    {
+      "index": 271,
+      "label": "plants and gardens",
+      "description": "Words for trees, shrubs, flowers, and planting."
+    },
+    {
+      "index": 272,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 273,
+      "label": "Scandinavia",
+      "description": "Scandinavian names, places, and languages."
+    },
+    {
+      "index": 274,
+      "label": "foreign-born labels",
+      "description": "Hyphenated labels such as polish-born and french-born."
+    },
+    {
+      "index": 275,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 276,
+      "label": "scoring points",
+      "description": "Words for goals, penalties, and scoring a point in sport."
+    },
+    {
+      "index": 277,
+      "label": "schools and grades",
+      "description": "Words for kindergarten, grades, and schooling."
+    },
+    {
+      "index": 278,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 279,
+      "label": "professions and experts",
+      "description": "Plural names of professional groups such as writers and scholars."
+    },
+    {
+      "index": 280,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 281,
+      "label": "surgery and organs",
+      "description": "Words for surgery and internal organs."
+    },
+    {
+      "index": 282,
+      "label": "investment firms",
+      "description": "Words for hedge funds, analysts, and investment banks."
+    },
+    {
+      "index": 283,
+      "label": "sports",
+      "description": "Names of sports and sporting competitions."
+    },
+    {
+      "index": 284,
+      "label": "Israel and Palestine",
+      "description": "Words for Israeli and Palestinian places and politics."
+    },
+    {
+      "index": 285,
+      "label": "evidence and proof",
+      "description": "Words for proof, testimony, and indications."
+    },
+    {
+      "index": 286,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 287,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 288,
+      "label": "elections and parliaments",
+      "description": "Words for parliaments, parties, and elections."
+    },
+    {
+      "index": 289,
+      "label": "healthcare",
+      "description": "Words for medical care, hospitals, and health services."
+    },
+    {
+      "index": 290,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 291,
+      "label": "Indonesia and nearby countries",
+      "description": "Place names in Indonesia and neighboring countries."
+    },
+    {
+      "index": 292,
+      "label": "spelled-out numbers",
+      "description": "Cardinal numbers written as words, such as twenty-one."
+    },
+    {
+      "index": 293,
+      "label": "overhaul and rebuilding",
+      "description": "Words for restructuring, cleanup, and reconstruction."
+    },
+    {
+      "index": 294,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 295,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 296,
+      "label": "newspapers",
+      "description": "Words for newspapers, columnists, and headlines."
+    },
+    {
+      "index": 297,
+      "label": "noblewomen's names",
+      "description": "Female given names and noble titles such as countess and princess."
+    },
+    {
+      "index": 298,
+      "label": "video games",
+      "description": "Words for video-game consoles, genres, and play."
+    },
+    {
+      "index": 299,
+      "label": "professional wrestling",
+      "description": "Words for professional wrestling and boxing titles."
+    }
+  ]
+}
