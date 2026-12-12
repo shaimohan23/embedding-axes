@@ -1,6 +1,6 @@
 # Experiments
 
-Plan for the interpretable-basis pipeline. Nothing in this file is a result. Thresholds marked "proposed" should be frozen before the run they govern, and then left alone.
+Plan for the interpretable-basis pipeline. The filtered GloVe pilot below is a result of one run. Thresholds marked "proposed" in the later experiments were not used for that pilot; the pilot's nameable rule was fixed in code before the scores were computed.
 
 Recommended start: experiments 1 and 2 on GloVe 6B, 300 dimensions, first 50,000 words, on a laptop. `scripts/01_glove_ica_topwords.py` is only the first dump of ICA extreme words for seed 0. Naming, held-out scoring, and the coverage curve are not implemented as scripts yet. The functions they need are in the package and covered by unit tests on synthetic data.
 
@@ -109,4 +109,60 @@ The pilot names are written by the agent from those lists, before any score is c
 
 `scripts/03_score_names.py` then embeds each label as the average of its content words in the centered GloVe space, dropping stopwords and any held-out row whose word appears in the label. It records whether that vector's signed projection ranks its own axis first or in the top 5, the correlation between label-word cosines and held-out axis scores, a 10,000-draw random-direction null, and an exact shuffled-name p-value against the other 299 axes. Nameable means both p-values survive Benjamini-Hochberg FDR at 0.05. The shuffled-name p-value cannot fall below 1/300, so a Bonferroni cutoff of 0.05/300 is not attainable for that null. A label-cosine intrusion check (4 top held-out words plus one low word; chance 0.2) is reported alongside, not inside the nameable rule.
 
-The names are committed before `scripts/03_score_names.py` is run. The counts from that scoring run are added to this file afterward.
+The names were committed in `b1000c4` before `scripts/03_score_names.py` was run. The pilot names were written by the agent, not by an API.
+
+### Pilot results (12 December 2026)
+
+One run. GloVe 6B 300d, scikit-learn 1.10.0, numpy 2.5.5, wordfreq 3.1.1. Full per-axis numbers are in `docs/pilot_scores_ica.json` and `docs/pilot_scores_varimax.json`.
+
+**Vocabulary.** 400,001 lines scanned. 63,356 failed the lowercase-word filter, 293,332 fell below zipf 3, 29 were duplicates, and none had a bad vector. Zipf ≥ 3 left 43,284 words, above the 40,000 cap, so the pre-set rule moved the cutoff to the next step that lands in range: **zipf ≥ 3.25, 34,823 words** (from `the` through `v-battalion`). The naming/scoring split, seed 0, is 17,411 / 17,412.
+
+**Fits.** Both bases were fit on the mean-centered 34,823 × 300 matrix. FastICA, seed 0, tolerance 1e-4, reached tolerance at iteration 134 of a 500-iteration cap (34.5 s). Replaying `transform` on the training matrix differed from the training scores by at most 4.5e-14. Varimax of the full PCA took 0.8 s; scores matched `X Cᵀ` to 2.6e-13. Skew on the naming half flipped 155 ICA axes and 151 varimax axes, so the heavy tail is the positive pole.
+
+**Names.** Written from that positive top-20 only, then committed before scoring. 206 ICA axes received a theme and 94 were labeled `unclear`. Varimax was much less legible: 30 themes and 270 `unclear`.
+
+**Nameable rule.** An axis is nameable when its random-direction p-value and its shuffled-name p-value both survive Benjamini-Hochberg FDR at 0.05. Random directions: 10,000 Gaussian unit vectors in the centered GloVe space, seed 1; p = (1 + count of null correlations at least as large) / 10001. Shuffled names: exact comparison with the other 299 axes; a perfect unique match has p = 1/300. That floor is above 0.05/300, so Bonferroni cannot be met on the shuffle null. Label content words that landed in the scoring half were removed before the correlation and before the intrusion items.
+
+| | ICA | varimax-PCA |
+| --- | ---: | ---: |
+| Nameable, both nulls, FDR | 3 / 300 | 0 / 300 |
+| Nameable, both nulls, Bonferroni | 0 / 300 | 0 / 300 |
+| Random-direction p < 0.05, uncorrected | 29 | 17 |
+| Random-direction FDR | 3 | 3 |
+| Random-direction Bonferroni | 2 | 3 |
+| Shuffled-name p = 1/300 | 130 | 2 |
+| Shuffled-name p < 0.05 | 177 | 16 |
+| Shuffled-name FDR | 168 | 0 |
+| Median held-out correlation | 0.167 | 0.026 |
+| Label projection, top-1 | 172 / 300 (57.3%) | 6 / 300 (2.0%) |
+| Label projection, top-5 | 197 / 300 (65.7%) | 24 / 300 (8.0%) |
+| Median projection rank (1 is best) | 1 | 131.5 |
+| Label intrusion accuracy (chance 0.20, 1,500 items) | 0.755 | 0.318 |
+
+Chance for top-1 projection is 1/300. For ICA the binding constraint on the FDR conjunction is the random-direction test (only 3 survive it), not the shuffled-name test (168 survive it). For varimax the shuffled-name FDR lets none through.
+
+The three ICA axes that meet the rule, with the naming-split words the name was based on and the highest held-out scoring-split words:
+
+1. **Ordinal numbers** (axis 164, r = 0.682, random p = 1/10001, shuffle p = 1/300, projection rank 1). Naming: fifty-fourth, forty-fourth, fifty-eighth, forty-third, fifty-ninth. Held-out: fifty-second, sixty-third, fifty-third, sixty-eighth, fifty-first.
+2. **Durations of time** (axis 222, r = 0.540, random p = 1/10001, shuffle p = 1/300, rank 1). Naming: seven-year, six-year, nine-year, four-month, twelve-year. Held-out: six-month, eight-year, three-month, two-month, ten-year.
+3. **Pleasant personalities** (axis 71, r = 0.510, random p = 2/10001, shuffle p = 1/300, rank 1). Naming: thoughtful, gracious, charming, respectful, candid. Held-out: witty, polite, considerate, gentle, dignified.
+
+Seven further ICA axes are the next-strongest by held-out correlation. Each is the best shuffled-name match (p = 1/300) and has projection rank 1, and none passes the random-direction FDR:
+
+4. Comparative adjectives (114, r = 0.478). Naming: smarter, smoother, richer, sweeter, taller. Held-out: thinner, non-fifa, cheaper, thicker, hotter.
+5. Superheroes and monsters (126, r = 0.449). Naming: superman, monsters, avengers, x-men, evil. Held-out: gods, demon, spider-man, demons, jedi.
+6. Mathematics (186, r = 0.442). Naming: integer, non-zero, non-negative, algebra, equation. Held-out: finite, vector, theorem, equations, vectors.
+7. Cell biology (244, r = 0.434). Naming: receptor, enzyme, membrane, neurons, mitochondrial. Held-out: rna, protein, proteins, receptors, genes.
+8. Emotions (208, r = 0.431). Naming: resentment, anger, distrust, bitterness, despair. Held-out: sadness, frustration, dissatisfaction, sorrow, hatred.
+9. Infectious diseases (50, r = 0.430). Naming: influenza, ebola, flu, polio, contagious. Held-out: virus, swine, measles, hepatitis, cholera.
+10. Spaceflight (226, r = 0.428). Naming: astronauts, astronaut, nasa, iss, orbit. Held-out: spacecraft, shuttle, endeavour, atlantis, mir.
+
+Five ICA axes with the most negative held-out correlation, all labeled `unclear` before scoring. Naming-split words:
+
+- Axis 122, r = −0.193: non-families, dossier, reckon, yep, a-international, dutch-speaking.
+- Axis 192, r = −0.050: non-highly, pre-apprenticeship, sea-birds, border-style, a-advanced, double-pile.
+- Axis 225, r = −0.035: non-lgbt, reduced-price, peer-reviewed, plus-minus, gram-positive, indexed.
+- Axis 256, r = −0.030: inflation-adjusted, co-emperor, pseudo-random, title-winning, t-distribution, a-body.
+- Axis 57, r = −0.028: p-l, non-highly, career-highs, r-pa, r-oh, owner-occupied.
+
+**Caveats.** The bases were estimated on all 34,823 words, so a scoring-split word influenced its own coordinate. The test asks whether the name tracks those coordinates, not whether a basis fit on the naming half would recover them. The label vector is the mean of the label's content words in the centered GloVe space; `unclear` is itself one of those words, so a refusal is not a zero vector. On varimax, that single word correlated about 0.80 with two broad axes and still failed the shuffled-name test, because it was not specific to one of them. One seed, one embedding, and agent names rather than an LLM or a human rater. Projection rank and the correlation test answer different questions: 57% of ICA labels point most strongly along their own axis, while the stricter word-level correlation clears FDR for 3 axes. `non-fifa` sitting among the held-out comparatives is a reminder that the positive tail is not pure.

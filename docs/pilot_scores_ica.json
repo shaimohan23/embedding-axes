@@ -1,0 +1,5495 @@
+{
+  "basis": "ica",
+  "author": "agent",
+  "n_axes": 300,
+  "n_scoring_words": 17412,
+  "n_random": 10000,
+  "shuffle_null": "exact p from the other axes; floor is 1/n_axes",
+  "alpha": 0.05,
+  "correction": "BH-FDR within each null family; nameable means both families reject. The shuffled-name p-value cannot fall below 1/n_axes, so Bonferroni across 300 tests is not attainable for that null.",
+  "n_nameable_fdr": 3,
+  "n_nameable_bonferroni": 0,
+  "median_correlation": 0.1668738051256991,
+  "top1_accuracy": 0.5733333333333334,
+  "top5_accuracy": 0.6566666666666666,
+  "median_projection_rank": 1.0,
+  "intrusion_accuracy": 0.7553333333333333,
+  "intrusion_n_items": 1500,
+  "intrusion_chance": 0.2,
+  "intrusion_n_axes": 300,
+  "axes": [
+    {
+      "index": 0,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.00762098013809626,
+      "p_random": 0.5157484251574842,
+      "p_shuffled": 0.86,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 210,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 1,
+      "label": "administrative regions",
+      "description": "Words for provinces, districts, and bordering regions.",
+      "content_words": [
+        "administrative",
+        "regions",
+        "words",
+        "provinces",
+        "districts",
+        "bordering"
+      ],
+      "correlation": 0.339226549484023,
+      "p_random": 0.07599240075992401,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 2,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.01294153733728502,
+      "p_random": 0.5245475452454754,
+      "p_shuffled": 0.91,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 238,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 3,
+      "label": "political ideologies",
+      "description": "Words for political wings, militants, and ideological factions.",
+      "content_words": [
+        "political",
+        "ideologies",
+        "words",
+        "wings",
+        "militants",
+        "ideological",
+        "factions"
+      ],
+      "correlation": 0.20265557510100185,
+      "p_random": 0.20667933206679331,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 4,
+      "label": "units of measurement",
+      "description": "Words for distances, weights, currencies, and other units.",
+      "content_words": [
+        "units",
+        "measurement",
+        "words",
+        "distances",
+        "weights",
+        "currencies"
+      ],
+      "correlation": 0.1499230641467165,
+      "p_random": 0.2706729327067293,
+      "p_shuffled": 0.023333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 5,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.022896438058226092,
+      "p_random": 0.5415458454154585,
+      "p_shuffled": 0.9533333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 92,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 6,
+      "label": "race and ethnicity",
+      "description": "Words for racial, ethnic, and immigrant groups.",
+      "content_words": [
+        "race",
+        "ethnicity",
+        "words",
+        "racial",
+        "ethnic",
+        "immigrant",
+        "groups"
+      ],
+      "correlation": 0.2795286045164141,
+      "p_random": 0.13158684131586842,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 7,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.02602655050175184,
+      "p_random": 0.5471452854714528,
+      "p_shuffled": 0.9633333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 281,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 8,
+      "label": "disputes and strained relations",
+      "description": "Words for feuds, diplomatic rifts, and bitter quarrels.",
+      "content_words": [
+        "disputes",
+        "strained",
+        "relations",
+        "words",
+        "diplomatic",
+        "bitter"
+      ],
+      "correlation": 0.26181980991769266,
+      "p_random": 0.1464853514648535,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 9,
+      "label": "criminal charges",
+      "description": "Words for felonies, indictments, and criminal convictions.",
+      "content_words": [
+        "criminal",
+        "charges",
+        "words",
+        "convictions"
+      ],
+      "correlation": 0.2831615665434735,
+      "p_random": 0.1294870512948705,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 10,
+      "label": "laws and bans",
+      "description": "Words for regulations, prohibitions, and legal restrictions.",
+      "content_words": [
+        "laws",
+        "bans",
+        "words",
+        "regulations",
+        "legal",
+        "restrictions"
+      ],
+      "correlation": 0.3905546284595029,
+      "p_random": 0.046295370462953706,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 11,
+      "label": "cancellation and withdrawal",
+      "description": "Words for postponing, scrapping, resigning, and calling things off.",
+      "content_words": [
+        "cancellation",
+        "withdrawal",
+        "words",
+        "resigning",
+        "calling",
+        "things",
+        "off"
+      ],
+      "correlation": 0.090819291293962,
+      "p_random": 0.37306269373062695,
+      "p_shuffled": 0.11,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 12,
+      "label": "calendar dates",
+      "description": "Words for months, weekdays, and time-zone abbreviations.",
+      "content_words": [
+        "calendar",
+        "dates",
+        "words",
+        "months",
+        "weekdays"
+      ],
+      "correlation": 0.14014078693114612,
+      "p_random": 0.29617038296170384,
+      "p_shuffled": 0.02666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 13,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.011991259786649465,
+      "p_random": 0.48565143485651435,
+      "p_shuffled": 0.5866666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 67,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 14,
+      "label": "country names",
+      "description": "Names of countries.",
+      "content_words": [
+        "country",
+        "names",
+        "countries"
+      ],
+      "correlation": 0.1523499031666974,
+      "p_random": 0.2866713328667133,
+      "p_shuffled": 0.013333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 15,
+      "label": "eight- prefixed compounds",
+      "description": "Hyphenated words that start with eight, such as eight-game and eight-yard.",
+      "content_words": [
+        "eight",
+        "compounds",
+        "words",
+        "start",
+        "eight-game",
+        "eight-yard"
+      ],
+      "correlation": 0.02821119279389812,
+      "p_random": 0.46395360463953605,
+      "p_shuffled": 0.5,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 16,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.017794358460898448,
+      "p_random": 0.5333466653334666,
+      "p_shuffled": 0.9333333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 275,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 17,
+      "label": "sex and reproduction",
+      "description": "Words for sexuality, marriage, contraception, and pregnancy.",
+      "content_words": [
+        "sex",
+        "reproduction",
+        "words",
+        "sexuality",
+        "marriage",
+        "contraception",
+        "pregnancy"
+      ],
+      "correlation": 0.33398183108333007,
+      "p_random": 0.0670932906709329,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 18,
+      "label": "recorded media formats",
+      "description": "Words for discs, tapes, and other recorded-music formats.",
+      "content_words": [
+        "recorded",
+        "media",
+        "formats",
+        "words",
+        "discs",
+        "tapes"
+      ],
+      "correlation": 0.18574748549654868,
+      "p_random": 0.23067693230676933,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 19,
+      "label": "shocking events",
+      "description": "Words for horrifying, thrilling, and disturbing events.",
+      "content_words": [
+        "shocking",
+        "events",
+        "words",
+        "horrifying",
+        "thrilling",
+        "disturbing"
+      ],
+      "correlation": 0.41383617419843166,
+      "p_random": 0.026197380261973803,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 20,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.003683652295567878,
+      "p_random": 0.5094490550944906,
+      "p_shuffled": 0.8,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 59,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 21,
+      "label": "tennis",
+      "description": "Words for tennis players, seeds, and tournament rounds.",
+      "content_words": [
+        "tennis",
+        "words",
+        "players",
+        "seeds",
+        "tournament",
+        "rounds"
+      ],
+      "correlation": 0.2258117621162444,
+      "p_random": 0.18958104189581043,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 22,
+      "label": "opinions and attitudes",
+      "description": "Words for shifting opinions, attitudes, and ideologies.",
+      "content_words": [
+        "opinions",
+        "attitudes",
+        "words",
+        "shifting",
+        "ideologies"
+      ],
+      "correlation": 0.3507912489693955,
+      "p_random": 0.05499450054994501,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 23,
+      "label": "public events",
+      "description": "Words for appearances, scandals, mergers, and other occurrences.",
+      "content_words": [
+        "public",
+        "events",
+        "words",
+        "appearances",
+        "scandals",
+        "mergers",
+        "occurrences"
+      ],
+      "correlation": 0.2166432900651402,
+      "p_random": 0.2004799520047995,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 24,
+      "label": "Canadian provinces",
+      "description": "Names of Canadian provinces and places.",
+      "content_words": [
+        "canadian",
+        "provinces",
+        "names",
+        "places"
+      ],
+      "correlation": 0.07820513474747462,
+      "p_random": 0.38906109389061094,
+      "p_shuffled": 0.17333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 25,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.005267395185321696,
+      "p_random": 0.4948505149485051,
+      "p_shuffled": 0.6566666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 110,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 26,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.003096071562790489,
+      "p_random": 0.49855014498550143,
+      "p_shuffled": 0.6866666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 227,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 27,
+      "label": "athletic competitions",
+      "description": "Words for races, relays, championships, and winter sports.",
+      "content_words": [
+        "athletic",
+        "competitions",
+        "words",
+        "races",
+        "championships",
+        "winter",
+        "sports"
+      ],
+      "correlation": 0.23281561339763954,
+      "p_random": 0.18068193180681932,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 28,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.00286805757365253,
+      "p_random": 0.508049195080492,
+      "p_shuffled": 0.7833333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 212,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 29,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.0030853910821754546,
+      "p_random": 0.49865013498650135,
+      "p_shuffled": 0.69,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 179,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 30,
+      "label": "US presidential politics",
+      "description": "Words for American presidential candidates and campaigns.",
+      "content_words": [
+        "us",
+        "presidential",
+        "politics",
+        "words",
+        "american",
+        "candidates",
+        "campaigns"
+      ],
+      "correlation": 0.22444035288852762,
+      "p_random": 0.19918008199180082,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 31,
+      "label": "body parts",
+      "description": "Words for parts of the body.",
+      "content_words": [
+        "body",
+        "parts",
+        "words"
+      ],
+      "correlation": 0.12382979973893445,
+      "p_random": 0.3240675932406759,
+      "p_shuffled": 0.04,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 9,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 32,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.008807962755635787,
+      "p_random": 0.5172482751724827,
+      "p_shuffled": 0.8766666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 153,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 33,
+      "label": "the Netherlands",
+      "description": "Words for the Netherlands, Dutch institutions, and Dutch cities.",
+      "content_words": [
+        "netherlands",
+        "words",
+        "dutch",
+        "institutions",
+        "cities"
+      ],
+      "correlation": 0.05042187328663882,
+      "p_random": 0.43015698430156984,
+      "p_shuffled": 0.33,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 34,
+      "label": "cooking",
+      "description": "Words for ingredients and steps in a recipe.",
+      "content_words": [
+        "cooking",
+        "words",
+        "ingredients",
+        "steps",
+        "recipe"
+      ],
+      "correlation": 0.3057735251857373,
+      "p_random": 0.10128987101289871,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 35,
+      "label": "Scotland",
+      "description": "Scottish names, places, and institutions.",
+      "content_words": [
+        "scotland",
+        "scottish",
+        "names",
+        "places",
+        "institutions"
+      ],
+      "correlation": 0.12805018407501936,
+      "p_random": 0.3173682631736826,
+      "p_shuffled": 0.04,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 36,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.016245481254982454,
+      "p_random": 0.531046895310469,
+      "p_shuffled": 0.92,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 260,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 37,
+      "label": "diplomatic meetings",
+      "description": "Words for ministers, delegations, and diplomatic talks.",
+      "content_words": [
+        "diplomatic",
+        "meetings",
+        "words",
+        "ministers",
+        "talks"
+      ],
+      "correlation": 0.33991140914468554,
+      "p_random": 0.08389161083891611,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 38,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.008538242150049094,
+      "p_random": 0.5168483151684832,
+      "p_shuffled": 0.8633333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 262,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 39,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.002523123577649969,
+      "p_random": 0.5073492650734927,
+      "p_shuffled": 0.7766666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 87,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 40,
+      "label": "editing and corrections",
+      "description": "Words for fixing errors in a text.",
+      "content_words": [
+        "editing",
+        "corrections",
+        "words",
+        "fixing",
+        "errors",
+        "text"
+      ],
+      "correlation": 0.2140742408690375,
+      "p_random": 0.18938106189381063,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 41,
+      "label": "mining and metals",
+      "description": "Words for mines, ores, and metals.",
+      "content_words": [
+        "mining",
+        "metals",
+        "words",
+        "mines"
+      ],
+      "correlation": 0.22912260519136682,
+      "p_random": 0.17918208179182082,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 42,
+      "label": "buildings and institutions",
+      "description": "Words for schools, churches, hotels, and other buildings.",
+      "content_words": [
+        "buildings",
+        "institutions",
+        "words",
+        "schools",
+        "churches",
+        "hotels"
+      ],
+      "correlation": 0.24675341744202955,
+      "p_random": 0.1675832416758324,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 43,
+      "label": "electric power generation",
+      "description": "Words for power plants, turbines, and electricity.",
+      "content_words": [
+        "electric",
+        "power",
+        "generation",
+        "words",
+        "plants",
+        "turbines",
+        "electricity"
+      ],
+      "correlation": 0.22990503089076772,
+      "p_random": 0.18298170182981702,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 44,
+      "label": "building architecture",
+      "description": "Words for building height, materials, and architectural style.",
+      "content_words": [
+        "building",
+        "architecture",
+        "words",
+        "height",
+        "materials",
+        "architectural",
+        "style"
+      ],
+      "correlation": 0.2239200618234026,
+      "p_random": 0.18908109189081093,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 45,
+      "label": "royalty and monarchs",
+      "description": "Words for kings, queens, thrones, and dynasties.",
+      "content_words": [
+        "royalty",
+        "words",
+        "kings",
+        "queens",
+        "thrones"
+      ],
+      "correlation": 0.23603572647891877,
+      "p_random": 0.1640835916408359,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 46,
+      "label": "outdoor tourism",
+      "description": "Words for camping, trails, resorts, and tourist trips.",
+      "content_words": [
+        "outdoor",
+        "tourism",
+        "words",
+        "camping",
+        "trails",
+        "resorts",
+        "tourist",
+        "trips"
+      ],
+      "correlation": 0.3424985976379737,
+      "p_random": 0.07479252074792521,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 47,
+      "label": "Hispanic male names",
+      "description": "Spanish and Latin American male given names.",
+      "content_words": [
+        "hispanic",
+        "male",
+        "names",
+        "spanish",
+        "latin",
+        "american",
+        "given"
+      ],
+      "correlation": 0.13829121657207102,
+      "p_random": 0.3057694230576942,
+      "p_shuffled": 0.02,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 48,
+      "label": "named wars",
+      "description": "Names of wars and international conflicts.",
+      "content_words": [
+        "named",
+        "wars",
+        "names",
+        "international",
+        "conflicts"
+      ],
+      "correlation": 0.09309360074870777,
+      "p_random": 0.3691630836916308,
+      "p_shuffled": 0.09666666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 49,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.02016203494145125,
+      "p_random": 0.5372462753724627,
+      "p_shuffled": 0.9466666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 259,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 50,
+      "label": "infectious diseases",
+      "description": "Words for contagious diseases, epidemics, and vaccines.",
+      "content_words": [
+        "infectious",
+        "diseases",
+        "words",
+        "contagious",
+        "vaccines"
+      ],
+      "correlation": 0.4302431469241528,
+      "p_random": 0.017798220177982202,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 51,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.0002639268143999657,
+      "p_random": 0.5024497550244975,
+      "p_shuffled": 0.73,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 40,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 52,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.010514605740603093,
+      "p_random": 0.4871512848715128,
+      "p_shuffled": 0.6,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 29,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 53,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.0022114799433813853,
+      "p_random": 0.5070492950704929,
+      "p_shuffled": 0.77,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 63,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 54,
+      "label": "US states and cities",
+      "description": "Names of American states and cities.",
+      "content_words": [
+        "us",
+        "states",
+        "cities",
+        "names",
+        "american"
+      ],
+      "correlation": 0.12228707164752811,
+      "p_random": 0.3301669833016698,
+      "p_shuffled": 0.04666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 55,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.003893479874353412,
+      "p_random": 0.5096490350964904,
+      "p_shuffled": 0.8066666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 183,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 56,
+      "label": "taxes and payments",
+      "description": "Words for taxes, salaries, dividends, and other payments.",
+      "content_words": [
+        "taxes",
+        "payments",
+        "words",
+        "salaries",
+        "dividends"
+      ],
+      "correlation": 0.40698731233420227,
+      "p_random": 0.0362963703629637,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 57,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.027804851008352487,
+      "p_random": 0.5506449355064493,
+      "p_shuffled": 0.9666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 133,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 58,
+      "label": "US presidents",
+      "description": "Names of American presidents and related historical figures.",
+      "content_words": [
+        "us",
+        "presidents",
+        "names",
+        "american",
+        "related",
+        "historical",
+        "figures"
+      ],
+      "correlation": 0.05886379878566301,
+      "p_random": 0.4176582341765823,
+      "p_shuffled": 0.3,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 59,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.009747715193090636,
+      "p_random": 0.5194480551944806,
+      "p_shuffled": 0.8833333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 93,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 60,
+      "label": "problems and crises",
+      "description": "Words for challenges, weaknesses, and unresolved crises.",
+      "content_words": [
+        "problems",
+        "crises",
+        "words",
+        "challenges",
+        "weaknesses",
+        "unresolved"
+      ],
+      "correlation": 0.37392921205948304,
+      "p_random": 0.05449455054494551,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 61,
+      "label": "guns and explosives",
+      "description": "Words for firearms, artillery, and ammunition.",
+      "content_words": [
+        "guns",
+        "explosives",
+        "words",
+        "firearms",
+        "artillery",
+        "ammunition"
+      ],
+      "correlation": 0.3048603151098041,
+      "p_random": 0.0943905609439056,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 62,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.01282281625204828,
+      "p_random": 0.48405159484051596,
+      "p_shuffled": 0.5733333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 32,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 63,
+      "label": "economic indicators",
+      "description": "Words for inflation, growth, deficits, and economic forecasts.",
+      "content_words": [
+        "economic",
+        "indicators",
+        "words",
+        "inflation",
+        "growth",
+        "deficits",
+        "forecasts"
+      ],
+      "correlation": 0.379092243298639,
+      "p_random": 0.04939506049395061,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 64,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.002841396733621003,
+      "p_random": 0.507949205079492,
+      "p_shuffled": 0.78,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 187,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 65,
+      "label": "all-star sports honors",
+      "description": "Words for all-conference, all-state, and similar sports honors.",
+      "content_words": [
+        "all-star",
+        "sports",
+        "honors",
+        "words",
+        "all-conference",
+        "all-state",
+        "similar"
+      ],
+      "correlation": 0.35698856213895114,
+      "p_random": 0.0390960903909609,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 66,
+      "label": "change over time",
+      "description": "Words for gradual change, recovery, and progression.",
+      "content_words": [
+        "change",
+        "time",
+        "words",
+        "gradual",
+        "recovery",
+        "progression"
+      ],
+      "correlation": 0.06740188206365097,
+      "p_random": 0.40445955404459555,
+      "p_shuffled": 0.19333333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 28,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 67,
+      "label": "alcoholic drinks",
+      "description": "Words for beer, wine, liquor, and drinking.",
+      "content_words": [
+        "alcoholic",
+        "drinks",
+        "words",
+        "beer",
+        "wine",
+        "liquor",
+        "drinking"
+      ],
+      "correlation": 0.33344856642172127,
+      "p_random": 0.07219278072192781,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 68,
+      "label": "television and radio",
+      "description": "Words for broadcast channels, programs, and air times.",
+      "content_words": [
+        "television",
+        "radio",
+        "words",
+        "broadcast",
+        "channels",
+        "programs",
+        "air",
+        "times"
+      ],
+      "correlation": 0.2540565330762762,
+      "p_random": 0.16368363163683633,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 69,
+      "label": "harm and damage",
+      "description": "Words for undermining, injuring, and eroding something.",
+      "content_words": [
+        "harm",
+        "damage",
+        "words",
+        "undermining",
+        "injuring",
+        "something"
+      ],
+      "correlation": 0.18081808723943993,
+      "p_random": 0.24277572242775722,
+      "p_shuffled": 0.013333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 70,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.0008820355114239803,
+      "p_random": 0.502049795020498,
+      "p_shuffled": 0.7233333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 94,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 71,
+      "label": "pleasant personalities",
+      "description": "Words for gracious, cheerful, and easy-going temperaments.",
+      "content_words": [
+        "pleasant",
+        "personalities",
+        "words",
+        "gracious",
+        "cheerful",
+        "easy-going"
+      ],
+      "correlation": 0.5095420601424802,
+      "p_random": 0.00019998000199980003,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": true,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 72,
+      "label": "websites and social media",
+      "description": "Names of websites, social networks, and online services.",
+      "content_words": [
+        "websites",
+        "social",
+        "media",
+        "names",
+        "networks",
+        "online",
+        "services"
+      ],
+      "correlation": 0.19039394904612295,
+      "p_random": 0.23167683231676833,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 73,
+      "label": "short abbreviations",
+      "description": "Very short abbreviations and letter codes.",
+      "content_words": [
+        "short",
+        "letter",
+        "codes"
+      ],
+      "correlation": 0.03163474609243943,
+      "p_random": 0.45565443455654436,
+      "p_shuffled": 0.47,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 24,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 74,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -8.288402751138488e-05,
+      "p_random": 0.5036496350364964,
+      "p_shuffled": 0.74,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 241,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 75,
+      "label": "passive participles",
+      "description": "Past participles used in passive constructions such as being repaired.",
+      "content_words": [
+        "passive",
+        "past",
+        "used",
+        "constructions",
+        "repaired"
+      ],
+      "correlation": 0.13269730976474947,
+      "p_random": 0.30596940305969406,
+      "p_shuffled": 0.023333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 5,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 76,
+      "label": "French language and places",
+      "description": "French words, names, and places.",
+      "content_words": [
+        "french",
+        "language",
+        "places",
+        "words",
+        "names"
+      ],
+      "correlation": 0.07774547260997197,
+      "p_random": 0.39276072392760725,
+      "p_shuffled": 0.17666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 77,
+      "label": "intensifying adverbs",
+      "description": "Adverbs that intensify an adjective, such as extremely or horribly.",
+      "content_words": [
+        "adjective",
+        "extremely",
+        "horribly"
+      ],
+      "correlation": 0.41773831091781,
+      "p_random": 0.006099390060993901,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 78,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.015272128163904651,
+      "p_random": 0.47975202479752027,
+      "p_shuffled": 0.5466666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 58,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 79,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.003129430800274484,
+      "p_random": 0.5083491650834917,
+      "p_shuffled": 0.7966666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 128,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 80,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.005442477293477997,
+      "p_random": 0.4948505149485051,
+      "p_shuffled": 0.65,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 66,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 81,
+      "label": "multi-game sports series",
+      "description": "Words for best-of series, overtimes, and multi-game matches.",
+      "content_words": [
+        "sports",
+        "series",
+        "words",
+        "best-of",
+        "matches"
+      ],
+      "correlation": -0.014674675108355364,
+      "p_random": 0.5287471252874713,
+      "p_shuffled": 0.9266666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 23,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 82,
+      "label": "African countries",
+      "description": "Names of African countries and peoples.",
+      "content_words": [
+        "african",
+        "countries",
+        "names",
+        "peoples"
+      ],
+      "correlation": 0.13019472259792758,
+      "p_random": 0.3147685231476852,
+      "p_shuffled": 0.03333333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 83,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.0012482150336217074,
+      "p_random": 0.5013498650134987,
+      "p_shuffled": 0.72,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 96,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 84,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.018578229554258342,
+      "p_random": 0.5342465753424658,
+      "p_shuffled": 0.94,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 289,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 85,
+      "label": "Balkan conflict",
+      "description": "Words for the Balkans, the Hague, and war-crimes politics.",
+      "content_words": [
+        "conflict",
+        "words",
+        "balkans",
+        "hague",
+        "war-crimes",
+        "politics"
+      ],
+      "correlation": 0.13506923067816362,
+      "p_random": 0.29647035296470353,
+      "p_shuffled": 0.03333333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 86,
+      "label": "cheering and shouting",
+      "description": "Words for crowd noise, laughter, and crying out.",
+      "content_words": [
+        "cheering",
+        "shouting",
+        "words",
+        "crowd",
+        "noise",
+        "laughter",
+        "crying",
+        "out"
+      ],
+      "correlation": 0.30700579076473816,
+      "p_random": 0.10108989101089891,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 87,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.008407351884296825,
+      "p_random": 0.48985101489851013,
+      "p_shuffled": 0.6166666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 91,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 88,
+      "label": "Atlanta and Georgia",
+      "description": "Names tied to Atlanta, Georgia, and its newspapers.",
+      "content_words": [
+        "atlanta",
+        "georgia",
+        "names",
+        "tied",
+        "newspapers"
+      ],
+      "correlation": 0.05239825074756755,
+      "p_random": 0.42525747425257476,
+      "p_shuffled": 0.32,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 89,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.017504403653135867,
+      "p_random": 0.47405259474052597,
+      "p_shuffled": 0.5233333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 165,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 90,
+      "label": "interest rates",
+      "description": "Words for yields, discounts, maturities, and interest rates.",
+      "content_words": [
+        "interest",
+        "rates",
+        "words",
+        "yields",
+        "discounts"
+      ],
+      "correlation": 0.05447146844696569,
+      "p_random": 0.418958104189581,
+      "p_shuffled": 0.2733333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 3,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 91,
+      "label": "celebrations and festivals",
+      "description": "Words for parties, festivals, weddings, and commemorations.",
+      "content_words": [
+        "celebrations",
+        "festivals",
+        "words",
+        "parties",
+        "weddings"
+      ],
+      "correlation": 0.32956690448298953,
+      "p_random": 0.08239176082391761,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 92,
+      "label": "ships and navies",
+      "description": "Words for ships, submarines, and naval voyages.",
+      "content_words": [
+        "ships",
+        "words",
+        "submarines",
+        "naval"
+      ],
+      "correlation": 0.34631978344210074,
+      "p_random": 0.06819318068193181,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 93,
+      "label": "construction materials",
+      "description": "Words for metals, insulation, rubber, and other materials.",
+      "content_words": [
+        "construction",
+        "materials",
+        "words",
+        "metals",
+        "insulation",
+        "rubber"
+      ],
+      "correlation": 0.25804206107932615,
+      "p_random": 0.141985801419858,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 94,
+      "label": "golf",
+      "description": "Words for golf courses, scores, and tournaments.",
+      "content_words": [
+        "golf",
+        "words",
+        "courses",
+        "scores",
+        "tournaments"
+      ],
+      "correlation": 0.18090493173293493,
+      "p_random": 0.24217578242175783,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 95,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.0015379225854719126,
+      "p_random": 0.505949405059494,
+      "p_shuffled": 0.7533333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 161,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 96,
+      "label": "visas and permits",
+      "description": "Words for passports, visas, patents, and official permits.",
+      "content_words": [
+        "visas",
+        "permits",
+        "words",
+        "passports",
+        "patents",
+        "official"
+      ],
+      "correlation": 0.11401612263328766,
+      "p_random": 0.32756724327567244,
+      "p_shuffled": 0.056666666666666664,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 97,
+      "label": "books and publishing",
+      "description": "Words for novels, memoirs, and published books.",
+      "content_words": [
+        "books",
+        "publishing",
+        "words",
+        "novels",
+        "memoirs",
+        "published"
+      ],
+      "correlation": 0.3569585436802569,
+      "p_random": 0.06229377062293771,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 98,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.0047459312256973914,
+      "p_random": 0.5111488851114888,
+      "p_shuffled": 0.8233333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 297,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 99,
+      "label": "nutrition",
+      "description": "Words for fats, calories, vitamins, and diet.",
+      "content_words": [
+        "nutrition",
+        "words",
+        "fats",
+        "calories",
+        "vitamins",
+        "diet"
+      ],
+      "correlation": 0.2829313950648915,
+      "p_random": 0.0851914808519148,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 100,
+      "label": "Japan",
+      "description": "Japanese places, companies, and cultural words.",
+      "content_words": [
+        "japan",
+        "japanese",
+        "places",
+        "companies",
+        "cultural",
+        "words"
+      ],
+      "correlation": 0.08131271958111946,
+      "p_random": 0.38676132386761325,
+      "p_shuffled": 0.15333333333333332,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 101,
+      "label": "ice hockey",
+      "description": "Names of National Hockey League teams and hockey terms.",
+      "content_words": [
+        "ice",
+        "hockey",
+        "names",
+        "national",
+        "league",
+        "teams",
+        "terms"
+      ],
+      "correlation": 0.11515132509176859,
+      "p_random": 0.33396660333966605,
+      "p_shuffled": 0.056666666666666664,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 102,
+      "label": "a- prefixed compounds",
+      "description": "Hyphenated phrases that start with a, such as a-mile and a-share.",
+      "content_words": [
+        "compounds",
+        "phrases",
+        "start",
+        "a-mile",
+        "a-share"
+      ],
+      "correlation": 0.19771530006166152,
+      "p_random": 0.14458554144585542,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 103,
+      "label": "movies and Hollywood",
+      "description": "Words for films, studios, actors, and the box office.",
+      "content_words": [
+        "movies",
+        "hollywood",
+        "words",
+        "films",
+        "studios",
+        "actors",
+        "box",
+        "office"
+      ],
+      "correlation": 0.27186137686008766,
+      "p_random": 0.14488551144885511,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 104,
+      "label": "weather",
+      "description": "Words for temperature, rain, humidity, and the sky.",
+      "content_words": [
+        "weather",
+        "words",
+        "temperature",
+        "rain",
+        "humidity",
+        "sky"
+      ],
+      "correlation": 0.2900869709876171,
+      "p_random": 0.11398860113988601,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 105,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.005236467665600263,
+      "p_random": 0.4948505149485051,
+      "p_shuffled": 0.66,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 284,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 106,
+      "label": "military units",
+      "description": "Words for brigades, squadrons, marines, and command.",
+      "content_words": [
+        "military",
+        "units",
+        "words",
+        "brigades",
+        "marines",
+        "command"
+      ],
+      "correlation": 0.36622188837432407,
+      "p_random": 0.06679332066793321,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 107,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.006998741425828128,
+      "p_random": 0.49265073492650735,
+      "p_shuffled": 0.63,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 178,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 108,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.02043596708756699,
+      "p_random": 0.5374462553744626,
+      "p_shuffled": 0.95,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 197,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 109,
+      "label": "critical acclaim",
+      "description": "Words for reviews, praise, and audience reception.",
+      "content_words": [
+        "critical",
+        "acclaim",
+        "words",
+        "reviews",
+        "praise",
+        "audience",
+        "reception"
+      ],
+      "correlation": 0.27238916925144324,
+      "p_random": 0.1374862513748625,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 110,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.019066847000509434,
+      "p_random": 0.47165283471652836,
+      "p_shuffled": 0.5066666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 62,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 111,
+      "label": "awards and prizes",
+      "description": "Words for awards, nominations, and trophies.",
+      "content_words": [
+        "awards",
+        "prizes",
+        "words",
+        "nominations",
+        "trophies"
+      ],
+      "correlation": 0.3603697951603491,
+      "p_random": 0.05549445055494451,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 112,
+      "label": "mortgages and banking",
+      "description": "Words for loans, lenders, defaults, and collateral.",
+      "content_words": [
+        "mortgages",
+        "banking",
+        "words",
+        "loans",
+        "lenders",
+        "collateral"
+      ],
+      "correlation": 0.4000454374722987,
+      "p_random": 0.03469653034696531,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 113,
+      "label": "Christian churches",
+      "description": "Words for Christian denominations, clergy, and theology.",
+      "content_words": [
+        "christian",
+        "churches",
+        "words",
+        "denominations",
+        "clergy",
+        "theology"
+      ],
+      "correlation": 0.41170919019552976,
+      "p_random": 0.029397060293970604,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 114,
+      "label": "comparative adjectives",
+      "description": "Comparative adjectives such as smarter, taller, and richer.",
+      "content_words": [
+        "comparative",
+        "smarter",
+        "taller",
+        "richer"
+      ],
+      "correlation": 0.4781868727903108,
+      "p_random": 0.0012998700129987,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 115,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.010788535954912018,
+      "p_random": 0.48685131486851313,
+      "p_shuffled": 0.5933333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 167,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 116,
+      "label": "emotional reactions",
+      "description": "Words for being frightened, amused, ashamed, or exhausted.",
+      "content_words": [
+        "emotional",
+        "reactions",
+        "words",
+        "frightened",
+        "amused",
+        "ashamed",
+        "exhausted"
+      ],
+      "correlation": 0.2737879530639488,
+      "p_random": 0.1171882811718828,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 117,
+      "label": "Southeast Asia",
+      "description": "Names of Southeast Asian countries and cities.",
+      "content_words": [
+        "southeast",
+        "asia",
+        "names",
+        "asian",
+        "countries",
+        "cities"
+      ],
+      "correlation": 0.007855609938635622,
+      "p_random": 0.49205079492050796,
+      "p_shuffled": 0.7,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 25,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 118,
+      "label": "murders",
+      "description": "Words for killings, assassinations, and murder victims.",
+      "content_words": [
+        "murders",
+        "words",
+        "killings",
+        "murder",
+        "victims"
+      ],
+      "correlation": 0.21248027826651208,
+      "p_random": 0.20037996200379962,
+      "p_shuffled": 0.01,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 119,
+      "label": "investigations and intelligence",
+      "description": "Words for investigations, subpoenas, and intelligence agencies.",
+      "content_words": [
+        "investigations",
+        "intelligence",
+        "words",
+        "agencies"
+      ],
+      "correlation": 0.25587791579847574,
+      "p_random": 0.15758424157584242,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 120,
+      "label": "drugs and organized crime",
+      "description": "Words for narcotics, smuggling, gangs, and cartels.",
+      "content_words": [
+        "drugs",
+        "organized",
+        "crime",
+        "words",
+        "narcotics",
+        "smuggling",
+        "gangs"
+      ],
+      "correlation": 0.2536974740559675,
+      "p_random": 0.15648435156484353,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 121,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.009824844369798403,
+      "p_random": 0.48855114488551143,
+      "p_shuffled": 0.6066666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 159,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 122,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.19331549390283337,
+      "p_random": 0.7866213378662134,
+      "p_shuffled": 1.0,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 120,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 123,
+      "label": "piles and waste",
+      "description": "Words for heaps, debris, dumps, and discarded things.",
+      "content_words": [
+        "piles",
+        "waste",
+        "words",
+        "heaps",
+        "debris",
+        "dumps",
+        "discarded",
+        "things"
+      ],
+      "correlation": 0.3450448563999706,
+      "p_random": 0.06779322067793221,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 124,
+      "label": "family relatives",
+      "description": "Words for parents, siblings, cousins, and grandparents.",
+      "content_words": [
+        "family",
+        "relatives",
+        "words",
+        "parents",
+        "siblings",
+        "cousins",
+        "grandparents"
+      ],
+      "correlation": 0.3186850461398579,
+      "p_random": 0.0958904109589041,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 125,
+      "label": "mental disorders",
+      "description": "Words for psychiatric and neurological disorders.",
+      "content_words": [
+        "mental",
+        "disorders",
+        "words",
+        "psychiatric",
+        "neurological"
+      ],
+      "correlation": 0.36560722888836195,
+      "p_random": 0.0367963203679632,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 126,
+      "label": "superheroes and monsters",
+      "description": "Words for comic-book heroes, monsters, and fantasy creatures.",
+      "content_words": [
+        "superheroes",
+        "monsters",
+        "words",
+        "comic-book",
+        "heroes",
+        "fantasy",
+        "creatures"
+      ],
+      "correlation": 0.44929834256927387,
+      "p_random": 0.006199380061993801,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 127,
+      "label": "medicines",
+      "description": "Words for prescription drugs, doses, and medical treatments.",
+      "content_words": [
+        "medicines",
+        "words",
+        "prescription",
+        "drugs",
+        "doses",
+        "medical",
+        "treatments"
+      ],
+      "correlation": 0.3097718062149006,
+      "p_random": 0.09209079092090791,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 128,
+      "label": "bombings and fatal attacks",
+      "description": "Words for explosions, bombers, and deadly crashes.",
+      "content_words": [
+        "bombings",
+        "fatal",
+        "attacks",
+        "words",
+        "explosions",
+        "bombers",
+        "deadly",
+        "crashes"
+      ],
+      "correlation": 0.33727156481397186,
+      "p_random": 0.07699230076992301,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 129,
+      "label": "software and computing",
+      "description": "Words for operating systems, browsers, and programming.",
+      "content_words": [
+        "software",
+        "computing",
+        "words",
+        "operating",
+        "systems",
+        "programming"
+      ],
+      "correlation": 0.25346909714874294,
+      "p_random": 0.1486851314868513,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 130,
+      "label": "India",
+      "description": "Indian states, cities, and political names.",
+      "content_words": [
+        "india",
+        "indian",
+        "states",
+        "cities",
+        "political",
+        "names"
+      ],
+      "correlation": 0.1341170623608412,
+      "p_random": 0.3116688331166883,
+      "p_shuffled": 0.02666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 131,
+      "label": "photographed people",
+      "description": "Words for people posing, sitting, and being photographed.",
+      "content_words": [
+        "photographed",
+        "people",
+        "words",
+        "posing",
+        "sitting"
+      ],
+      "correlation": 0.17440482588117295,
+      "p_random": 0.2516748325167483,
+      "p_shuffled": 0.016666666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 132,
+      "label": "hip-hop",
+      "description": "Names of rappers and words for rap and hip-hop.",
+      "content_words": [
+        "hip-hop",
+        "names",
+        "rappers",
+        "words",
+        "rap"
+      ],
+      "correlation": 0.11868336037036319,
+      "p_random": 0.3104689531046895,
+      "p_shuffled": 0.02666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 3,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 133,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.01109199782674562,
+      "p_random": 0.48675132486751327,
+      "p_shuffled": 0.59,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 19,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 134,
+      "label": "Korea",
+      "description": "Korean names, places, and companies.",
+      "content_words": [
+        "korea",
+        "korean",
+        "names",
+        "places",
+        "companies"
+      ],
+      "correlation": 0.09763257248126507,
+      "p_random": 0.36406359364063595,
+      "p_shuffled": 0.1,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 135,
+      "label": "retail stores",
+      "description": "Words for shops, supermarkets, and retail chains.",
+      "content_words": [
+        "retail",
+        "stores",
+        "words",
+        "shops",
+        "supermarkets",
+        "chains"
+      ],
+      "correlation": 0.33758893968191866,
+      "p_random": 0.0724927507249275,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 136,
+      "label": "California",
+      "description": "California cities and place names.",
+      "content_words": [
+        "california",
+        "cities",
+        "place",
+        "names"
+      ],
+      "correlation": 0.09618231534054156,
+      "p_random": 0.3655634436556344,
+      "p_shuffled": 0.09666666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 137,
+      "label": "mobile phones",
+      "description": "Words for smartphones, carriers, and mobile devices.",
+      "content_words": [
+        "mobile",
+        "phones",
+        "words",
+        "smartphones",
+        "carriers",
+        "devices"
+      ],
+      "correlation": 0.2504439843715457,
+      "p_random": 0.13928607139286073,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 138,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.012184464155181148,
+      "p_random": 0.5226477352264773,
+      "p_shuffled": 0.9066666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 206,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 139,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.003167332166915019,
+      "p_random": 0.49835016498350165,
+      "p_shuffled": 0.6833333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 98,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 140,
+      "label": "historical periods",
+      "description": "Words for centuries and historical eras.",
+      "content_words": [
+        "historical",
+        "periods",
+        "words",
+        "centuries"
+      ],
+      "correlation": 0.17281223212733096,
+      "p_random": 0.2511748825117488,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 141,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.014843319618173511,
+      "p_random": 0.4804519548045195,
+      "p_shuffled": 0.5566666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 121,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 142,
+      "label": "decline and descent",
+      "description": "Words for slipping, descending, and moving toward a brink.",
+      "content_words": [
+        "decline",
+        "descent",
+        "words",
+        "slipping",
+        "descending",
+        "moving",
+        "toward",
+        "brink"
+      ],
+      "correlation": 0.18255761521578434,
+      "p_random": 0.23987601239876014,
+      "p_shuffled": 0.01,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 143,
+      "label": "ancient empires",
+      "description": "Words for Greek, Roman, Byzantine, and Ottoman antiquity.",
+      "content_words": [
+        "ancient",
+        "empires",
+        "words",
+        "greek",
+        "roman",
+        "byzantine",
+        "ottoman",
+        "antiquity"
+      ],
+      "correlation": 0.16014826116131678,
+      "p_random": 0.2465753424657534,
+      "p_shuffled": 0.02,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 144,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.00857079445733013,
+      "p_random": 0.5168483151684832,
+      "p_shuffled": 0.8666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 201,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 145,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.02013634367524568,
+      "p_random": 0.47015298470152983,
+      "p_shuffled": 0.4866666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 76,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 146,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.0038304234418499407,
+      "p_random": 0.49735026497350265,
+      "p_shuffled": 0.6666666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 240,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 147,
+      "label": "Germany",
+      "description": "German names, places, and German words.",
+      "content_words": [
+        "germany",
+        "german",
+        "names",
+        "places",
+        "words"
+      ],
+      "correlation": 0.14196799007491256,
+      "p_random": 0.29947005299470053,
+      "p_shuffled": 0.013333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 148,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.0023252965933562523,
+      "p_random": 0.5071492850714928,
+      "p_shuffled": 0.7733333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 294,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 149,
+      "label": "surveys and measurements",
+      "description": "Words for polls, measurements, and statistical results.",
+      "content_words": [
+        "surveys",
+        "measurements",
+        "words",
+        "polls",
+        "statistical",
+        "results"
+      ],
+      "correlation": 0.2447746216422514,
+      "p_random": 0.16098390160983903,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 150,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.004452960056610241,
+      "p_random": 0.4961503849615039,
+      "p_shuffled": 0.6633333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 35,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 151,
+      "label": "geology",
+      "description": "Words for rocks, strata, volcanoes, and erosion.",
+      "content_words": [
+        "geology",
+        "words",
+        "rocks",
+        "strata",
+        "volcanoes",
+        "erosion"
+      ],
+      "correlation": 0.4044621606952604,
+      "p_random": 0.0201979802019798,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 152,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.015703864749830664,
+      "p_random": 0.5295470452954705,
+      "p_shuffled": 0.9166666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 266,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 153,
+      "label": "Romance-language function words",
+      "description": "Short function words from Spanish, French, and related languages.",
+      "content_words": [
+        "function",
+        "words",
+        "short",
+        "spanish",
+        "french",
+        "related",
+        "languages"
+      ],
+      "correlation": 0.02053756747972917,
+      "p_random": 0.47525247475252475,
+      "p_shuffled": 0.5666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 227,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 154,
+      "label": "mountains and climbing",
+      "description": "Words for peaks, slopes, glaciers, and climbing.",
+      "content_words": [
+        "mountains",
+        "climbing",
+        "words",
+        "peaks",
+        "slopes",
+        "glaciers"
+      ],
+      "correlation": 0.31130529510881266,
+      "p_random": 0.0846915308469153,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 155,
+      "label": "superlatives",
+      "description": "Superlative adjectives such as fastest, tallest, and largest.",
+      "content_words": [
+        "fastest",
+        "tallest",
+        "largest"
+      ],
+      "correlation": 0.3393941281533034,
+      "p_random": 0.054094590540945904,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 156,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.016678060923110225,
+      "p_random": 0.47615238476152383,
+      "p_shuffled": 0.53,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 86,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 157,
+      "label": "basketball",
+      "description": "Names of National Basketball Association teams and basketball terms.",
+      "content_words": [
+        "basketball",
+        "names",
+        "national",
+        "association",
+        "teams",
+        "terms"
+      ],
+      "correlation": 0.09356226572656277,
+      "p_random": 0.36796320367963203,
+      "p_shuffled": 0.1,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 3,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 158,
+      "label": "condolences and respect",
+      "description": "Words for sympathy, thanks, salutes, and devotion.",
+      "content_words": [
+        "condolences",
+        "respect",
+        "words",
+        "sympathy",
+        "thanks",
+        "devotion"
+      ],
+      "correlation": 0.23175871010842786,
+      "p_random": 0.17018298170182983,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 159,
+      "label": "world capitals",
+      "description": "Names of capital cities around the world.",
+      "content_words": [
+        "world",
+        "capitals",
+        "names",
+        "capital",
+        "cities",
+        "around"
+      ],
+      "correlation": 0.15654358343968983,
+      "p_random": 0.27957204279572045,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 160,
+      "label": "smoking",
+      "description": "Words for cigarettes, cigars, and smoking.",
+      "content_words": [
+        "smoking",
+        "words",
+        "cigarettes",
+        "cigars"
+      ],
+      "correlation": 0.24237396881996964,
+      "p_random": 0.1498850114988501,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 161,
+      "label": "goals and achievement",
+      "description": "Words for objectives, targets, and accomplishing goals.",
+      "content_words": [
+        "goals",
+        "achievement",
+        "words",
+        "objectives",
+        "targets"
+      ],
+      "correlation": 0.16465600650470041,
+      "p_random": 0.2575742425757424,
+      "p_shuffled": 0.013333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 162,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.006229862356511531,
+      "p_random": 0.49365063493650635,
+      "p_shuffled": 0.64,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 229,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 163,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.03523232311260629,
+      "p_random": 0.44565543445655437,
+      "p_shuffled": 0.37333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 34,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 164,
+      "label": "ordinal numbers",
+      "description": "Spelled-out ordinals such as fifty-fourth and forty-third.",
+      "content_words": [
+        "numbers",
+        "fifty-fourth",
+        "forty-third"
+      ],
+      "correlation": 0.6816727844623682,
+      "p_random": 9.999000099990002e-05,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": true,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 165,
+      "label": "coups and repression",
+      "description": "Words for coups, dictators, invasions, and repression.",
+      "content_words": [
+        "repression",
+        "words"
+      ],
+      "correlation": 0.17437776267407523,
+      "p_random": 0.23247675232476753,
+      "p_shuffled": 0.013333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 3,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 166,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.003682029317546154,
+      "p_random": 0.4978502149785021,
+      "p_shuffled": 0.67,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 52,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 167,
+      "label": "popular music",
+      "description": "Words for bands, albums, singers, and popular genres.",
+      "content_words": [
+        "popular",
+        "music",
+        "words",
+        "bands",
+        "albums",
+        "singers",
+        "genres"
+      ],
+      "correlation": 0.34596791996440784,
+      "p_random": 0.06679332066793321,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 168,
+      "label": "Australian rugby",
+      "description": "Words for Australian and New Zealand rugby.",
+      "content_words": [
+        "australian",
+        "rugby",
+        "words",
+        "new",
+        "zealand"
+      ],
+      "correlation": 0.1782331447992558,
+      "p_random": 0.2512748725127487,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 169,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.015483043274318407,
+      "p_random": 0.47895210478952105,
+      "p_shuffled": 0.5433333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 158,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 170,
+      "label": "New York",
+      "description": "New York places and New York newspapers.",
+      "content_words": [
+        "new",
+        "york",
+        "places",
+        "newspapers"
+      ],
+      "correlation": 0.08944807501598746,
+      "p_random": 0.37606239376062395,
+      "p_shuffled": 0.14,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 171,
+      "label": "street protests",
+      "description": "Words for demonstrations, chanting, and street clashes.",
+      "content_words": [
+        "street",
+        "protests",
+        "words",
+        "demonstrations",
+        "chanting",
+        "clashes"
+      ],
+      "correlation": 0.28799741086060954,
+      "p_random": 0.12408759124087591,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 172,
+      "label": "the US Congress",
+      "description": "Words for the Senate, bills, and American lawmakers.",
+      "content_words": [
+        "us",
+        "congress",
+        "words",
+        "senate",
+        "bills",
+        "american",
+        "lawmakers"
+      ],
+      "correlation": 0.1889543936331454,
+      "p_random": 0.23797620237976203,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 173,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.06698745576469589,
+      "p_random": 0.39876012398760124,
+      "p_shuffled": 0.18,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 7,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 174,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.011372179290914755,
+      "p_random": 0.5217478252174782,
+      "p_shuffled": 0.9033333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 254,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 175,
+      "label": "professions",
+      "description": "Names of skilled professions such as poet, painter, and physician.",
+      "content_words": [
+        "professions",
+        "names",
+        "skilled",
+        "poet",
+        "painter",
+        "physician"
+      ],
+      "correlation": 0.2995766449672143,
+      "p_random": 0.0978902109789021,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 176,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.013622380875109636,
+      "p_random": 0.48275172482751727,
+      "p_shuffled": 0.5633333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 213,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 177,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.01752879080842151,
+      "p_random": 0.47405259474052597,
+      "p_shuffled": 0.52,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 175,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 178,
+      "label": "Arabic and Islamic names",
+      "description": "Arabic personal names and Islamic religious titles.",
+      "content_words": [
+        "arabic",
+        "islamic",
+        "names",
+        "personal",
+        "religious",
+        "titles"
+      ],
+      "correlation": 0.1379641327325902,
+      "p_random": 0.3017698230176982,
+      "p_shuffled": 0.013333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 179,
+      "label": "railways",
+      "description": "Words for trains, railroads, and rail transit.",
+      "content_words": [
+        "railways",
+        "words",
+        "trains",
+        "railroads",
+        "rail",
+        "transit"
+      ],
+      "correlation": 0.36225625185985894,
+      "p_random": 0.05349465053494651,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 180,
+      "label": "verbs of effort",
+      "description": "Verbs for trying to change, organize, or manage something.",
+      "content_words": [
+        "verbs",
+        "effort",
+        "trying",
+        "change",
+        "organize",
+        "manage",
+        "something"
+      ],
+      "correlation": 0.28862582668647346,
+      "p_random": 0.1336866313368663,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 181,
+      "label": "colors",
+      "description": "Words for colors and coloring.",
+      "content_words": [
+        "colors",
+        "words",
+        "coloring"
+      ],
+      "correlation": 0.24209184215666343,
+      "p_random": 0.13438656134386562,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 182,
+      "label": "rivers and water",
+      "description": "Words for dams, rivers, lakes, and flowing water.",
+      "content_words": [
+        "rivers",
+        "water",
+        "words",
+        "dams",
+        "lakes",
+        "flowing"
+      ],
+      "correlation": 0.28610093462058794,
+      "p_random": 0.11788821117888211,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 183,
+      "label": "stock prices",
+      "description": "Words for stock indexes, trading, and market moves.",
+      "content_words": [
+        "stock",
+        "prices",
+        "words",
+        "indexes",
+        "trading",
+        "market",
+        "moves"
+      ],
+      "correlation": 0.30305645928724323,
+      "p_random": 0.1156884311568843,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 184,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.007270687890494816,
+      "p_random": 0.5151484851514848,
+      "p_shuffled": 0.8533333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 143,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 185,
+      "label": "animals",
+      "description": "Words for mammals, birds, fish, and other animals.",
+      "content_words": [
+        "animals",
+        "words",
+        "mammals",
+        "birds",
+        "fish"
+      ],
+      "correlation": 0.3937302838802463,
+      "p_random": 0.040195980401959805,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 186,
+      "label": "mathematics",
+      "description": "Words for equations, algebra, and mathematical objects.",
+      "content_words": [
+        "mathematics",
+        "words",
+        "equations",
+        "algebra",
+        "mathematical",
+        "objects"
+      ],
+      "correlation": 0.4420170993934291,
+      "p_random": 0.0057994200579942,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 187,
+      "label": "treaties and agreements",
+      "description": "Words for accords, truces, and negotiated deals.",
+      "content_words": [
+        "treaties",
+        "agreements",
+        "words",
+        "negotiated",
+        "deals"
+      ],
+      "correlation": 0.30377173820065456,
+      "p_random": 0.0988901109889011,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 188,
+      "label": "warnings and danger",
+      "description": "Words for alerts, hazards, and safety warnings.",
+      "content_words": [
+        "warnings",
+        "danger",
+        "words",
+        "alerts",
+        "hazards",
+        "safety"
+      ],
+      "correlation": 0.26867745352254135,
+      "p_random": 0.1376862313768623,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 189,
+      "label": "cricket",
+      "description": "Words for cricket batting, bowling, and matches.",
+      "content_words": [
+        "cricket",
+        "words",
+        "batting",
+        "bowling",
+        "matches"
+      ],
+      "correlation": 0.2937930843386192,
+      "p_random": 0.1116888311168883,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 190,
+      "label": "lawsuits",
+      "description": "Words for suits, libel, patents, and litigation.",
+      "content_words": [
+        "lawsuits",
+        "words",
+        "suits",
+        "libel",
+        "patents",
+        "litigation"
+      ],
+      "correlation": 0.29563840058210733,
+      "p_random": 0.10108989101089891,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 191,
+      "label": "jobs and wages",
+      "description": "Words for workers, jobs, and wages.",
+      "content_words": [
+        "jobs",
+        "wages",
+        "words",
+        "workers"
+      ],
+      "correlation": 0.21864745412757589,
+      "p_random": 0.19788021197880212,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 192,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.049610237795884866,
+      "p_random": 0.5857414258574143,
+      "p_shuffled": 0.99,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 25,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 193,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.005998534606536971,
+      "p_random": 0.5133486651334866,
+      "p_shuffled": 0.8333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 286,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 194,
+      "label": "prisons and captivity",
+      "description": "Words for prisons, inmates, torture, and captivity.",
+      "content_words": [
+        "prisons",
+        "captivity",
+        "words",
+        "inmates",
+        "torture"
+      ],
+      "correlation": 0.3270546125058602,
+      "p_random": 0.08299170082991701,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 195,
+      "label": "American football",
+      "description": "Names of National Football League teams and football terms.",
+      "content_words": [
+        "american",
+        "football",
+        "names",
+        "national",
+        "league",
+        "teams",
+        "terms"
+      ],
+      "correlation": 0.145395938711186,
+      "p_random": 0.2953704629537046,
+      "p_shuffled": 0.016666666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 4,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 196,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.007381666507710356,
+      "p_random": 0.49225077492250774,
+      "p_shuffled": 0.6233333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 131,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 197,
+      "label": "clothing",
+      "description": "Words for garments and things people wear.",
+      "content_words": [
+        "clothing",
+        "words",
+        "garments",
+        "things",
+        "people",
+        "wear"
+      ],
+      "correlation": 0.24129186801560604,
+      "p_random": 0.1760823917608239,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 198,
+      "label": "courts and trials",
+      "description": "Words for judges, juries, appeals, and verdicts.",
+      "content_words": [
+        "courts",
+        "trials",
+        "words",
+        "judges",
+        "appeals"
+      ],
+      "correlation": 0.2941164025592343,
+      "p_random": 0.12048795120487951,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 199,
+      "label": "baseball",
+      "description": "Names of baseball teams and baseball terms.",
+      "content_words": [
+        "baseball",
+        "names",
+        "teams",
+        "terms"
+      ],
+      "correlation": 0.15192964373104983,
+      "p_random": 0.2830716928307169,
+      "p_shuffled": 0.013333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 200,
+      "label": "moral condemnation",
+      "description": "Words that harshly condemn behavior as cowardly or disgraceful.",
+      "content_words": [
+        "moral",
+        "condemnation",
+        "words",
+        "harshly",
+        "condemn",
+        "behavior",
+        "cowardly",
+        "disgraceful"
+      ],
+      "correlation": 0.39021324320479034,
+      "p_random": 0.025997400259974,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 201,
+      "label": "astronomy",
+      "description": "Words for stars, orbits, galaxies, and astronomers.",
+      "content_words": [
+        "astronomy",
+        "words",
+        "stars",
+        "orbits",
+        "galaxies",
+        "astronomers"
+      ],
+      "correlation": 0.3436216307074823,
+      "p_random": 0.050294970502949704,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 202,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.005657498173487027,
+      "p_random": 0.49475052494750527,
+      "p_shuffled": 0.6466666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 231,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 203,
+      "label": "rooms and interiors",
+      "description": "Words for bedrooms, bathrooms, and rooms inside a building.",
+      "content_words": [
+        "rooms",
+        "interiors",
+        "words",
+        "bedrooms",
+        "bathrooms",
+        "inside",
+        "building"
+      ],
+      "correlation": 0.3533653913141872,
+      "p_random": 0.062193780621937804,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 204,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.00015466722541039167,
+      "p_random": 0.5028497150284972,
+      "p_shuffled": 0.7366666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 127,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 205,
+      "label": "interjections",
+      "description": "Exclamations and casual speech sounds.",
+      "content_words": [
+        "casual",
+        "speech",
+        "sounds"
+      ],
+      "correlation": 0.017379978096354953,
+      "p_random": 0.47585241475852413,
+      "p_shuffled": 0.5666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 173,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 206,
+      "label": "remaining unchanged",
+      "description": "Words for staying untouched, unaffected, or the same.",
+      "content_words": [
+        "remaining",
+        "unchanged",
+        "words",
+        "staying",
+        "untouched",
+        "unaffected"
+      ],
+      "correlation": 0.2777607540550287,
+      "p_random": 0.13538646135386462,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 207,
+      "label": "engines",
+      "description": "Words for engines, cylinders, and mechanical drive trains.",
+      "content_words": [
+        "engines",
+        "words",
+        "cylinders",
+        "mechanical",
+        "drive",
+        "trains"
+      ],
+      "correlation": 0.21656808866282726,
+      "p_random": 0.19088091190880913,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 208,
+      "label": "emotions",
+      "description": "Words for anger, jealousy, longing, and other feelings.",
+      "content_words": [
+        "emotions",
+        "words",
+        "anger",
+        "jealousy",
+        "longing",
+        "feelings"
+      ],
+      "correlation": 0.4310980423391247,
+      "p_random": 0.017698230176982303,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 209,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.016668853163545497,
+      "p_random": 0.5312468753124687,
+      "p_shuffled": 0.9266666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 205,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 210,
+      "label": "computer hardware",
+      "description": "Words for processors, chips, disks, and computer parts.",
+      "content_words": [
+        "computer",
+        "hardware",
+        "words",
+        "processors",
+        "chips",
+        "disks",
+        "parts"
+      ],
+      "correlation": 0.11777166553634058,
+      "p_random": 0.32156784321567844,
+      "p_shuffled": 0.05,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 211,
+      "label": "kinds of organizations",
+      "description": "Words for nonprofits, family-owned firms, and similar organizations.",
+      "content_words": [
+        "kinds",
+        "organizations",
+        "words",
+        "family-owned",
+        "firms",
+        "similar"
+      ],
+      "correlation": 0.10978218154356535,
+      "p_random": 0.3381661833816618,
+      "p_shuffled": 0.06666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 212,
+      "label": "universities",
+      "description": "Words for universities, degrees, and academic faculties.",
+      "content_words": [
+        "universities",
+        "words",
+        "degrees",
+        "academic",
+        "faculties"
+      ],
+      "correlation": 0.35324083394910927,
+      "p_random": 0.06129387061293871,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 213,
+      "label": "Italy",
+      "description": "Italian names, cities, and Italian words.",
+      "content_words": [
+        "italy",
+        "italian",
+        "names",
+        "cities",
+        "words"
+      ],
+      "correlation": 0.12535462171665862,
+      "p_random": 0.32156784321567844,
+      "p_shuffled": 0.03333333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 214,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.007541009596828611,
+      "p_random": 0.5155484451554845,
+      "p_shuffled": 0.8566666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 144,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 215,
+      "label": "nuclear proliferation",
+      "description": "Words for nuclear inspections, sanctions, and weapons programs.",
+      "content_words": [
+        "nuclear",
+        "proliferation",
+        "words",
+        "inspections",
+        "sanctions",
+        "weapons",
+        "programs"
+      ],
+      "correlation": 0.26215591910280484,
+      "p_random": 0.14538546145385461,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 216,
+      "label": "mail and identity documents",
+      "description": "Words for letters, postage, passports, and ballots.",
+      "content_words": [
+        "mail",
+        "identity",
+        "documents",
+        "words",
+        "letters",
+        "postage",
+        "passports",
+        "ballots"
+      ],
+      "correlation": 0.3446744125107496,
+      "p_random": 0.07649235076492351,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 217,
+      "label": "electronics and signals",
+      "description": "Words for cameras, antennas, audio gear, and transmitters.",
+      "content_words": [
+        "electronics",
+        "signals",
+        "words",
+        "cameras",
+        "antennas",
+        "audio",
+        "gear"
+      ],
+      "correlation": 0.36732670888581903,
+      "p_random": 0.0476952304769523,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 218,
+      "label": "French function words",
+      "description": "French particles and contractions such as de and la.",
+      "content_words": [
+        "french",
+        "function",
+        "words",
+        "particles",
+        "de",
+        "la"
+      ],
+      "correlation": 0.053099463022706454,
+      "p_random": 0.4246575342465753,
+      "p_shuffled": 0.35,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 5,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 219,
+      "label": "English male given names",
+      "description": "Common English male first names.",
+      "content_words": [
+        "english",
+        "male",
+        "given",
+        "names",
+        "common",
+        "first"
+      ],
+      "correlation": 0.16189561791468376,
+      "p_random": 0.2743725627437256,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 245,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 220,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.017897797021119325,
+      "p_random": 0.5333466653334666,
+      "p_shuffled": 0.9366666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 234,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 221,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.009914184185047963,
+      "p_random": 0.5194480551944806,
+      "p_shuffled": 0.8866666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 249,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 222,
+      "label": "durations of time",
+      "description": "Hyphenated spans such as seven-year and six-week.",
+      "content_words": [
+        "time",
+        "spans",
+        "seven-year",
+        "six-week"
+      ],
+      "correlation": 0.539771376766266,
+      "p_random": 9.999000099990002e-05,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": true,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 223,
+      "label": "terrorism",
+      "description": "Words for militants, bombers, and terrorist attacks.",
+      "content_words": [
+        "terrorism",
+        "words",
+        "militants",
+        "bombers",
+        "terrorist",
+        "attacks"
+      ],
+      "correlation": 0.282061647421471,
+      "p_random": 0.1274872512748725,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 224,
+      "label": "English counties",
+      "description": "Names of English counties and towns.",
+      "content_words": [
+        "english",
+        "counties",
+        "names",
+        "towns"
+      ],
+      "correlation": 0.12811507620116674,
+      "p_random": 0.31326867313268675,
+      "p_shuffled": 0.03666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 4,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 225,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.035003117544582206,
+      "p_random": 0.5643435656434357,
+      "p_shuffled": 0.9766666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 80,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 226,
+      "label": "spaceflight",
+      "description": "Words for astronauts, NASA, orbits, and spacecraft.",
+      "content_words": [
+        "words",
+        "astronauts",
+        "nasa",
+        "orbits",
+        "spacecraft"
+      ],
+      "correlation": 0.42792366465748494,
+      "p_random": 0.021097890210978902,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 227,
+      "label": "quality ratings",
+      "description": "Words for reviews, ratings, and judgments of quality.",
+      "content_words": [
+        "quality",
+        "ratings",
+        "words",
+        "reviews",
+        "judgments"
+      ],
+      "correlation": 0.09024772245493669,
+      "p_random": 0.3648635136486351,
+      "p_shuffled": 0.13,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 228,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.009287762565576273,
+      "p_random": 0.5176482351764824,
+      "p_shuffled": 0.88,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 126,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 229,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.004464520203929182,
+      "p_random": 0.5105489451054894,
+      "p_shuffled": 0.82,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 190,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 230,
+      "label": "restaurant food",
+      "description": "Words for meals, fast food, and restaurant dishes.",
+      "content_words": [
+        "restaurant",
+        "food",
+        "words",
+        "meals",
+        "fast",
+        "dishes"
+      ],
+      "correlation": 0.23655252459246012,
+      "p_random": 0.17298270172982702,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 231,
+      "label": "personal virtues",
+      "description": "Words for skill, patience, honesty, and similar virtues.",
+      "content_words": [
+        "personal",
+        "virtues",
+        "words",
+        "skill",
+        "patience",
+        "honesty",
+        "similar"
+      ],
+      "correlation": 0.31893521270430225,
+      "p_random": 0.09479052094790522,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 232,
+      "label": "Chinese surnames",
+      "description": "Chinese family names.",
+      "content_words": [
+        "chinese",
+        "family",
+        "names"
+      ],
+      "correlation": 0.15664245289546364,
+      "p_random": 0.2772722727727227,
+      "p_shuffled": 0.01,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 233,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.0016102578132078118,
+      "p_random": 0.5010498950104989,
+      "p_shuffled": 0.7133333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 39,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 234,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.006594131958620697,
+      "p_random": 0.49305069493050696,
+      "p_shuffled": 0.6366666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 140,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 235,
+      "label": "action verbs",
+      "description": "Third-person verbs for physical or social actions.",
+      "content_words": [
+        "action",
+        "verbs",
+        "third-person",
+        "physical",
+        "social",
+        "actions"
+      ],
+      "correlation": 0.06341674954862844,
+      "p_random": 0.39746025397460255,
+      "p_shuffled": 0.21666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 206,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 236,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.0038835911682512806,
+      "p_random": 0.5096490350964904,
+      "p_shuffled": 0.8033333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 184,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 237,
+      "label": "agriculture",
+      "description": "Words for crops, livestock, and farming.",
+      "content_words": [
+        "agriculture",
+        "words",
+        "crops",
+        "livestock",
+        "farming"
+      ],
+      "correlation": 0.33494597750846755,
+      "p_random": 0.0751924807519248,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 238,
+      "label": "horse racing",
+      "description": "Words for racehorses, stakes races, and breeding.",
+      "content_words": [
+        "horse",
+        "racing",
+        "words",
+        "stakes",
+        "races",
+        "breeding"
+      ],
+      "correlation": 0.25559522530294254,
+      "p_random": 0.15428457154284572,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 239,
+      "label": "corporate acquisitions",
+      "description": "Words for earnings, takeovers, and corporate ownership.",
+      "content_words": [
+        "corporate",
+        "acquisitions",
+        "words",
+        "earnings",
+        "ownership"
+      ],
+      "correlation": 0.27775334028560195,
+      "p_random": 0.1361863813618638,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 240,
+      "label": "aircraft",
+      "description": "Words for jets, airlines, airports, and flight.",
+      "content_words": [
+        "aircraft",
+        "words",
+        "jets",
+        "airlines",
+        "airports",
+        "flight"
+      ],
+      "correlation": 0.3142421856202424,
+      "p_random": 0.101989801019898,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 241,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.006804239174450178,
+      "p_random": 0.5147485251474853,
+      "p_shuffled": 0.85,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 274,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 242,
+      "label": "classical music",
+      "description": "Words for orchestras, composers, and classical instruments.",
+      "content_words": [
+        "classical",
+        "music",
+        "words",
+        "composers",
+        "instruments"
+      ],
+      "correlation": 0.29437150619570196,
+      "p_random": 0.10378962103789621,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 243,
+      "label": "organism shapes",
+      "description": "Words for biological shapes and colors, such as lance-shaped.",
+      "content_words": [
+        "organism",
+        "shapes",
+        "words",
+        "biological",
+        "colors",
+        "lance-shaped"
+      ],
+      "correlation": 0.1820676194611831,
+      "p_random": 0.20007999200079993,
+      "p_shuffled": 0.016666666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 244,
+      "label": "cell biology",
+      "description": "Words for cells, enzymes, genes, and molecular pathways.",
+      "content_words": [
+        "cell",
+        "biology",
+        "words",
+        "cells",
+        "enzymes",
+        "genes",
+        "molecular",
+        "pathways"
+      ],
+      "correlation": 0.43437860635638015,
+      "p_random": 0.0098990100989901,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 245,
+      "label": "European football clubs",
+      "description": "Names of European soccer clubs and competitions.",
+      "content_words": [
+        "european",
+        "football",
+        "clubs",
+        "names",
+        "soccer",
+        "competitions"
+      ],
+      "correlation": 0.2356636978991725,
+      "p_random": 0.1787821217878212,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 246,
+      "label": "development and reform",
+      "description": "Words for sustainable development, reform, and prosperity.",
+      "content_words": [
+        "development",
+        "reform",
+        "words",
+        "sustainable",
+        "prosperity"
+      ],
+      "correlation": 0.38996120606044543,
+      "p_random": 0.049595040495950406,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 247,
+      "label": "Ireland",
+      "description": "Irish names and places.",
+      "content_words": [
+        "ireland",
+        "irish",
+        "names",
+        "places"
+      ],
+      "correlation": 0.138350380033168,
+      "p_random": 0.30346965303469653,
+      "p_shuffled": 0.023333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 248,
+      "label": "disaster relief",
+      "description": "Words for humanitarian aid after disasters.",
+      "content_words": [
+        "disaster",
+        "relief",
+        "words",
+        "humanitarian",
+        "aid",
+        "after",
+        "disasters"
+      ],
+      "correlation": 0.22279761502420176,
+      "p_random": 0.19718028197180282,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 249,
+      "label": "oil drilling",
+      "description": "Words for crude oil, drilling, and petroleum companies.",
+      "content_words": [
+        "oil",
+        "drilling",
+        "words",
+        "crude",
+        "petroleum",
+        "companies"
+      ],
+      "correlation": 0.23142369965455398,
+      "p_random": 0.17798220177982202,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 250,
+      "label": "chemicals",
+      "description": "Words for chemical compounds, gases, and pollution.",
+      "content_words": [
+        "chemicals",
+        "words",
+        "chemical",
+        "compounds",
+        "gases",
+        "pollution"
+      ],
+      "correlation": 0.35498781934201756,
+      "p_random": 0.05599440055994401,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 251,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.005486331381543199,
+      "p_random": 0.5123487651234877,
+      "p_shuffled": 0.8266666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 293,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 252,
+      "label": "rents and fees",
+      "description": "Words for rent, tickets, auctions, and fees.",
+      "content_words": [
+        "rents",
+        "fees",
+        "words",
+        "rent",
+        "tickets",
+        "auctions"
+      ],
+      "correlation": 0.20977250324625712,
+      "p_random": 0.1962803719628037,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 253,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.00866787518436687,
+      "p_random": 0.5169483051694831,
+      "p_shuffled": 0.8733333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 199,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 254,
+      "label": "roads and highways",
+      "description": "Words for highways, interchanges, and road types.",
+      "content_words": [
+        "roads",
+        "highways",
+        "words",
+        "road",
+        "types"
+      ],
+      "correlation": 0.22666050978037064,
+      "p_random": 0.18488151184881513,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 255,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.00030358463708671896,
+      "p_random": 0.5042495750424958,
+      "p_shuffled": 0.7466666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 50,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 256,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.030263510146996624,
+      "p_random": 0.5556444355564444,
+      "p_shuffled": 0.9733333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 265,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 257,
+      "label": "scientific theories",
+      "description": "Words for theories, reasoning, and scientific argument.",
+      "content_words": [
+        "scientific",
+        "theories",
+        "words",
+        "reasoning",
+        "argument"
+      ],
+      "correlation": 0.28974767114839756,
+      "p_random": 0.10828917108289171,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 258,
+      "label": "visual art",
+      "description": "Words for paintings, sculpture, and art exhibitions.",
+      "content_words": [
+        "visual",
+        "art",
+        "words",
+        "paintings",
+        "sculpture",
+        "exhibitions"
+      ],
+      "correlation": 0.39861688548475793,
+      "p_random": 0.037196280371962806,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 259,
+      "label": "doubt and speculation",
+      "description": "Words for speculating, doubting, and disagreeing.",
+      "content_words": [
+        "doubt",
+        "speculation",
+        "words",
+        "doubting"
+      ],
+      "correlation": 0.16909160374669777,
+      "p_random": 0.24997500249975002,
+      "p_shuffled": 0.02,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 3,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 260,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.017590814855016363,
+      "p_random": 0.47405259474052597,
+      "p_shuffled": 0.5166666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 46,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 261,
+      "label": "deputy titles",
+      "description": "Hyphenated offices such as vice-chairman and under-secretary.",
+      "content_words": [
+        "deputy",
+        "titles",
+        "offices",
+        "vice-chairman",
+        "under-secretary"
+      ],
+      "correlation": 0.3711036280892929,
+      "p_random": 0.0341965803419658,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 262,
+      "label": "Russia and the former Soviet Union",
+      "description": "Russian and post-Soviet names and places.",
+      "content_words": [
+        "russia",
+        "former",
+        "soviet",
+        "union",
+        "russian",
+        "post-soviet",
+        "names",
+        "places"
+      ],
+      "correlation": 0.1900849898117322,
+      "p_random": 0.2348765123487651,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 263,
+      "label": "automobiles",
+      "description": "Names of car brands and vehicle types.",
+      "content_words": [
+        "automobiles",
+        "names",
+        "car",
+        "brands",
+        "vehicle",
+        "types"
+      ],
+      "correlation": 0.2545473252485572,
+      "p_random": 0.1531846815318468,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 264,
+      "label": "gerunds",
+      "description": "English gerunds such as storing, preserving, and collecting.",
+      "content_words": [
+        "english",
+        "storing",
+        "preserving",
+        "collecting"
+      ],
+      "correlation": 0.34531656997615334,
+      "p_random": 0.064993500649935,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 265,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.03169645796484647,
+      "p_random": 0.45135486451354867,
+      "p_shuffled": 0.39666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 10,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 266,
+      "label": "auto racing",
+      "description": "Words for Formula racing, drivers, and race circuits.",
+      "content_words": [
+        "auto",
+        "racing",
+        "words",
+        "formula",
+        "drivers",
+        "race",
+        "circuits"
+      ],
+      "correlation": 0.24954167710207303,
+      "p_random": 0.1618838116188381,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 267,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.007362481003931396,
+      "p_random": 0.49225077492250774,
+      "p_shuffled": 0.6266666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 71,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 268,
+      "label": "grammar and languages",
+      "description": "Words for grammar, dialects, and linguistic units.",
+      "content_words": [
+        "grammar",
+        "languages",
+        "words",
+        "dialects",
+        "linguistic",
+        "units"
+      ],
+      "correlation": 0.39303330067535625,
+      "p_random": 0.029897010298970104,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 269,
+      "label": "storms and disasters",
+      "description": "Words for cyclones, floods, earthquakes, and hurricanes.",
+      "content_words": [
+        "storms",
+        "disasters",
+        "words",
+        "floods",
+        "earthquakes",
+        "hurricanes"
+      ],
+      "correlation": 0.3558921199461998,
+      "p_random": 0.0542945705429457,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 270,
+      "label": "informal speech",
+      "description": "Casual spoken American English, including gonna and gotta.",
+      "content_words": [
+        "informal",
+        "speech",
+        "casual",
+        "spoken",
+        "american",
+        "english",
+        "including",
+        "gonna",
+        "gotta"
+      ],
+      "correlation": 0.22335636120304764,
+      "p_random": 0.19888011198880112,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 3,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 271,
+      "label": "plants and gardens",
+      "description": "Words for trees, shrubs, flowers, and planting.",
+      "content_words": [
+        "plants",
+        "gardens",
+        "words",
+        "trees",
+        "shrubs",
+        "flowers",
+        "planting"
+      ],
+      "correlation": 0.3956458247080328,
+      "p_random": 0.0380961903809619,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 272,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.016518638052489373,
+      "p_random": 0.5311468853114688,
+      "p_shuffled": 0.9233333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 154,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 273,
+      "label": "Scandinavia",
+      "description": "Scandinavian names, places, and languages.",
+      "content_words": [
+        "scandinavia",
+        "scandinavian",
+        "names",
+        "places",
+        "languages"
+      ],
+      "correlation": 0.10640534809809421,
+      "p_random": 0.33766623337666235,
+      "p_shuffled": 0.056666666666666664,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 274,
+      "label": "foreign-born labels",
+      "description": "Hyphenated labels such as polish-born and french-born.",
+      "content_words": [
+        "foreign-born",
+        "labels",
+        "polish-born",
+        "french-born"
+      ],
+      "correlation": 0.25343924849285504,
+      "p_random": 0.0458954104589541,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 275,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.004158511479322454,
+      "p_random": 0.50994900509949,
+      "p_shuffled": 0.81,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 111,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 276,
+      "label": "scoring points",
+      "description": "Words for goals, penalties, and scoring a point in sport.",
+      "content_words": [
+        "scoring",
+        "points",
+        "words",
+        "goals",
+        "penalties",
+        "point",
+        "sport"
+      ],
+      "correlation": 0.1606014019311591,
+      "p_random": 0.27107289271072893,
+      "p_shuffled": 0.01,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 277,
+      "label": "schools and grades",
+      "description": "Words for kindergarten, grades, and schooling.",
+      "content_words": [
+        "schools",
+        "grades",
+        "words",
+        "kindergarten",
+        "schooling"
+      ],
+      "correlation": 0.37001052957793945,
+      "p_random": 0.051794820517948204,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 278,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.010777582324296932,
+      "p_random": 0.5209479052094791,
+      "p_shuffled": 0.8933333333333333,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 56,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 279,
+      "label": "professions and experts",
+      "description": "Plural names of professional groups such as writers and scholars.",
+      "content_words": [
+        "professions",
+        "experts",
+        "plural",
+        "names",
+        "professional",
+        "groups",
+        "writers",
+        "scholars"
+      ],
+      "correlation": 0.2572935953231114,
+      "p_random": 0.15298470152984703,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 280,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.0015626505030771648,
+      "p_random": 0.5011498850114988,
+      "p_shuffled": 0.7166666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 189,
+      "intrusion_accuracy": 0.8
+    },
+    {
+      "index": 281,
+      "label": "surgery and organs",
+      "description": "Words for surgery and internal organs.",
+      "content_words": [
+        "surgery",
+        "organs",
+        "words",
+        "internal"
+      ],
+      "correlation": 0.28787562495768687,
+      "p_random": 0.12468753124687532,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 282,
+      "label": "investment firms",
+      "description": "Words for hedge funds, analysts, and investment banks.",
+      "content_words": [
+        "investment",
+        "firms",
+        "words",
+        "hedge",
+        "funds",
+        "analysts",
+        "banks"
+      ],
+      "correlation": 0.12176112086961949,
+      "p_random": 0.3223677632236776,
+      "p_shuffled": 0.043333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 283,
+      "label": "sports",
+      "description": "Names of sports and sporting competitions.",
+      "content_words": [
+        "sports",
+        "names",
+        "sporting",
+        "competitions"
+      ],
+      "correlation": 0.23120564684239395,
+      "p_random": 0.17818218178182182,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 284,
+      "label": "Israel and Palestine",
+      "description": "Words for Israeli and Palestinian places and politics.",
+      "content_words": [
+        "israel",
+        "palestine",
+        "words",
+        "israeli",
+        "palestinian",
+        "places",
+        "politics"
+      ],
+      "correlation": 0.2178272982450385,
+      "p_random": 0.1994800519948005,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 285,
+      "label": "evidence and proof",
+      "description": "Words for proof, testimony, and indications.",
+      "content_words": [
+        "evidence",
+        "proof",
+        "words",
+        "testimony",
+        "indications"
+      ],
+      "correlation": 0.2740117650386223,
+      "p_random": 0.13588641135886412,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 286,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.005734791562098432,
+      "p_random": 0.5127487251274873,
+      "p_shuffled": 0.83,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 287,
+      "intrusion_accuracy": 0.2
+    },
+    {
+      "index": 287,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.006327293291661766,
+      "p_random": 0.5138486151384861,
+      "p_shuffled": 0.84,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 202,
+      "intrusion_accuracy": 0.0
+    },
+    {
+      "index": 288,
+      "label": "elections and parliaments",
+      "description": "Words for parliaments, parties, and elections.",
+      "content_words": [
+        "elections",
+        "words",
+        "parties"
+      ],
+      "correlation": 0.2589709745402743,
+      "p_random": 0.1553844615538446,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 289,
+      "label": "healthcare",
+      "description": "Words for medical care, hospitals, and health services.",
+      "content_words": [
+        "healthcare",
+        "words",
+        "medical",
+        "care",
+        "hospitals",
+        "health",
+        "services"
+      ],
+      "correlation": 0.22115650705583478,
+      "p_random": 0.19558044195580443,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 290,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": -0.010788517316499264,
+      "p_random": 0.5209479052094791,
+      "p_shuffled": 0.8966666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 237,
+      "intrusion_accuracy": 0.4
+    },
+    {
+      "index": 291,
+      "label": "Indonesia and nearby countries",
+      "description": "Place names in Indonesia and neighboring countries.",
+      "content_words": [
+        "indonesia",
+        "nearby",
+        "countries",
+        "place",
+        "names",
+        "neighboring"
+      ],
+      "correlation": 0.056687369173918874,
+      "p_random": 0.4213578642135786,
+      "p_shuffled": 0.30333333333333334,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 292,
+      "label": "spelled-out numbers",
+      "description": "Cardinal numbers written as words, such as twenty-one.",
+      "content_words": [
+        "numbers",
+        "cardinal",
+        "written",
+        "words",
+        "twenty-one"
+      ],
+      "correlation": 0.11751052355250373,
+      "p_random": 0.3280671932806719,
+      "p_shuffled": 0.04,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 2,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 293,
+      "label": "overhaul and rebuilding",
+      "description": "Words for restructuring, cleanup, and reconstruction.",
+      "content_words": [
+        "overhaul",
+        "rebuilding",
+        "words",
+        "restructuring",
+        "cleanup",
+        "reconstruction"
+      ],
+      "correlation": 0.2585192915314058,
+      "p_random": 0.1404859514048595,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 294,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.00979124245468986,
+      "p_random": 0.48855114488551143,
+      "p_shuffled": 0.61,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 82,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 295,
+      "label": "unclear",
+      "description": "Unclear.",
+      "content_words": [
+        "unclear"
+      ],
+      "correlation": 0.003258506151203588,
+      "p_random": 0.49825017498250174,
+      "p_shuffled": 0.6766666666666666,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 37,
+      "intrusion_accuracy": 0.6
+    },
+    {
+      "index": 296,
+      "label": "newspapers",
+      "description": "Words for newspapers, columnists, and headlines.",
+      "content_words": [
+        "newspapers",
+        "words",
+        "headlines"
+      ],
+      "correlation": 0.23238899518338282,
+      "p_random": 0.17818218178182182,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 297,
+      "label": "noblewomen's names",
+      "description": "Female given names and noble titles such as countess and princess.",
+      "content_words": [
+        "names",
+        "female",
+        "given",
+        "noble",
+        "titles",
+        "countess",
+        "princess"
+      ],
+      "correlation": 0.22627244035132182,
+      "p_random": 0.19108089191080893,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 298,
+      "label": "video games",
+      "description": "Words for video-game consoles, genres, and play.",
+      "content_words": [
+        "video",
+        "games",
+        "words",
+        "video-game",
+        "consoles",
+        "genres",
+        "play"
+      ],
+      "correlation": 0.21471079017971345,
+      "p_random": 0.18798120187981202,
+      "p_shuffled": 0.0033333333333333335,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    },
+    {
+      "index": 299,
+      "label": "professional wrestling",
+      "description": "Words for professional wrestling and boxing titles.",
+      "content_words": [
+        "professional",
+        "wrestling",
+        "words",
+        "boxing",
+        "titles"
+      ],
+      "correlation": 0.21591537910702344,
+      "p_random": 0.19718028197180282,
+      "p_shuffled": 0.006666666666666667,
+      "nameable_fdr": false,
+      "nameable_bonferroni": false,
+      "projection_rank": 1,
+      "intrusion_accuracy": 1.0
+    }
+  ]
+}
