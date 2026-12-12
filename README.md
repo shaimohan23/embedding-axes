@@ -59,6 +59,15 @@ This loads GloVe 6B 300d, keeps the first 50,000 words (the most frequent tokens
 
 The script does not name axes and does not claim that a pole is interpretable. Sign and component order are arbitrary. Word vectors are not L2-normalized; centering and whitening are the ones inside scikit-learn's FastICA. The iteration cap defaults to 500. On scikit-learn 1.10, seed 0 reached the tolerance at iteration 213; the library default of 200 stopped short.
 
+## Filtered pilot
+
+```bash
+python scripts/02_fit_filtered_bases.py
+python scripts/03_score_names.py
+```
+
+Script 02 keeps common English words (wordfreq zipf, target 20–40k), mean-centers them, and fits ICA and varimax-PCA. Script 03 scores names that were written from the naming-split top words only. The protocol and the pilot numbers are in `docs/experiments.md`. `wordfreq` is a dependency.
+
 ## License
 
 The code in this repository is MIT. See `LICENSE`. The copyright line names the contributors because no individual holder was set; replace it if you want a name on it.

@@ -319,3 +319,250 @@ def _abs_pearson_rows(projections: np.ndarray, target: np.ndarray) -> np.ndarray
 def _baseline(scores: np.ndarray) -> ScoreBaseline:
     std = float(scores.std(ddof=1)) if scores.shape[0] > 1 else 0.0
     return ScoreBaseline(scores=scores, mean=float(scores.mean()), std=std)
+
+
+def benjamini_hochberg(p_values, alpha: float = 0.05) -> np.ndarray:
+    """Boolean mask of p-values rejected by Benjamini-Hochberg at level ``alpha``."""
+
+    p = np.asarray(p_values, dtype=np.float64)
+    if p.ndim != 1 or p.shape[0] == 0:
+        raise ValueError("p_values must be a non-empty 1d array")
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be between 0 and 1")
+    order = np.argsort(p)
+    ranked = p[order]
+    thresholds = alpha * (np.arange(1, p.shape[0] + 1) / p.shape[0])
+    below = ranked <= thresholds
+    rejected = np.zeros(p.shape[0], dtype=bool)
+    if np.any(below):
+        cutoff = ranked[np.max(np.flatnonzero(below))]
+        rejected = p <= cutoff
+    return rejected
+
+
+def bonferroni_reject(p_values, alpha: float = 0.05) -> np.ndarray:
+    """Boolean mask of p-values at or below ``alpha / n``."""
+
+    p = np.asarray(p_values, dtype=np.float64)
+    if p.ndim != 1 or p.shape[0] == 0:
+        raise ValueError("p_values must be a non-empty 1d array")
+    return p <= (alpha / p.shape[0])
+
+
+def nameable_by_fdr(p_random, p_shuffled, alpha: float = 0.05) -> np.ndarray:
+    """Axes whose random-direction and shuffled-name p-values both pass BH-FDR.
+
+    Each family of 300 tests is corrected on its own. An axis is nameable only
+    when it survives both corrections.
+    """
+
+    return benjamini_hochberg(p_random, alpha) & benjamini_hochberg(p_shuffled, alpha)
+
+
+def pearson_vector_vs_rows(vector: np.ndarray, rows: np.ndarray) -> np.ndarray:
+    """Signed Pearson r of one vector against each row of ``rows``.
+
+    ``vector`` is ``(n,)`` and ``rows`` is ``(m, n)``. Fewer than 3 columns,
+    or a zero-variance row, yields NaN.
+    """
+
+    values = np.asarray(vector, dtype=np.float64)
+    matrix = np.asarray(rows, dtype=np.float64)
+    if values.ndim != 1 or matrix.ndim != 2 or matrix.shape[1] != values.shape[0]:
+        raise ValueError("vector must be (n,) and rows (m, n)")
+    if values.shape[0] < 3:
+        return np.full(matrix.shape[0], np.nan)
+    centered_values = values - values.mean()
+    value_norm = float(np.linalg.norm(centered_values))
+    centered_rows = matrix - matrix.mean(axis=1, keepdims=True)
+    row_norms = np.linalg.norm(centered_rows, axis=1)
+    dots = centered_rows @ centered_values
+    out = np.full(matrix.shape[0], np.nan)
+    ok = (value_norm > 0) & (row_norms > 0)
+    out[ok] = dots[ok] / (row_norms[ok] * value_norm)
+    return out
+
+
+def correlations_with_masks(
+    label_features: np.ndarray,
+    axis_scores: np.ndarray,
+    keep: np.ndarray,
+) -> np.ndarray:
+    """Pearson r of each label row with each axis row, on that label's kept columns.
+
+    ``label_features`` and ``axis_scores`` are ``(n_labels, n_words)`` and
+    ``(n_axes, n_words)``. ``keep`` is boolean ``(n_labels, n_words)``: False
+    marks label words that must not count as held-out evidence.
+    """
+
+    labels = np.asarray(label_features, dtype=np.float64)
+    axes = np.asarray(axis_scores, dtype=np.float64)
+    mask = np.asarray(keep, dtype=bool)
+    if labels.ndim != 2 or axes.ndim != 2 or mask.shape != labels.shape:
+        raise ValueError("labels, axes, and keep must be 2d and keep must match labels")
+    if labels.shape[1] != axes.shape[1]:
+        raise ValueError("labels and axes must have the same number of words")
+    out = np.empty((labels.shape[0], axes.shape[0]), dtype=np.float64)
+    for index in range(labels.shape[0]):
+        columns = mask[index]
+        out[index] = pearson_vector_vs_rows(labels[index, columns], axes[:, columns])
+    return out
+
+
+def shuffle_name_p_values(corr: np.ndarray) -> np.ndarray:
+    """Exact p-values for matching each name to its own axis.
+
+    For name ``i``, the null values are its correlations with the other axes
+    (name ``i`` scored on axis ``j``). ``p = (1 + count of those nulls that
+    are at least the matched correlation) / n_axes``. A name that beats every
+    other axis has p = 1/n_axes. That floor is 1/300 for this pilot, which is
+    above a Bonferroni threshold of 0.05/300, so the shuffled-name control is
+    reported with Benjamini-Hochberg FDR. A NaN match gets p = 1.
+    """
+
+    matrix = np.asarray(corr, dtype=np.float64)
+    if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1]:
+        raise ValueError("corr must be square")
+    n_axes = matrix.shape[0]
+    observed = np.diag(matrix)
+    p_values = np.ones(n_axes, dtype=np.float64)
+    for index in range(n_axes):
+        if not np.isfinite(observed[index]):
+            continue
+        others = np.concatenate([matrix[index, :index], matrix[index, index + 1 :]])
+        p_values[index] = (1 + np.count_nonzero(others >= observed[index])) / n_axes
+    return p_values
+
+
+def random_direction_p_values(
+    X: np.ndarray,
+    label_cosine: np.ndarray,
+    keep: np.ndarray,
+    observed: np.ndarray,
+    n_random: int,
+    rng: np.random.Generator,
+    batch: int = 500,
+) -> np.ndarray:
+    """Compare each observed correlation to projections on random unit directions.
+
+    ``X`` is ``(n_words, dim)`` in the same centered space as the axes.
+    ``label_cosine`` is ``(n_labels, n_words)``. ``keep`` drops label words.
+    ``observed`` is the matched-axis correlation for each label.
+    """
+
+    matrix = np.asarray(X, dtype=np.float64)
+    cosine = np.asarray(label_cosine, dtype=np.float64)
+    mask = np.asarray(keep, dtype=bool)
+    matched = np.asarray(observed, dtype=np.float64)
+    if matrix.ndim != 2 or cosine.ndim != 2 or mask.shape != cosine.shape:
+        raise ValueError("X, label_cosine, and keep have inconsistent shapes")
+    if cosine.shape[1] != matrix.shape[0] or matched.shape != (cosine.shape[0],):
+        raise ValueError("observed must have one value per label")
+    if n_random < 1 or batch < 1:
+        raise ValueError("n_random and batch must be positive")
+    n_labels = cosine.shape[0]
+    counts = np.zeros(n_labels, dtype=np.int64)
+    finite = np.isfinite(matched)
+    drawn = 0
+    while drawn < n_random:
+        width = min(batch, n_random - drawn)
+        directions = rng.normal(size=(width, matrix.shape[1]))
+        norms = np.linalg.norm(directions, axis=1, keepdims=True)
+        directions /= np.maximum(norms, 1e-12)
+        projections = matrix @ directions.T
+        for index in range(n_labels):
+            if not finite[index]:
+                continue
+            columns = mask[index]
+            null = pearson_vector_vs_rows(cosine[index, columns], projections[columns].T)
+            counts[index] += np.count_nonzero(np.nan_to_num(null, nan=-np.inf) >= matched[index])
+        drawn += width
+    p_values = np.ones(n_labels, dtype=np.float64)
+    p_values[finite] = (1 + counts[finite]) / (n_random + 1)
+    return p_values
+
+
+def projection_ranks(label_on_axes: np.ndarray) -> np.ndarray:
+    """1-based rank of each label's own axis. Rank 1 is the highest signed projection.
+
+    ``label_on_axes[i, j]`` is the signed projection of label i onto axis j.
+    Ties are broken toward the smaller axis index.
+    """
+
+    scores = np.asarray(label_on_axes, dtype=np.float64)
+    if scores.ndim != 2 or scores.shape[0] != scores.shape[1]:
+        raise ValueError("label_on_axes must be square")
+    n_axes = scores.shape[0]
+    ranks = np.empty(n_axes, dtype=np.int64)
+    for index in range(n_axes):
+        order = np.lexsort((np.arange(n_axes), -scores[index]))
+        ranks[index] = int(np.flatnonzero(order == index)[0]) + 1
+    return ranks
+
+
+def topk_hit_rate(ranks: np.ndarray, k: int) -> float:
+    """Fraction of ranks that are ``k`` or better."""
+
+    if k < 1:
+        raise ValueError("k must be positive")
+    values = np.asarray(ranks)
+    if values.size == 0:
+        raise ValueError("no ranks")
+    return float(np.mean(values <= k))
+
+
+def label_intrusion_accuracy(
+    axis_scores: np.ndarray,
+    label_cosine: np.ndarray,
+    eligible: np.ndarray,
+    rng: np.random.Generator,
+    n_true: int = 4,
+    intruder_pool: int = 50,
+    n_repeats: int = 5,
+) -> dict[str, float | int | np.ndarray]:
+    """Guess the intruder as the set member least similar to the label.
+
+    For each axis, the set is ``n_true`` highest-scoring eligible words plus
+    one word from the lowest ``intruder_pool``. The guess uses cosine to the
+    label, not the axis score. Chance is ``1 / (n_true + 1)``. Axes without
+    enough eligible words are skipped.
+    """
+
+    scores = np.asarray(axis_scores, dtype=np.float64)
+    cosine = np.asarray(label_cosine, dtype=np.float64)
+    allowed = np.asarray(eligible, dtype=bool)
+    if scores.ndim != 2 or cosine.shape != (scores.shape[1], scores.shape[0]):
+        raise ValueError("axis_scores is (n_words, n_axes) and label_cosine is (n_axes, n_words)")
+    if allowed.shape != cosine.shape:
+        raise ValueError("eligible must match label_cosine")
+    if n_true < 1 or intruder_pool < 1 or n_repeats < 1:
+        raise ValueError("n_true, intruder_pool, and n_repeats must be positive")
+    n_words, n_axes = scores.shape
+    hits = []
+    per_axis = np.full(n_axes, np.nan)
+    for axis in range(n_axes):
+        candidates = np.flatnonzero(allowed[axis])
+        if candidates.shape[0] < n_true + intruder_pool:
+            continue
+        column = scores[candidates, axis]
+        order = np.argsort(column, kind="mergesort")
+        top = order[-n_true:]
+        bottom = order[:intruder_pool]
+        axis_hits = []
+        for _ in range(n_repeats):
+            intruder = int(rng.choice(bottom))
+            members = np.concatenate([top, np.array([intruder])])
+            member_cosine = cosine[axis, candidates[members]]
+            guess = int(np.argmin(member_cosine))
+            axis_hits.append(guess == n_true)
+        per_axis[axis] = float(np.mean(axis_hits))
+        hits.extend(axis_hits)
+    if not hits:
+        raise ValueError("no axis had enough eligible words for an intrusion item")
+    return {
+        "accuracy": float(np.mean(hits)),
+        "n_items": len(hits),
+        "n_axes": int(np.sum(np.isfinite(per_axis))),
+        "chance": 1.0 / (n_true + 1),
+        "per_axis": per_axis,
+    }

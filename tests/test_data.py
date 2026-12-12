@@ -7,7 +7,10 @@ import pytest
 
 from embaxes.data import (
     GLOVE_6B_URLS,
+    choose_zipf_min,
     ensure_glove_6b,
+    is_plain_english_token,
+    load_filtered_text_embeddings,
     load_text_embeddings,
     load_word2vec_binary,
 )
@@ -56,6 +59,67 @@ def test_word2vec_binary_roundtrip(tmp_path):
     assert embeddings.words == ["cat"]
     assert embeddings.vectors.shape == (1, 3)
     assert np.allclose(embeddings.vectors[0], [1, 2, 3])
+
+
+def test_plain_english_token_rejects_urls_numbers_and_short_tokens():
+    assert is_plain_english_token("cat")
+    assert is_plain_english_token("don't")
+    assert is_plain_english_token("well-known")
+    assert not is_plain_english_token("a")
+    assert not is_plain_english_token("Cat")
+    assert not is_plain_english_token("http://x.com")
+    assert not is_plain_english_token("user@host.com")
+    assert not is_plain_english_token("123")
+    assert not is_plain_english_token("abc123")
+    assert not is_plain_english_token("202-555-0100")
+    assert not is_plain_english_token("-cat")
+
+
+def test_filtered_loader_keeps_common_english_tokens(tmp_path):
+    path = tmp_path / "tiny.txt"
+    path.write_text(
+        "\n".join(
+            [
+                "cat 1 0",
+                "dog 0 1",
+                "a 1 1",
+                "Cat 0 0",
+                "http://x.com 1 1",
+                "123 0 1",
+                "don't 1 0",
+                "xx 0 1",
+                "well-known 1 1",
+                "user@host.com 0 1",
+                "202-555-0100 1 0",
+                "cat 9 9",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    frequencies = {"cat": 5.0, "dog": 4.0, "don't": 5.0, "well-known": 4.0, "xx": 1.0}
+
+    def fake_zipf(word: str) -> float:
+        return frequencies.get(word, 0.0)
+
+    loaded = load_filtered_text_embeddings(path, expected_dim=2, zipf_floor=3.0, zipf_fn=fake_zipf)
+    assert loaded.embeddings.words == ["cat", "dog", "don't", "well-known"]
+    assert loaded.n_duplicate == 1
+    assert np.allclose(loaded.embeddings.vectors[0], [1, 0])
+
+
+def test_choose_zipf_min_prefers_the_floor_when_it_is_in_range():
+    values = np.array([3.0] * 25 + [4.0] * 5)
+    chosen, counts = choose_zipf_min(values, floor=3.0, low=20, high=40)
+    assert chosen == 3.0
+    assert counts[3.0] == 30
+
+
+def test_choose_zipf_min_raises_the_floor_until_the_count_fits():
+    values = np.array([3.0] * 50 + [4.0] * 10)
+    chosen, counts = choose_zipf_min(values, floor=3.0, low=8, high=12, steps=(3.0, 4.0))
+    assert chosen == 4.0
+    assert counts[3.0] == 60
+    assert counts[4.0] == 10
 
 
 def test_ensure_glove_extracts_a_local_zip(tmp_path):

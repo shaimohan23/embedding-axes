@@ -4,14 +4,23 @@ import numpy as np
 import pytest
 
 from embaxes.validate import (
+    benjamini_hochberg,
+    bonferroni_reject,
     build_intrusion_item,
     compare_to_baseline,
+    correlations_with_masks,
     guess_intruder_by_cohesion,
     intrusion_accuracy,
+    label_intrusion_accuracy,
     match_components,
+    nameable_by_fdr,
+    projection_ranks,
     random_direction_baseline,
+    random_direction_p_values,
     score_held_out,
+    shuffle_name_p_values,
     shuffled_target_baseline,
+    topk_hit_rate,
     train_test_split_indices,
 )
 
@@ -76,6 +85,72 @@ def test_intrusion_item_uses_high_words_and_a_low_intruder():
     assert set(item.words) - {item.intruder} == {"w29", "w28", "w27", "w26"}
     assert intrusion_accuracy([item], [item.intruder_index]) == 1.0
     assert intrusion_accuracy([item], [(item.intruder_index + 1) % 5]) == 0.0
+
+
+def test_benjamini_hochberg_keeps_the_prefix_that_passes():
+    rejected = benjamini_hochberg([0.01, 0.02, 0.03, 0.9], alpha=0.05)
+    assert rejected.tolist() == [True, True, True, False]
+    # 0.05/4 = 0.0125, so only the first p-value is inside the Bonferroni cutoff.
+    assert bonferroni_reject([0.01, 0.02, 0.03, 0.9], alpha=0.05).tolist() == [True, False, False, False]
+
+
+def test_fdr_nameable_requires_both_nulls():
+    strong = np.array([0.001] * 30 + [0.5] * 270)
+    weak = np.full(300, 0.2)
+    assert int(nameable_by_fdr(strong, strong).sum()) == 30
+    assert int(nameable_by_fdr(strong, weak).sum()) == 0
+
+
+def test_label_correlation_ranks_its_own_axis_and_beats_a_shuffle():
+    rng = np.random.default_rng(0)
+    n_words, dim, n_axes = 80, 6, 4
+    words = rng.normal(size=(n_words, dim))
+    labels = np.eye(dim)[:n_axes]
+    word_norms = np.linalg.norm(words, axis=1, keepdims=True)
+    label_cosine = labels @ (words / word_norms).T
+    axis_scores = words[:, :n_axes].T
+    keep = np.ones_like(label_cosine, dtype=bool)
+    # The first held-out row is a label word and must not count.
+    keep[:, 0] = False
+    correlation = correlations_with_masks(label_cosine, axis_scores, keep)
+    assert np.all(np.argmax(correlation, axis=1) == np.arange(n_axes))
+    assert np.all(np.diag(correlation) > 0.95)
+    # A perfect match still ties the null when the permutation lands on the true axis,
+    # so the exact p-value is 1/n_axes.
+    shuffled = shuffle_name_p_values(correlation)
+    assert np.allclose(shuffled, 1 / n_axes)
+    ranks = projection_ranks(labels @ np.eye(dim)[:n_axes].T)
+    assert np.all(ranks == 1)
+    assert topk_hit_rate(ranks, 1) == 1.0
+    p_random = random_direction_p_values(
+        words,
+        label_cosine,
+        keep,
+        np.diag(correlation),
+        n_random=200,
+        rng=rng,
+    )
+    assert np.all(p_random < 0.05)
+
+
+def test_label_intrusion_finds_an_orthogonal_intruder():
+    rng = np.random.default_rng(0)
+    n_words, dim = 40, 4
+    vectors = rng.normal(scale=0.01, size=(n_words, dim))
+    vectors[:, 0] += 1.0
+    intruders = np.arange(30, 40)
+    vectors[intruders, 0] = 0.0
+    vectors[intruders, 1] = 1.0
+    scores = np.zeros((n_words, 1))
+    scores[:, 0] = vectors[:, 0]
+    label = np.zeros((1, dim))
+    label[0, 0] = 1.0
+    cosine = label @ (vectors / np.linalg.norm(vectors, axis=1, keepdims=True)).T
+    eligible = np.ones_like(cosine, dtype=bool)
+    result = label_intrusion_accuracy(
+        scores, cosine, eligible, rng=rng, n_true=4, intruder_pool=10, n_repeats=8
+    )
+    assert result["accuracy"] > 0.8
 
 
 def test_cohesion_heuristic_finds_geometric_outlier():

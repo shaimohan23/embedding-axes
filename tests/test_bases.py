@@ -5,13 +5,39 @@ from pathlib import Path
 
 import numpy as np
 
-from embaxes.bases import fit_ica, fit_sparse_dictionary, pca_varimax, varimax, varimax_criterion
+from embaxes.bases import (
+    fit_ica,
+    fit_sparse_dictionary,
+    orient_by_positive_skew,
+    pca_varimax,
+    varimax,
+    varimax_criterion,
+)
 from embaxes.validate import match_components
 
 
-def test_first_script_parses():
-    script = Path(__file__).resolve().parents[1] / "scripts" / "01_glove_ica_topwords.py"
-    py_compile.compile(str(script), doraise=True)
+def test_scripts_parse():
+    root = Path(__file__).resolve().parents[1] / "scripts"
+    for name in (
+        "01_glove_ica_topwords.py",
+        "02_fit_filtered_bases.py",
+        "03_score_names.py",
+    ):
+        py_compile.compile(str(root / name), doraise=True)
+
+
+def test_positive_skew_flips_a_long_left_tail():
+    scores = np.zeros((30, 2))
+    scores[:, 0] = 1.0
+    scores[-1, 0] = -20.0
+    scores[:, 1] = 1.0
+    scores[-1, 1] = 20.0
+    oriented, signs, skewness = orient_by_positive_skew(scores)
+    assert skewness[0] < 0
+    assert skewness[1] > 0
+    assert signs.tolist() == [-1.0, 1.0]
+    assert oriented[-1, 0] == 20.0
+    assert oriented[-1, 1] == 20.0
 
 
 def test_varimax_recovers_rotated_sparse_loadings():

@@ -15,6 +15,7 @@ fits with ``embaxes.validate.match_components``, which ignores both.
 from __future__ import annotations
 
 import numpy as np
+from scipy.stats import skew
 from sklearn.decomposition import PCA, FastICA, MiniBatchDictionaryLearning
 
 
@@ -189,3 +190,24 @@ def fit_sparse_dictionary(
     )
     codes = model.fit_transform(matrix)
     return model.components_.copy(), codes, model
+
+
+def orient_by_positive_skew(scores: np.ndarray, sample_idx: np.ndarray | None = None):
+    """Flip each column so its heavy tail is the positive one.
+
+    Skew is estimated on ``sample_idx`` when that is given, and the sign is
+    applied to every row. Negative skew means the long tail points down, so
+    that column is multiplied by -1. A column whose skew is undefined is left
+    alone. Returns ``(oriented_scores, signs, skewness)``.
+    """
+
+    matrix = np.asarray(scores, dtype=np.float64)
+    if matrix.ndim != 2:
+        raise ValueError("scores must have shape (n_rows, n_axes)")
+    sample = matrix if sample_idx is None else matrix[np.asarray(sample_idx)]
+    if sample.shape[0] < 3:
+        raise ValueError("need at least 3 rows to estimate skew")
+    skewness = np.asarray(skew(sample, axis=0, bias=False), dtype=np.float64)
+    signs = np.ones(matrix.shape[1], dtype=np.float64)
+    signs[np.isfinite(skewness) & (skewness < 0)] = -1.0
+    return matrix * signs, signs, skewness

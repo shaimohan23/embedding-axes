@@ -98,3 +98,15 @@ Do not choose the axis by searching for the one that correlates with concretenes
 ## Pilot
 
 CogSci 2027 is the early target. The submission window checked on December 9, 2026 runs from November 20, 2026 through February 1, 2027, for the meeting in Bilbao on July 28–31, 2027. Recheck https://cognitivesciencesociety.org/submissions/ before submitting. A laptop-scale GloVe version of experiments 1 and 2 is the piece that has to exist for that deadline. Experiments on the other models can follow if that core is solid.
+
+### Filtered GloVe pilot protocol
+
+`scripts/02_fit_filtered_bases.py` keeps lowercase ASCII tokens of length at least 2, including an internal apostrophe or hyphen, and drops everything else (digits, URLs, emails, phone numbers, uppercase rows). Tokens must also sit at or above a wordfreq English zipf floor of 3. If that floor keeps more than 40,000 words, the smallest higher cutoff in steps of 0.25 whose count is between 20,000 and 40,000 is used.
+
+The kept vectors are mean-centered. FastICA (300 components, seed 0, tolerance 1e-4, at least 500 iterations) and a varimax rotation of the full PCA are fit on that matrix. A random 50/50 split of the words, seed 0, is the naming half and the scoring half. Each component is signed so its skew on the naming half is positive, and the name is written from the 20 highest naming-half words only.
+
+The pilot names are written by the agent from those lists, before any score is computed. No labeling API is called. The lists are `docs/naming_words_ica_pilot.json` and `docs/naming_words_varimax_pilot.json`. The names are `docs/axis_names_ica_pilot.json` and `docs/axis_names_varimax_pilot.json`, and each names file records the sha256 of the list it was written from.
+
+`scripts/03_score_names.py` then embeds each label as the average of its content words in the centered GloVe space, dropping stopwords and any held-out row whose word appears in the label. It records whether that vector's signed projection ranks its own axis first or in the top 5, the correlation between label-word cosines and held-out axis scores, a 10,000-draw random-direction null, and an exact shuffled-name p-value against the other 299 axes. Nameable means both p-values survive Benjamini-Hochberg FDR at 0.05. The shuffled-name p-value cannot fall below 1/300, so a Bonferroni cutoff of 0.05/300 is not attainable for that null. A label-cosine intrusion check (4 top held-out words plus one low word; chance 0.2) is reported alongside, not inside the nameable rule.
+
+The names are committed before `scripts/03_score_names.py` is run. The counts from that scoring run are added to this file afterward.

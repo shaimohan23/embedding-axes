@@ -12,6 +12,7 @@ not part of this package and keep their upstream licenses.
 from __future__ import annotations
 
 import gzip
+import re
 import shutil
 import sys
 import urllib.error
@@ -351,6 +352,178 @@ def _parse_inferred(parts: list[str]) -> tuple[str, np.ndarray]:
     if n_float < 1:
         raise ValueError("no float fields")
     return _parse_vector_line(parts, n_float)
+
+
+# Lowercase ASCII words. An internal apostrophe or hyphen is allowed (don't, well-known).
+_ENGLISH_TOKEN = re.compile(r"^[a-z]+(?:['-][a-z]+)*$")
+
+
+@dataclass(frozen=True)
+class EnglishLoad:
+    """Tokens that survived the shape filter at or above the loader's zipf floor."""
+
+    embeddings: Embeddings
+    zipf: np.ndarray
+    n_lines: int
+    n_token_rejected: int
+    n_zipf_rejected: int
+    n_duplicate: int
+    n_bad_vector: int
+    zipf_floor: float
+
+
+def is_plain_english_token(token: str) -> bool:
+    """True for a lowercase ASCII word of length at least 2.
+
+    Digits, URLs, emails, phone numbers, and uppercase tokens fail this.
+    ``don't`` and ``well-known`` pass. The token is not lowercased here:
+    GloVe already has a separate lowercase row for ordinary words.
+    """
+
+    if len(token) < 2 or token != token.lower():
+        return False
+    return _ENGLISH_TOKEN.fullmatch(token) is not None
+
+
+def normalize_token(token: str) -> str:
+    """Map curly apostrophes and unicode hyphens onto ASCII."""
+
+    return (
+        token.replace("\u2019", "'")
+        .replace("\u2018", "'")
+        .replace("\u2010", "-")
+        .replace("\u2011", "-")
+    )
+
+
+def load_filtered_text_embeddings(
+    path: Path | str,
+    expected_dim: int,
+    zipf_floor: float = 3.0,
+    zipf_fn=None,
+    source: str | None = None,
+) -> EnglishLoad:
+    """Load a GloVe-style file, keeping plain English tokens at or above ``zipf_floor``.
+
+    The first whitespace-separated field is the token. Vectors are parsed only
+    for tokens that pass the shape filter and the frequency floor, so rejected
+    rows are not stored. The first copy of a repeated token wins.
+
+    ``zipf_fn`` defaults to ``wordfreq.zipf_frequency(word, "en")``. Pass a
+    function to test without that dependency. Zipf 3 is about one occurrence
+    per million tokens.
+    """
+
+    if expected_dim < 1:
+        raise ValueError("expected_dim must be positive")
+    if zipf_fn is None:
+        from wordfreq import zipf_frequency
+
+        def zipf_fn(word: str) -> float:
+            return float(zipf_frequency(word, "en"))
+
+    path = Path(path)
+    words: list[str] = []
+    rows: list[np.ndarray] = []
+    zipf_values: list[float] = []
+    seen: set[str] = set()
+    n_lines = 0
+    n_token_rejected = 0
+    n_zipf_rejected = 0
+    n_duplicate = 0
+    n_bad_vector = 0
+    with path.open("r", encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            n_lines += 1
+            if n_lines % 100_000 == 0:
+                print(f"scanned {n_lines} lines, kept {len(words)}", file=sys.stderr, flush=True)
+            raw, sep, rest = line.partition(" ")
+            if sep == "":
+                n_bad_vector += 1
+                continue
+            token = normalize_token(raw.strip())
+            if not is_plain_english_token(token):
+                n_token_rejected += 1
+                continue
+            if token in seen:
+                n_duplicate += 1
+                continue
+            frequency = float(zipf_fn(token))
+            if frequency < zipf_floor:
+                n_zipf_rejected += 1
+                continue
+            vector = np.fromstring(rest, sep=" ", dtype=np.float32)
+            if vector.shape[0] != expected_dim:
+                n_bad_vector += 1
+                continue
+            seen.add(token)
+            words.append(token)
+            rows.append(vector)
+            zipf_values.append(frequency)
+    if not words:
+        raise ValueError(f"no English tokens at zipf >= {zipf_floor} in {path}")
+    embeddings = Embeddings(
+        words=words,
+        vectors=np.vstack(rows),
+        source=source or f"{path}|en-zipf>={zipf_floor}",
+    )
+    return EnglishLoad(
+        embeddings=embeddings,
+        zipf=np.asarray(zipf_values, dtype=np.float64),
+        n_lines=n_lines,
+        n_token_rejected=n_token_rejected,
+        n_zipf_rejected=n_zipf_rejected,
+        n_duplicate=n_duplicate,
+        n_bad_vector=n_bad_vector,
+        zipf_floor=zipf_floor,
+    )
+
+
+def choose_zipf_min(
+    zipf_values,
+    floor: float = 3.0,
+    low: int = 20_000,
+    high: int = 40_000,
+    steps: tuple[float, ...] = (3.0, 3.25, 3.5, 3.75, 4.0, 4.25, 4.5),
+) -> tuple[float, dict[float, int]]:
+    """Pick a zipf cutoff at or above ``floor`` whose count falls in ``[low, high]``.
+
+    The smallest such cutoff wins, so a floor that is already inside the range
+    is kept. If none are inside the range, the cutoff closest to the middle
+    of the range is used.
+    """
+
+    if low > high:
+        raise ValueError("low cannot exceed high")
+    values = np.asarray(zipf_values, dtype=np.float64)
+    counts = {float(step): int(np.sum(values >= step)) for step in steps if step + 1e-9 >= floor}
+    if not counts:
+        raise ValueError("no zipf steps at or above the floor")
+    for step in sorted(counts):
+        if low <= counts[step] <= high:
+            return step, counts
+    target = (low + high) / 2
+    chosen = min(counts, key=lambda step: (abs(counts[step] - target), step))
+    return chosen, counts
+
+
+def take_zipf_at_least(embeddings: Embeddings, zipf, zipf_min: float) -> tuple[Embeddings, np.ndarray]:
+    """Drop rows whose zipf value is below ``zipf_min``. Order is preserved."""
+
+    scores = np.asarray(zipf, dtype=np.float64)
+    if scores.shape != (len(embeddings),):
+        raise ValueError("zipf must have one value per word")
+    keep = scores >= zipf_min
+    words = [word for word, flag in zip(embeddings.words, keep) if flag]
+    if not words:
+        raise ValueError(f"no words at zipf >= {zipf_min}")
+    kept_vectors = np.asarray(embeddings.vectors)[keep]
+    return (
+        Embeddings(words=words, vectors=kept_vectors, source=embeddings.source),
+        scores[keep],
+    )
 
 
 def _read_binary_word(handle) -> str:

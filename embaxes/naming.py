@@ -6,8 +6,10 @@ the environment at call time and talks to any OpenAI-compatible chat endpoint.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -180,6 +182,45 @@ def name_axes(extremes: Sequence[AxisExtremes], provider: NamingProvider) -> lis
             raise RuntimeError(f"empty name for component {axis.index}")
         named.append(NamedAxis(index=axis.index, name=name, extremes=axis))
     return named
+
+
+# Function words that should not move a label's average vector.
+CONTENT_STOPWORDS = frozenset(
+    {
+        "a", "an", "the", "of", "and", "or", "to", "in", "on", "for", "with",
+        "from", "by", "as", "at", "vs", "versus", "than", "that", "this", "these",
+        "those", "is", "are", "was", "were", "be", "been", "being", "not", "no",
+        "do", "does", "did", "their", "its", "into", "over", "under", "between",
+        "among", "about", "it", "they", "them", "he", "she", "we", "you", "your",
+        "his", "her", "our", "but", "if", "so", "such", "also", "very", "more",
+        "most", "other", "another", "same", "when", "where", "which", "who",
+        "whom", "what", "how", "there", "here", "then", "too", "can", "may",
+        "will", "just", "only", "own", "per", "via",
+    }
+)
+
+_CONTENT_TOKEN = re.compile(r"[a-z]+(?:['-][a-z]+)*")
+
+
+def naming_word_blob(word_lists: list[list[str]]) -> str:
+    """Stable text of naming-split top words, one axis per line, most extreme first."""
+
+    return "\n".join(f"{index}\t{' '.join(words)}" for index, words in enumerate(word_lists))
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def content_words(text: str) -> list[str]:
+    """Content tokens in a label or description, in order.
+
+    Lowercased. Stopwords and tokens shorter than 2 characters are dropped.
+    Repeats are kept; the vector average drops them.
+    """
+
+    tokens = _CONTENT_TOKEN.findall(text.lower())
+    return [token for token in tokens if len(token) >= 2 and token not in CONTENT_STOPWORDS]
 
 
 def _user_prompt(top_words: Sequence[str], bottom_words: Sequence[str]) -> str:

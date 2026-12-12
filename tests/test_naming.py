@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from embaxes.naming import FunctionProvider, OpenAIChatProvider, extreme_words, name_axes
+from embaxes.naming import FunctionProvider, OpenAIChatProvider, content_words, extreme_words, name_axes
 
 
 def test_extreme_words_are_ordered_from_each_pole():
@@ -29,6 +29,11 @@ def test_name_axes_uses_the_provider_and_not_the_scores():
     assert named[0].name == "hot vs cold"
     assert seen["top"] == ["cold", "cool"]
     assert seen["bottom"] == ["hot", "warm"]
+
+
+def test_content_words_drop_stopwords():
+    assert content_words("The moral condemnation of cruelty.") == ["moral", "condemnation", "cruelty"]
+    assert content_words("Unclear.") == ["unclear"]
 
 
 def test_openai_provider_requires_an_env_key(monkeypatch):
