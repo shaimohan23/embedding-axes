@@ -23,3 +23,15 @@ Nameable means both the 10,000-draw random-direction null and the exact shuffled
 The projection test is much kinder to ICA than that correlation rule: the label vector's strongest axis is the named one for 172/300 ICA components (median rank 1) and for 6/300 varimax components (median rank 131.5). Label intrusion accuracy is 0.755 for ICA and 0.318 for varimax, against a chance of 0.20. Median held-out correlation is 0.167 (ICA) and 0.026 (varimax).
 
 The names were written by the agent from the naming-split top-20 only. 94 ICA axes and 270 varimax axes were left as `unclear`. Details and the word lists are in `docs/experiments.md`.
+
+## Round 2, 14 December 2026
+
+Rules were committed in `14e84bd` before these scores. Names were not changed.
+
+Seed stability at median matched absolute cosine ≥ 0.9 is 22/300 axes. 21 of the 206 named axes are in that set. Only ordinal numbers, of the original three FDR axes, is stable.
+
+The contrast AUC, with the same two nulls and BH-FDR, calls 149/300 nameable from the label alone and 147/300 from the description alone, against 3/300 for the old correlation test. No unclear axis passes. Ordinal numbers and durations fail the short-label AUC and pass when the description quotes the hyphenated forms.
+
+Concreteness and arousal do not beat a 300-rotation null on their best axis. Valence, dominance, and most Lancaster modalities do. Gustatory r = +0.541 on the cooking axis. A ridge readout of all 300 scores has cross-validated r from 0.52 to 0.79, against about 0 for a shuffled norm.
+
+Named and stable axes (21) keep 4.7% of 10-NN overlap and about half of WordSim's correlation, and they lose to a random subspace of the same size. The 147 description-passing axes exceed the full space on SimLex (0.429 vs 0.360) and WordSim (0.678 vs 0.625) and keep 45% of neighbor overlap.

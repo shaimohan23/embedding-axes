@@ -1,0 +1,106 @@
+{
+  "threshold": 0.9,
+  "rule": "median matched |cosine| of the seed-0 axis against seeds 1-4 is at least 0.9",
+  "n_stable": 22,
+  "n_named": 206,
+  "n_named_and_stable": 21,
+  "n_pilot_fdr": 3,
+  "n_pilot_fdr_and_stable": 1,
+  "pilot_fdr_stable": [
+    164
+  ],
+  "pilot_fdr_unstable": [
+    71,
+    222
+  ],
+  "pair_mean_abs_cosine": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "mean_abs_cosine": 0.6143729531181079
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "mean_abs_cosine": 0.6255851735895882
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "mean_abs_cosine": 0.5913073268871198
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "mean_abs_cosine": 0.6006390811294233
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "mean_abs_cosine": 0.6083421011623007
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "mean_abs_cosine": 0.5963214488596795
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "mean_abs_cosine": 0.602306652604979
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "mean_abs_cosine": 0.5924173699530529
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "mean_abs_cosine": 0.605615200308916
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "mean_abs_cosine": 0.6057868178913078
+    }
+  ],
+  "matched_abs_cosine_percentiles": {
+    "mean": 0.6042694125504475,
+    "p10": 0.2895177727304708,
+    "p25": 0.3660829137379794,
+    "p50": 0.6440343614280378,
+    "p75": 0.8368896865319296,
+    "p90": 0.892033308674316
+  },
+  "per_axis_median_percentiles": {
+    "mean": 0.6149412965832811,
+    "p10": 0.32199727329167355,
+    "p25": 0.37411026922278234,
+    "p50": 0.6374040860971127,
+    "p75": 0.838703542861349,
+    "p90": 0.890549178400224
+  },
+  "fraction_pair_matches_at_least_0.9": 0.08166666666666667,
+  "fraction_pair_matches_at_least_0.8": 0.335
+}

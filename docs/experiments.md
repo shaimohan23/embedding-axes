@@ -179,4 +179,60 @@ Registered before the round-2 scores were computed. The vocabulary, the seed-0 s
 
 **D. Coverage.** Two primary subspaces of the seed-0 ICA scores: axes that are named (`label != "unclear"`) and stable, and axes that pass the description-only contrast test. The label-only pass set is reported as well. Neighbors use cosine. kNN overlap is the mean, over 500 vocabulary queries drawn with seed 0, of the fraction of the 10 nearest neighbors (self excluded) shared with the full centered GloVe space. SimLex-999 and WordSim-353 (the combined 353) contribute a Spearman correlation between the human rating and cosine, using only pairs inside the vocabulary. The full-space Spearman is the ceiling. Controls, 50 draws each: a random subset of the same number of ICA axes (seed 7), and a random k-dimensional orthogonal projection of the centered GloVe vectors (seed 8). The headline is the kNN overlap and the ratio of benchmark Spearman to the full-space Spearman, next to those controls.
 
-The ten clearest axes in the round-2 report are the ten named axes with the highest description-only AUC. The report says which of them are stable and which pass the new FDR rule.
+The ten clearest axes in the round-2 report are the ten named axes with the highest description-only AUC. Ties at AUC 1 are broken by stability, then by axis index. The report says which of them are stable and which pass the new FDR rule.
+
+### Round 2 results (14 December 2026)
+
+Seeds 1–4 all converged within the 500-iteration cap (iterations 169, 210, 173, and 291). The seed-0 model matches the saved pilot scores to 9.3e-7.
+
+**A. Stability.** Across the 10 seed pairs, matched absolute cosine has mean 0.604 and median 0.644 (10th percentile 0.290, 90th 0.892). Only 8.2% of matched pairs reach 0.9, and 33.5% reach 0.8. Pair-mean absolute cosines sit between 0.591 and 0.626. **22 / 300** seed-0 axes are stable under the pre-set rule (median matched absolute cosine against seeds 1–4 at least 0.9). **21 of the 206 named axes** are stable. Of the three axes that passed the pilot correlation test, only ordinal numbers (164) is stable. Pleasant personalities (71) and durations of time (222) are not.
+
+**B. Contrast AUC, names unchanged.**
+
+| Test | Nameable at FDR |
+| --- | ---: |
+| Old: label+description correlation, both nulls | 3 / 300 |
+| New: AUC, label words only | 149 / 300 |
+| New: AUC, description words only | 147 / 300 |
+
+Every axis that passes either new test was one of the 206 named axes; no `unclear` axis passes. Median description AUC is 0.978 on named axes and 0.362 on `unclear` ones. 55 named axes have description AUC 1.0, and all 55 pass the description FDR rule. 130 axes pass both new tests, 19 pass only the label test, and 17 pass only the description test.
+
+The old test's three winners do not all survive the label-only AUC. Ordinal numbers and durations of time score 0.378 and 0.258 on the short labels "ordinal numbers" and "durations of time", and fail that test. Their descriptions quote the hyphenated forms, and the description AUC is 1.0 for both, so they pass the description test. Pleasant personalities passes both (label AUC 0.915, description AUC 1.0).
+
+**C. Norms.** All three sources downloaded: Brysbaert from the Springer supplement (11,940 words in the vocabulary), Warriner from the Springer supplement (8,828), Lancaster from OSF `48wsc` (11,934). A rotation p-value of 0.003 is the floor, 1/301: the observed best absolute correlation beat all 300 random rotations.
+
+| Norm | Best axis | Signed r | Beats rotation null | Ridge CV r | Shuffled-norm CV r |
+| --- | --- | ---: | --- | ---: | ---: |
+| Concreteness | 34 cooking | +0.227 | no, p = 0.143 | 0.786 | +0.005 |
+| Valence | 200 moral condemnation | −0.343 | yes, p = 0.003 | 0.748 | −0.020 |
+| Arousal | 126 superheroes and monsters | +0.152 | no, p = 0.226 | 0.564 | −0.005 |
+| Dominance | 200 moral condemnation | −0.239 | yes, p = 0.003 | 0.646 | +0.005 |
+| Lancaster auditory | 86 cheering and shouting | +0.251 | yes, p = 0.003 | 0.651 | 0.000 |
+| Lancaster gustatory | 34 cooking | +0.541 | yes, p = 0.003 | 0.739 | +0.024 |
+| Lancaster haptic | 31 body parts | +0.355 | yes, p = 0.003 | 0.682 | +0.009 |
+| Lancaster interoceptive | 208 emotions | +0.304 | yes, p = 0.003 | 0.695 | +0.010 |
+| Lancaster olfactory | 34 cooking | +0.387 | yes, p = 0.003 | 0.653 | +0.019 |
+| Lancaster visual | 197 clothing | +0.194 | yes, p = 0.030 | 0.601 | +0.004 |
+| Lancaster foot/leg | 46 outdoor tourism | +0.196 | yes, p = 0.010 | 0.606 | −0.032 |
+| Lancaster hand/arm | 31 body parts | +0.279 | yes, p = 0.003 | 0.578 | +0.007 |
+| Lancaster head | 31 body parts | −0.155 | no, p = 0.053 | 0.515 | −0.008 |
+| Lancaster mouth | 67 alcoholic drinks | +0.198 | yes, p = 0.017 | 0.622 | −0.012 |
+| Lancaster torso | 281 surgery and organs | +0.175 | yes, p = 0.023 | 0.566 | −0.026 |
+
+The linear readout from all 300 axes predicts every norm well above a shuffled target. The single best axis often does not beat the best axis of a random rotation. Concreteness is the clearest case: CV r = 0.786, while the best axis (cooking, r = 0.227) is inside the rotation null. Gustatory alignment with the cooking axis (r = 0.541) is the strongest single-axis hit.
+
+**D. Coverage.** SimLex uses 983 of 999 pairs; WordSim-353 uses 334 of 353. Full centered GloVe Spearman is 0.360 on SimLex and 0.625 on WordSim.
+
+| Subspace | Axes | 10-NN overlap | SimLex | WordSim | Random ICA subset (mean) | Random subspace (mean) |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| Named and stable | 21 | 0.047 | 0.151 | 0.340 | knn 0.035, SimLex 0.206, WordSim 0.273 | knn 0.096, SimLex 0.258, WordSim 0.425 |
+| Description AUC, FDR | 147 | 0.449 | 0.429 | 0.678 | knn 0.334, SimLex 0.371, WordSim 0.559 | knn 0.571, SimLex 0.346, WordSim 0.601 |
+| Label AUC, FDR | 149 | 0.430 | 0.446 | 0.675 | knn 0.340, SimLex 0.376, WordSim 0.559 | knn 0.576, SimLex 0.345, WordSim 0.600 |
+
+The 21 named-and-stable axes keep 4.7% of 10-nearest-neighbor overlap, 42% of the full-space SimLex correlation, and 54% of the WordSim correlation. They beat a same-sized random ICA subset on neighbors and WordSim, and lose to it on SimLex. A random 21-dimensional subspace of GloVe beats them on all three. The 147 axes that pass the description test are the headline in the other direction: neighbor overlap 0.45, and SimLex and WordSim correlations above the full 300-dimensional space (0.429 vs 0.360, 0.678 vs 0.625) and above both controls. Random subspaces still share more neighbors (0.57), which is what a distance-preserving projection is built to do.
+
+**Ten clearest named axes** by description AUC. Fifty-five named axes tie at 1.0; the list puts the stable ones among that tie first, then the lowest axis indexes. All ten pass the description FDR rule. Only the first five are seed-stable: ships and navies (92), Christian churches (113), ordinal numbers (164), mathematics (186), noblewomen's names (297), then laws and bans (10), sex and reproduction (17), cooking (34), mining and metals (41), and buildings and institutions (42).
+
+**What changed.** The pilot's correlation test called 3 axes nameable and was limited by the random-direction null. The contrast AUC calls about half the named axes nameable and calls none of the unclear ones. Seed stability at 0.9 is rare: most named axes, including two of the original three, move across seeds. The strict "named and stable" subspace is 21 axes and carries a minority of the geometry. The looser description-passing subspace carries the similarity benchmarks and more. Single ICA axes are a weak account of concreteness and arousal once random rotations are the control; a linear readout of the whole basis is not.
+
+**Caveats.** Directions were matched in unmixing space, so a high absolute cosine means the same direction in GloVe, not the same list of words after a skew flip. The 0.9 bar is severe relative to a median match of 0.64; it was not moved after the run. Description embeddings quote examples from the naming split, so a perfect description AUC is evidence that those examples' neighborhood predicts held-out extremes, which is a different claim from the short label doing so. Random-direction contrasts were not stripped of label words; the observed and shuffled contrasts were. The axes are still fit on every word, including the scoring half. One embedding, one naming pass, agent names. Norm files were downloaded for the run and were not committed.

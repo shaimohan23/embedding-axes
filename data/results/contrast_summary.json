@@ -1,0 +1,10 @@
+{
+  "old_correlation_fdr_label_and_description": 3,
+  "new_auc_label": 149,
+  "new_auc_description": 147,
+  "median_auc_label": 0.9137500000000001,
+  "median_auc_description": 0.912828947368421,
+  "k": 20,
+  "n_random": 10000,
+  "rule": "AUC of cosine to the embedding separating the top-20 scoring-half words from 20 random scoring-half words in the bottom half of the axis. Nameable if the random-direction and shuffled-axis p-values both survive BH-FDR at 0.05."
+}
