@@ -349,6 +349,75 @@ def bonferroni_reject(p_values, alpha: float = 0.05) -> np.ndarray:
     return p <= (alpha / p.shape[0])
 
 
+def binary_auc(positive: np.ndarray, negative: np.ndarray) -> float:
+    """AUC for one score per item. Higher scores are treated as the positive class.
+
+    Ties count as half. Returns NaN when either class is empty.
+    """
+
+    pos = np.asarray(positive, dtype=np.float64).ravel()
+    neg = np.asarray(negative, dtype=np.float64).ravel()
+    if pos.size == 0 or neg.size == 0:
+        return float("nan")
+    greater = np.sum(pos[:, None] > neg[None, :])
+    equal = np.sum(pos[:, None] == neg[None, :])
+    return float((greater + 0.5 * equal) / (pos.size * neg.size))
+
+
+def pairwise_auc(positive: np.ndarray, negative: np.ndarray) -> np.ndarray:
+    """AUC for many contrasts at once.
+
+    ``positive`` and ``negative`` are ``(n_items, n_contrasts)``. Returns ``(n_contrasts,)``.
+    """
+
+    pos = np.asarray(positive, dtype=np.float64)
+    neg = np.asarray(negative, dtype=np.float64)
+    if pos.ndim != 2 or neg.ndim != 2 or pos.shape[1] != neg.shape[1]:
+        raise ValueError("positive and negative must be (n_items, n_contrasts)")
+    greater = np.sum(pos[:, None, :] > neg[None, :, :], axis=(0, 1))
+    equal = np.sum(pos[:, None, :] == neg[None, :, :], axis=(0, 1))
+    return (greater + 0.5 * equal) / (pos.shape[0] * neg.shape[0])
+
+
+def median_stability(matched_abs_cosine: np.ndarray, threshold: float = 0.9) -> tuple[np.ndarray, np.ndarray]:
+    """Stability of each axis from its matched absolute cosines against other seeds.
+
+    ``matched_abs_cosine`` is ``(n_axes, n_other_seeds)``. An axis is stable when
+    the median of those values is at least ``threshold``.
+    """
+
+    values = np.asarray(matched_abs_cosine, dtype=np.float64)
+    if values.ndim != 2 or values.shape[1] < 1:
+        raise ValueError("matched_abs_cosine must be (n_axes, n_other_seeds)")
+    median = np.median(values, axis=1)
+    return median, median >= threshold
+
+
+def max_abs_pearson_of_rotation(scores: np.ndarray, target: np.ndarray, rotation: np.ndarray) -> float:
+    """Largest absolute Pearson correlation of ``target`` with any column of ``scores @ rotation``.
+
+    ``rotation`` is ``(n_axes, n_axes)``. Columns are the rotated directions in score space.
+    Pearson centering is included. This does not rebuild the rotated score matrix.
+    """
+
+    matrix = np.asarray(scores, dtype=np.float64)
+    y = np.asarray(target, dtype=np.float64)
+    ortho = np.asarray(rotation, dtype=np.float64)
+    if matrix.ndim != 2 or y.shape != (matrix.shape[0],) or ortho.shape != (matrix.shape[1], matrix.shape[1]):
+        raise ValueError("scores (n, k), target (n,), rotation (k, k)")
+    centered_scores = matrix - matrix.mean(axis=0)
+    centered_y = y - y.mean()
+    y_norm = float(np.linalg.norm(centered_y))
+    if y_norm == 0.0:
+        return float("nan")
+    cross = centered_scores.T @ centered_y
+    gram = centered_scores.T @ centered_scores
+    numerator = np.abs(ortho.T @ cross)
+    quad = np.einsum("aj,ab,bj->j", ortho, gram, ortho)
+    denom = np.sqrt(np.maximum(quad, 0.0)) * y_norm
+    return float(np.max(numerator / np.maximum(denom, 1e-12)))
+
+
 def nameable_by_fdr(p_random, p_shuffled, alpha: float = 0.05) -> np.ndarray:
     """Axes whose random-direction and shuffled-name p-values both pass BH-FDR.
 

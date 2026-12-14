@@ -5,6 +5,7 @@ import pytest
 
 from embaxes.validate import (
     benjamini_hochberg,
+    binary_auc,
     bonferroni_reject,
     build_intrusion_item,
     compare_to_baseline,
@@ -13,7 +14,10 @@ from embaxes.validate import (
     intrusion_accuracy,
     label_intrusion_accuracy,
     match_components,
+    max_abs_pearson_of_rotation,
+    median_stability,
     nameable_by_fdr,
+    pairwise_auc,
     projection_ranks,
     random_direction_baseline,
     random_direction_p_values,
@@ -92,6 +96,30 @@ def test_benjamini_hochberg_keeps_the_prefix_that_passes():
     assert rejected.tolist() == [True, True, True, False]
     # 0.05/4 = 0.0125, so only the first p-value is inside the Bonferroni cutoff.
     assert bonferroni_reject([0.01, 0.02, 0.03, 0.9], alpha=0.05).tolist() == [True, False, False, False]
+
+
+def test_binary_auc_and_stability_threshold():
+    assert binary_auc([3, 4], [0, 1]) == 1.0
+    assert binary_auc([0, 1], [3, 4]) == 0.0
+    assert binary_auc([1, 1], [1, 1]) == 0.5
+    many = pairwise_auc(np.array([[3.0], [4.0]]), np.array([[0.0], [1.0]]))
+    assert many.shape == (1,)
+    assert many[0] == 1.0
+    matched = np.array([[0.95, 0.91, 0.99, 0.2], [0.5, 0.4, 0.6, 0.55]])
+    median, stable = median_stability(matched, threshold=0.9)
+    assert stable.tolist() == [True, False]
+    assert median[0] == np.median([0.95, 0.91, 0.99, 0.2])
+
+
+def test_rotation_max_correlation_matches_the_rotated_columns():
+    rng = np.random.default_rng(0)
+    scores = rng.normal(size=(50, 6))
+    target = rng.normal(size=50)
+    rotation, _ = np.linalg.qr(rng.normal(size=(6, 6)))
+    rotated = scores @ rotation
+    brute = max(abs(np.corrcoef(rotated[:, j], target)[0, 1]) for j in range(6))
+    fast = max_abs_pearson_of_rotation(scores, target, rotation)
+    assert fast == pytest.approx(brute, abs=1e-8)
 
 
 def test_fdr_nameable_requires_both_nulls():

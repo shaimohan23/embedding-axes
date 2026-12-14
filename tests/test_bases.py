@@ -22,6 +22,7 @@ def test_scripts_parse():
         "01_glove_ica_topwords.py",
         "02_fit_filtered_bases.py",
         "03_score_names.py",
+        "04_round2.py",
     ):
         py_compile.compile(str(root / name), doraise=True)
 

@@ -1,6 +1,8 @@
 # Downloaded embeddings and other local caches. Large, and under upstream licenses.
 data/*
 !data/.gitkeep
+!data/results/
+!data/results/**
 *.partial
 
 # Generated experiment outputs. Do not commit these as if they were findings.
