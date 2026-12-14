@@ -418,6 +418,29 @@ def max_abs_pearson_of_rotation(scores: np.ndarray, target: np.ndarray, rotation
     return float(np.max(numerator / np.maximum(denom, 1e-12)))
 
 
+def choose_component_count(records, min_stable_fraction: float = 0.8) -> tuple[int, str]:
+    """Pick K* from a component-count sweep.
+
+    ``records`` are dicts with ``k``, ``n_stable``, and ``fraction_stable``.
+    The preferred rule is the largest ``k`` whose stable fraction is at least
+    ``min_stable_fraction``. If none qualify, use the ``k`` with the most stable
+    axes, and the largest such ``k`` when the counts tie.
+    """
+
+    rows = list(records)
+    if not rows:
+        raise ValueError("no component-count records")
+    for row in rows:
+        if row["k"] < 1 or row["n_stable"] < 0 or not 0.0 <= row["fraction_stable"] <= 1.0:
+            raise ValueError(f"bad sweep record: {row}")
+    eligible = [row for row in rows if row["fraction_stable"] + 1e-12 >= min_stable_fraction]
+    if eligible:
+        chosen = max(eligible, key=lambda row: row["k"])
+        return int(chosen["k"]), "largest_k_with_fraction_at_least_0.8"
+    chosen = max(rows, key=lambda row: (row["n_stable"], row["k"]))
+    return int(chosen["k"]), "max_stable_count"
+
+
 def nameable_by_fdr(p_random, p_shuffled, alpha: float = 0.05) -> np.ndarray:
     """Axes whose random-direction and shuffled-name p-values both pass BH-FDR.
 

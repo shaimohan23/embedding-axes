@@ -23,6 +23,8 @@ def test_scripts_parse():
         "02_fit_filtered_bases.py",
         "03_score_names.py",
         "04_round2.py",
+        "05_k_sweep.py",
+        "06_kstar_score.py",
     ):
         py_compile.compile(str(root / name), doraise=True)
 

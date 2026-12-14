@@ -181,6 +181,18 @@ Registered before the round-2 scores were computed. The vocabulary, the seed-0 s
 
 The ten clearest axes in the round-2 report are the ten named axes with the highest description-only AUC. Ties at AUC 1 are broken by stability, then by axis index. The report says which of them are stable and which pass the new FDR rule.
 
+## Round 3 protocol
+
+Registered before any round-3 score. Round 2 left 22 of 300 axes stable at median matched absolute cosine 0.9, with a typical match of 0.64. This round asks whether a smaller ICA is stable enough to name. The filtered vocabulary and the seed-0 naming/scoring split stay fixed. ICA is fit on the naming half only.
+
+**A. Component-count sweep.** K in {25, 50, 75, 100, 150, 200, 300}, seeds 0–4. FastICA uses its default unit-variance PCA whitening down to K; there is no second whitening. Stability matches unmixing directions by Hungarian absolute cosine, as in round 2. An axis of the seed-0 fit is stable at 0.9 when the median of its matches against seeds 1–4 is at least 0.9, and the same rule is reported at 0.8. The table also gives the median matched absolute cosine over all 10 seed pairs, and the fraction of naming-half variance captured by a full K-component PCA. Plain PCA is the reference: randomized SVD with the same five seeds when K is below 300, and one full SVD when K is 300, which is deterministic up to sign. K* is the largest K at which at least 80% of seed-0 ICA axes are stable at 0.9. If no K reaches that, K* is the value with the most stable axes, and the largest such K breaks a tie. The fallback is reported if it is used.
+
+**B. Names at K*.** Seed 0 only. Skew is estimated on the naming-half scores and the positive pole is the heavy tail. Names use the top 20 naming-half words and no scoring-half words. Each axis gets a short label, one sentence, or `unclear`. Those names are committed before the contrast AUC. Scoring uses the round-2 contrast: top 20 scoring-half words versus 20 random scoring-half words from the bottom half, label-only and description-only embeddings, 10,000 random directions (seed 1) and the exact other-axis null, BH-FDR 0.05 on both. An axis counts as named, stable, and passing when its label is not `unclear`, it is stable at 0.9, and the description AUC passes. A K* axis corresponds to a round-2 named axis when its best absolute cosine with a round-2 unmixing direction is at least 0.8 and that round-2 axis was named.
+
+**C. Sayable fraction.** The subspace is the named, stable, description-passing axes. Also report the full K* subspace. Metrics and controls match round 2: 500 queries (seed 0), 10-NN cosine overlap with centered GloVe, SimLex-999 and WordSim-353 Spearman, 50 random ICA subsets (seed 7), and 50 random subspaces (seed 8).
+
+**D. Norms.** On the scoring half only: concreteness, valence, dominance, and Lancaster gustatory. Best absolute correlation among the K* axes, against 300 random rotations of that K*-dimensional score space (seed 0).
+
 ### Round 2 results (14 December 2026)
 
 Seeds 1–4 all converged within the 500-iteration cap (iterations 169, 210, 173, and 291). The seed-0 model matches the saved pilot scores to 9.3e-7.

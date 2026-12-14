@@ -6,6 +6,7 @@ import pytest
 from embaxes.validate import (
     benjamini_hochberg,
     binary_auc,
+    choose_component_count,
     bonferroni_reject,
     build_intrusion_item,
     compare_to_baseline,
@@ -96,6 +97,21 @@ def test_benjamini_hochberg_keeps_the_prefix_that_passes():
     assert rejected.tolist() == [True, True, True, False]
     # 0.05/4 = 0.0125, so only the first p-value is inside the Bonferroni cutoff.
     assert bonferroni_reject([0.01, 0.02, 0.03, 0.9], alpha=0.05).tolist() == [True, False, False, False]
+
+
+def test_choose_component_count_prefers_the_largest_stable_k():
+    records = [
+        {"k": 25, "n_stable": 25, "fraction_stable": 1.0},
+        {"k": 50, "n_stable": 45, "fraction_stable": 0.9},
+        {"k": 100, "n_stable": 40, "fraction_stable": 0.4},
+    ]
+    assert choose_component_count(records) == (50, "largest_k_with_fraction_at_least_0.8")
+    low = [
+        {"k": 25, "n_stable": 10, "fraction_stable": 0.4},
+        {"k": 50, "n_stable": 40, "fraction_stable": 0.7},
+        {"k": 100, "n_stable": 40, "fraction_stable": 0.4},
+    ]
+    assert choose_component_count(low) == (100, "max_stable_count")
 
 
 def test_binary_auc_and_stability_threshold():
