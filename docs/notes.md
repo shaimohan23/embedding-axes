@@ -45,3 +45,13 @@ At K = 200, 181 axes were named, 81 are stable, and 66 are named, stable, and de
 The 66-axis sayable set keeps WordSim at 0.601 against 0.625 for the full space, and beats same-size random controls there. SimLex is 0.303 against 0.360, and 10-NN overlap is 0.245, both short of a random subspace. The full 200-axis subspace exceeds the 300-d space on both benchmarks (SimLex 0.446, WordSim 0.694).
 
 Scoring-half norms: gustatory r = +0.612 on cooking (beats every random rotation). Valence r = −0.309 and dominance r = −0.244 on harsh moral judgments, both past the rotation null. Concreteness r = −0.239 on that same axis, p = 0.219, not past it.
+
+## Round 4, 14 December 2026
+
+Rules in `76783ad`, names in `54c8c8d`, before scoring. The existing K=50 naming-half ICA is the stable size from round 3: 37/50 axes at median matched absolute cosine 0.9, median match 0.980.
+
+46 axes were named and 4 left unclear. 16 are named, stable, and description-AUC passing. Those 16 keep WordSim at 0.486 against 0.625 and SimLex at 0.249 against 0.360, and they beat same-size random controls on neighbors, SimLex, and WordSim. The full 50-axis subspace matches WordSim (0.631 against 0.625) and keeps 89% of SimLex.
+
+Only education splits into two K=200 axes at absolute correlation 0.5. The median best match is 0.493 and the median second match is 0.308, so a K=50 axis is not a bundle of several K=200 axes.
+
+On the 20,579 words shared with word2vec Google News and fastText wiki-news, K=50 stays about as stable in each model (33 to 37 axes). One axis clears absolute correlation 0.7 on all three pairs: cooking. Rotations of the score space produce none. The Fisher tests were pre-registered and, with a single universal axis, do not show a higher pass rate. Gustatory and olfactory track cooking. Concreteness, valence, and dominance do not beat the rotation null at this K.

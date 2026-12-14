@@ -324,16 +324,20 @@ def load_selected_text_embeddings(
     header_checked = False
     with _open_text(path) as handle:
         for line in handle:
-            parts = line.split()
-            if not parts:
+            if not line.strip():
+                continue
+            word, sep, rest = line.partition(" ")
+            if sep == "":
                 continue
             if not header_checked:
                 header_checked = True
-                if _is_count_header(parts):
+                if _is_count_header(line.split()):
                     continue
-            word, vec = _parse_vector_line(parts, expected_dim)
             if word not in remaining:
                 continue
+            vec = np.fromstring(rest, sep=" ", dtype=np.float32)
+            if vec.shape[0] != expected_dim:
+                raise ValueError(f"{path}: {word!r} does not have {expected_dim} floats")
             remaining.remove(word)
             words.append(word)
             rows.append(vec)
@@ -374,13 +378,12 @@ def load_selected_word2vec_binary(
                 raise ValueError(f"{path}: truncated vector for {word!r} at row {index}")
             if len(exact) == len(wanted):
                 break
-            vector = np.frombuffer(raw, dtype="<f4").copy()
             if word in wanted and word not in exact:
-                exact[word] = vector
+                exact[word] = np.frombuffer(raw, dtype="<f4").copy()
                 continue
             lowered = word.lower()
             if lowered in wanted and lowered not in exact and lowered not in fallback:
-                fallback[lowered] = vector
+                fallback[lowered] = np.frombuffer(raw, dtype="<f4").copy()
             if index and index % 500_000 == 0:
                 print(
                     f"scanned {index} word2vec rows, exact {len(exact)}, fallback {len(fallback)}",

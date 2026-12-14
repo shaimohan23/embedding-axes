@@ -300,3 +300,103 @@ Universality is a property of the part-A GloVe axes, not of the refit. Their sco
 The random baseline draws 50 orthogonal rotations of the part-A scores (seed 9) and repeats the triangle against the real word2vec and fastText scores, using the real word2vec–fastText match as the third side. Report the mean number of axes that would be called universal, and the mean of the median matched absolute correlations. A separate 50 rotations of the word2vec scores (seed 10), matched to real fastText, are the baseline for that pair alone.
 
 If `data/results/k50_scores.json` is present, compare universal and non-universal axes on two pre-set flags: named, and description-AUC FDR. Each comparison is a two-sided Fisher exact test at 0.05, reported without a further correction. The named-and-stable-and-passing rates are counts only, not a third test.
+
+### Round 4 results (14 December 2026)
+
+Names for the existing K=50 seed-0 fit were committed before scoring. 46 axes were named and 4 were left `unclear`. **37 are stable at 0.9. 16 are named, stable, and description-AUC passing.** Label AUC passes 20; description AUC passes 22. No unclear axis passes. The median description AUC is 0.968, so the FDR nulls, not a low AUC, are what keep most axes out.
+
+**Sayable fraction.** Full-space Spearman is 0.360 on SimLex-999 (983 pairs) and 0.625 on WordSim-353 (334 pairs).
+
+| Subspace | Axes | 10-NN overlap | SimLex | WordSim | Random ICA subset | Random subspace |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| Named, stable, description-passing | 16 | 0.094 | 0.249 | 0.486 | 0.093, 0.238, 0.418 | 0.061, 0.226, 0.399 |
+| Full K=50 | 50 | 0.378 | 0.319 | 0.631 | same subspace | 0.267, 0.305, 0.519 |
+
+The 16 passing axes are 69% of the full-space SimLex correlation and 78% of WordSim, and they beat both same-size controls on all three measures. The full 50-axis subspace keeps 89% of SimLex and 101% of WordSim, and its 10-NN overlap (0.378) beats a random 50-dimensional subspace (0.267). A random subset of 50 out of 50 is that same subspace.
+
+The 16 axes are clothing, scholarly publications, personal virtues, mathematics, waste and sanitation, militants and insurgency, finance and markets, elections and political parties, animals, leisure and hospitality, popular music, religion, diseases, cooking, statistical rates, and laws and sanctions.
+
+**Norms on the scoring half.** Gustatory again lands on cooking (r = +0.664, rotation p = 0.003, the floor), and olfactory lands on the same axis (r = +0.514, p = 0.003). Haptic and hand/arm land on body parts (r = +0.359, p = 0.040; r = +0.273, p = 0.017). Visual lands on clothing (r = +0.330, p = 0.017). Concreteness (emphatic judgments, r = −0.344, p = 0.468), valence (criminal law, r = −0.334, p = 0.299), and dominance (crises and turmoil, r = −0.337, p = 0.060) do not beat the rotation null. Auditory, interoceptive, foot/leg, head, mouth, and torso do not either.
+
+**Mapping onto K=200.** A child is a K=200 axis with naming-half score correlation at least 0.5, and a split is two or more children. **One axis splits: education**, into universities (0.572) and schools and grades (0.517). Twenty-three axes have a single child, and 27 have none. The median best absolute correlation is 0.493 and the median second-best is 0.308. The median best unmixing absolute cosine, in the original 300-d space, is 0.393. K=50 axes do not each break into several K=200 axes. The nearest finer axis is often the same theme (cooking 0.828, software 0.842, popular music 0.787), and the runner-up is much weaker.
+
+| # | Label | Stable | Description FDR | Best K=200 axis | best abs r | second abs r | Children at 0.5 |
+| ---: | --- | --- | --- | --- | ---: | ---: | ---: |
+| 0 | US sports teams | yes | no | American football | 0.477 | 0.408 | 0 |
+| 1 | roads and directions | yes | no | roads and highways | 0.505 | 0.353 | 1 |
+| 2 | naval and air forces | yes | no | military units | 0.514 | 0.390 | 1 |
+| 3 | automobiles | yes | no | automobiles | 0.674 | 0.284 | 1 |
+| 4 | Britain | yes | no | English counties | 0.478 | 0.398 | 0 |
+| 5 | grammar and word classes | no | yes | word meanings | 0.324 | 0.193 | 0 |
+| 6 | clothing | yes | yes | clothing | 0.677 | 0.282 | 1 |
+| 7 | scholarly publications | yes | yes | books and publishing | 0.518 | 0.358 | 1 |
+| 8 | Spanish-language names | yes | no | Hispanic male names | 0.496 | 0.269 | 0 |
+| 9 | personal virtues | yes | yes | personal virtues | 0.680 | 0.256 | 1 |
+| 10 | cardinal numbers | yes | no | cardinal numbers | 0.550 | 0.334 | 1 |
+| 11 | mathematics | yes | yes | mathematics | 0.620 | 0.258 | 1 |
+| 12 | sports scoring | no | no | executive titles | 0.296 | 0.287 | 0 |
+| 13 | unclear | no | no | multi-game series | 0.281 | 0.241 | 0 |
+| 14 | hyphenated compound modifiers | no | no | World War II | 0.298 | 0.289 | 0 |
+| 15 | festivals and exhibitions | yes | no | celebrations | 0.347 | 0.251 | 0 |
+| 16 | criminal law | yes | no | criminal convictions | 0.495 | 0.338 | 0 |
+| 17 | waste and sanitation | yes | yes | hidden caches and loot | 0.345 | 0.247 | 0 |
+| 18 | superlatives | no | no | superlatives | 0.614 | 0.275 | 1 |
+| 19 | body parts | no | yes | engines and gears | 0.424 | 0.390 | 0 |
+| 20 | foreign-born people | yes | no | foreign-born labels | 0.665 | 0.229 | 1 |
+| 21 | militants and insurgency | yes | yes | bombings and attacks | 0.522 | 0.256 | 1 |
+| 22 | chemistry | yes | no | chemicals and pollution | 0.490 | 0.359 | 0 |
+| 23 | buildings | yes | no | building architecture | 0.712 | 0.414 | 1 |
+| 24 | unclear | yes | no | Chinese surnames | 0.425 | 0.320 | 0 |
+| 25 | finance and markets | yes | yes | corporate acquisitions | 0.455 | 0.365 | 0 |
+| 26 | regions and territories | no | no | country names | 0.448 | 0.261 | 0 |
+| 27 | English female given names | yes | no | English male given names | 0.802 | 0.368 | 1 |
+| 28 | championships and playoffs | no | yes | athletic competitions | 0.486 | 0.362 | 0 |
+| 29 | elections and political parties | yes | yes | US presidential politics | 0.448 | 0.399 | 0 |
+| 30 | animals | yes | yes | animals | 0.638 | 0.269 | 1 |
+| 31 | leisure and hospitality | yes | yes | rooms and interiors | 0.374 | 0.355 | 0 |
+| 32 | television | no | yes | television and radio | 0.520 | 0.440 | 1 |
+| 33 | crowd reactions | no | yes | cheering crowds | 0.502 | 0.328 | 1 |
+| 34 | popular music | yes | yes | popular music | 0.787 | 0.249 | 1 |
+| 35 | religion | yes | yes | Christian churches | 0.536 | 0.295 | 1 |
+| 36 | education | yes | no | universities | 0.572 | 0.517 | 2 |
+| 37 | political ideologies | yes | no | political parties | 0.463 | 0.291 | 0 |
+| 38 | crises and turmoil | yes | no | emotions | 0.304 | 0.236 | 0 |
+| 39 | diseases | yes | yes | surgery and injuries | 0.561 | 0.418 | 1 |
+| 40 | emphatic judgments | yes | no | harsh moral judgments | 0.548 | 0.436 | 1 |
+| 41 | durations of time | no | yes | durations of time | 0.456 | 0.277 | 0 |
+| 42 | unclear | no | no | letter-hyphen codes | 0.264 | 0.245 | 0 |
+| 43 | cooking | yes | yes | cooking | 0.828 | 0.254 | 1 |
+| 44 | ordinal numbers | yes | no | ordinal numbers | 0.459 | 0.398 | 0 |
+| 45 | style and technique | no | no | positive qualities | 0.308 | 0.292 | 0 |
+| 46 | smartphones and software | yes | no | software and computing | 0.842 | 0.145 | 1 |
+| 47 | unclear | yes | no | verbs of effort | 0.438 | 0.437 | 0 |
+| 48 | statistical rates | yes | yes | economic forecasts | 0.416 | 0.350 | 0 |
+| 49 | laws and sanctions | yes | yes | laws and compliance | 0.492 | 0.348 | 0 |
+
+**Cross-model.** Of the 34,823 GloVe words, word2vec has an exact token for 19,982 and a case fallback for 698, and 14,143 are absent. FastText wiki-news has 32,094. The intersection is 20,579 words (10,268 naming, 10,311 scoring). Both files downloaded: Google News from the gensim-data release, wiki-news-300d-1M from `dl.fbaipublicfiles.com`.
+
+| Fit | Stable at 0.9 | Stable at 0.8 | Median matched abs cosine |
+| --- | ---: | ---: | ---: |
+| GloVe part A, full naming half | 37/50 (74%) | 43/50 (86%) | 0.980 |
+| GloVe refit, shared naming half | 36/50 (72%) | 42/50 (84%) | 0.955 |
+| word2vec | 36/50 (72%) | 44/50 (88%) | 0.968 |
+| fastText | 33/50 (66%) | 38/50 (76%) | 0.951 |
+
+The GloVe refit seed 0 did not converge after 2,000 iterations. The other four seeds did. Matched absolute correlations of seed-0 scores:
+
+| Pair | Median matched abs r | Axes at or above 0.7 |
+| --- | ---: | ---: |
+| GloVe part A – word2vec | 0.406 | 3 |
+| GloVe part A – fastText | 0.398 | 2 |
+| word2vec – fastText | 0.530 | 8 |
+| Rotated GloVe vs word2vec (50 draws) | 0.245 | 0 axes called universal |
+| Rotated GloVe vs fastText | 0.240 | |
+| Rotated word2vec vs fastText | 0.254 | |
+
+**One GloVe K=50 axis is universal: cooking** (axis 43), with matched absolute correlation 0.754 against word2vec and 0.748 against fastText, and those two partners match each other. It is also named, stable, and description-passing. The next closest are diseases (0.759 and 0.658) and smartphones and software (0.701 and 0.593); both miss 0.7 on one side. No rotated draw produced a universal axis (mean count 0, maximum 0). The observed median match is above that null, and the 0.7 rule still lets one axis through.
+
+The intersection refit also has one universal axis. It matches the part-A cooking axis at absolute correlation 0.939, despite the non-converged seed.
+
+The pre-registered Fisher tests do not show that universal axes are more often nameable. There is one universal axis, so the named comparison is 1/1 versus 45/49 (p = 1.00) and the description-FDR comparison is 1/1 versus 21/49 (p = 0.44).
+
+**Caveats.** The 0.5 child rule was not moved after seeing that the median best match is 0.493. Description AUC still quotes naming-half examples. The cross-model vocabulary drops most hyphenated GloVe tokens because they are missing from word2vec, so universality is about the words the three models share, not about the full filtered list. Part-A signs were estimated on the full naming half; the other models were centered on all shared words, including the scoring half, and fit on the shared naming half. One refit seed did not converge. A random 50-of-50 axis subset is the full subspace. With one universal axis, the rate comparison has no power.

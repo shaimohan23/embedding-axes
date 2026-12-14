@@ -1,11 +1,13 @@
 # Status
 
-Round 3, 14 December 2026. ICA is fit on the naming half only. No K in {25, 50, 75, 100, 150, 200, 300} has 80% of axes stable at median matched absolute cosine 0.9, so **K\* = 200** by the pre-set count rule (81 stable axes, tied with K = 150). Smaller K is more stable as a fraction (74% at K = 50) but has fewer stable axes. K = 300 on this half is unstable (11/300).
+Round 4, 14 December 2026. K = 50 is the stable GloVe size from the sweep: 37/50 axes stable at median matched absolute cosine 0.9, median match 0.980. The agent named 46 of 50 axes before scoring. **16** are named, stable, and description-AUC passing.
 
-At K = 200 the agent named 181 of 200 axes before scoring. **66** are named, stable, and description-AUC passing (label AUC passes 127; description AUC passes 144). None matches a round-2 named axis at absolute cosine 0.8.
+Those 16 axes keep WordSim at 0.486 versus 0.625 for the full space, and SimLex at 0.249 versus 0.360, and they beat same-size random controls on neighbors, SimLex, and WordSim. The full 50-axis subspace keeps 89% of SimLex and matches WordSim (0.631 versus 0.625).
 
-Those 66 axes keep WordSim at 0.601 versus 0.625 for the full space, and beat same-size random controls on WordSim. SimLex is 0.303 versus 0.360, and 10-NN overlap is 0.245; a random subspace does better on both. The full 200-axis subspace beats the 300-d space on SimLex (0.446) and WordSim (0.694).
+They do not split into the K = 200 axes. Under the pre-set rule, only education has two K = 200 children. The median best match is 0.493 and the median second match is 0.308.
 
-Gustatory still tracks cooking (r = +0.612, past every random rotation). Valence and dominance track harsh moral judgments and pass the rotation null. Concreteness does not (p = 0.219).
+On the 20,579 words present in GloVe, word2vec, and fastText, K = 50 is stable in each model (33–37 axes at 0.9). **One axis is universal at absolute correlation 0.7 on every side of the triangle: cooking.** A rotation null produces none. With one such axis, the pre-set tests do not show that universal axes are more often nameable.
 
-Details: `docs/experiments.md`. Numbers: `data/results/k_sweep.json`, `data/results/kstar_scores.json`.
+Gustatory and olfactory track cooking and beat the rotation null. Concreteness, valence, and dominance do not, at this K.
+
+Details: `docs/experiments.md`. Numbers: `data/results/k50_scores.json`, `data/results/cross_model.json`.

@@ -97,6 +97,7 @@ def main() -> int:
             name: {key: value for key, value in pair.items() if key != "match"} for name, pair in refit_pairs.items()
         },
         "n_universal_on_glove_refit": int(refit_universal.sum()),
+        "refit_universal_axes": [int(i) for i in np.flatnonzero(refit_universal)],
         "rotation_baseline": baseline,
         "nameable_comparison": comparison,
         "axes": _axis_rows(universal, pairs, names),
@@ -123,6 +124,19 @@ def _glove():
 
 
 def _shared_vocab(words, naming_idx, scoring_idx):
+    cache = ROOT / "results" / "round4"
+    cache.mkdir(parents=True, exist_ok=True)
+    matrix_path = cache / "shared.npz"
+    meta_path = cache / "shared.json"
+    if matrix_path.is_file() and meta_path.is_file():
+        saved = np.load(matrix_path)
+        print("load cached shared vocabulary", flush=True)
+        return {
+            "naming_positions": saved["naming_positions"],
+            "word2vec": saved["word2vec"],
+            "fasttext": saved["fasttext"],
+            "glove": saved["glove"],
+        }, json.loads(meta_path.read_text(encoding="utf-8"))
     wanted = set(words)
     gz_path = ROOT / "data" / "word2vec-google-news-300.gz"
     if not gz_path.is_file():
@@ -149,23 +163,25 @@ def _shared_vocab(words, naming_idx, scoring_idx):
         "centering": "each model is centered on all shared words, then ICA is fit on the shared naming half",
         "match": "Pearson |r| of oriented naming-half scores, Hungarian, triangle |r| >= 0.7",
     }
-    return {
+    payload = {
         "naming_positions": np.asarray(naming_positions, dtype=np.int64),
         "word2vec": _align(word2vec.words, word2vec.vectors, order),
         "fasttext": _align(fasttext.words, fasttext.vectors, order),
         "glove": _align(words, None, order),
-    }, report
+    }
+    np.savez(matrix_path, **payload)
+    meta_path.write_text(json.dumps(report) + "\n", encoding="utf-8")
+    return payload, report
 
 
 def _align(vocab, vectors, order):
-    if vectors is None:
-        pilot = ROOT / "results" / "pilot"
-        bundle = np.load(pilot / "fit.npz")
-        index = {word: i for i, word in enumerate(vocab)}
-        rows = np.stack([bundle["vectors"][index[word]] for word in order]).astype(np.float64)
-        return rows - bundle["mean"].astype(np.float64)
     index = {word: i for i, word in enumerate(vocab)}
-    return np.stack([vectors[index[word]] for word in order]).astype(np.float64)
+    rows = np.fromiter((index[word] for word in order), dtype=np.int64, count=len(order))
+    if vectors is None:
+        bundle = np.load(ROOT / "results" / "pilot" / "fit.npz")
+        matrix = np.asarray(bundle["vectors"])
+        return matrix[rows].astype(np.float64) - np.asarray(bundle["mean"], dtype=np.float64)
+    return np.asarray(vectors)[rows].astype(np.float64)
 
 
 def _center_naming(matrix, n_naming):

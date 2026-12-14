@@ -1,0 +1,1940 @@
+{
+  "k": 50,
+  "n_named": 46,
+  "n_stable": 37,
+  "n_description_pass": 22,
+  "n_label_pass": 20,
+  "n_named_stable_description": 16,
+  "contrast": {
+    "label": {
+      "n_nameable_fdr": 20,
+      "median_auc": 0.9782236842105263
+    },
+    "description": {
+      "n_nameable_fdr": 22,
+      "median_auc": 0.9680921052631579
+    }
+  },
+  "coverage": {
+    "full_space_simlex_spearman": 0.3600139818400518,
+    "full_space_wordsim_spearman": 0.6251635021741987,
+    "n_simlex_pairs": 983,
+    "n_wordsim_pairs": 334,
+    "sets": {
+      "named_stable_description": {
+        "k": 16,
+        "knn_overlap": 0.094,
+        "simlex_spearman": 0.2487281375342335,
+        "wordsim_spearman": 0.48555026120778055,
+        "simlex_fraction_of_full": 0.690884660265054,
+        "wordsim_fraction_of_full": 0.7766772364655485,
+        "random_ica_subset_mean": {
+          "knn": 0.09339999999999998,
+          "simlex": 0.2383104985040848,
+          "wordsim": 0.4182366970448775
+        },
+        "random_subspace_mean": {
+          "knn": 0.060776000000000004,
+          "simlex": 0.22583444746113673,
+          "wordsim": 0.3990844222484229
+        },
+        "axes": [
+          6,
+          7,
+          9,
+          11,
+          17,
+          21,
+          25,
+          29,
+          30,
+          31,
+          34,
+          35,
+          39,
+          43,
+          48,
+          49
+        ],
+        "random_ica_subset_degenerate": false
+      },
+      "full_k50": {
+        "k": 50,
+        "knn_overlap": 0.3782,
+        "simlex_spearman": 0.3194135368880805,
+        "wordsim_spearman": 0.6306857558896996,
+        "simlex_fraction_of_full": 0.8872253662358885,
+        "wordsim_fraction_of_full": 1.0088332951240684,
+        "random_ica_subset_mean": {
+          "knn": 0.3781999999999998,
+          "simlex": 0.31941353688808016,
+          "wordsim": 0.6306857558897001
+        },
+        "random_subspace_mean": {
+          "knn": 0.26671999999999996,
+          "simlex": 0.30454616457471556,
+          "wordsim": 0.5187223516730964
+        },
+        "axes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "random_ica_subset_degenerate": true
+      }
+    }
+  },
+  "norms": [
+    {
+      "norm": "brysbaert_concreteness",
+      "n": 5980,
+      "best_axis": 40,
+      "best_axis_label": "emphatic judgments",
+      "best_signed_r": -0.3436089188258825,
+      "best_abs_r": 0.3436089188258825,
+      "rotation_null_p": 0.4684385382059801,
+      "rotation_null_median_best_abs_r": 0.3390622445382714
+    },
+    {
+      "norm": "warriner_valence",
+      "n": 4412,
+      "best_axis": 16,
+      "best_axis_label": "criminal law",
+      "best_signed_r": -0.3335012797360109,
+      "best_abs_r": 0.3335012797360109,
+      "rotation_null_p": 0.29900332225913623,
+      "rotation_null_median_best_abs_r": 0.3128447977662802
+    },
+    {
+      "norm": "warriner_dominance",
+      "n": 4412,
+      "best_axis": 38,
+      "best_axis_label": "crises and turmoil",
+      "best_signed_r": -0.3365822064737077,
+      "best_abs_r": 0.3365822064737077,
+      "rotation_null_p": 0.059800664451827246,
+      "rotation_null_median_best_abs_r": 0.26808576764668074
+    },
+    {
+      "norm": "lancaster_auditory",
+      "n": 5978,
+      "best_axis": 6,
+      "best_axis_label": "clothing",
+      "best_signed_r": -0.2513775512106863,
+      "best_abs_r": 0.2513775512106863,
+      "rotation_null_p": 0.42524916943521596,
+      "rotation_null_median_best_abs_r": 0.2444734986953278
+    },
+    {
+      "norm": "lancaster_gustatory",
+      "n": 5978,
+      "best_axis": 43,
+      "best_axis_label": "cooking",
+      "best_signed_r": 0.6642135959923007,
+      "best_abs_r": 0.6642135959923007,
+      "rotation_null_p": 0.0033222591362126247,
+      "rotation_null_median_best_abs_r": 0.28786079099987316
+    },
+    {
+      "norm": "lancaster_haptic",
+      "n": 5978,
+      "best_axis": 19,
+      "best_axis_label": "body parts",
+      "best_signed_r": 0.3590042771026909,
+      "best_abs_r": 0.3590042771026909,
+      "rotation_null_p": 0.03986710963455149,
+      "rotation_null_median_best_abs_r": 0.27560813028329545
+    },
+    {
+      "norm": "lancaster_interoceptive",
+      "n": 5978,
+      "best_axis": 40,
+      "best_axis_label": "emphatic judgments",
+      "best_signed_r": 0.3139824204443067,
+      "best_abs_r": 0.3139824204443067,
+      "rotation_null_p": 0.2691029900332226,
+      "rotation_null_median_best_abs_r": 0.2862035816901729
+    },
+    {
+      "norm": "lancaster_olfactory",
+      "n": 5978,
+      "best_axis": 43,
+      "best_axis_label": "cooking",
+      "best_signed_r": 0.5142803485031917,
+      "best_abs_r": 0.5142803485031917,
+      "rotation_null_p": 0.0033222591362126247,
+      "rotation_null_median_best_abs_r": 0.2633467824134673
+    },
+    {
+      "norm": "lancaster_visual",
+      "n": 5978,
+      "best_axis": 6,
+      "best_axis_label": "clothing",
+      "best_signed_r": 0.3296152027445579,
+      "best_abs_r": 0.3296152027445579,
+      "rotation_null_p": 0.016611295681063124,
+      "rotation_null_median_best_abs_r": 0.2520056206543686
+    },
+    {
+      "norm": "lancaster_foot_leg",
+      "n": 5978,
+      "best_axis": 7,
+      "best_axis_label": "scholarly publications",
+      "best_signed_r": -0.21110585638528118,
+      "best_abs_r": 0.21110585638528118,
+      "rotation_null_p": 0.5083056478405316,
+      "rotation_null_median_best_abs_r": 0.21142070695935405
+    },
+    {
+      "norm": "lancaster_hand_arm",
+      "n": 5978,
+      "best_axis": 19,
+      "best_axis_label": "body parts",
+      "best_signed_r": 0.2726932242741035,
+      "best_abs_r": 0.2726932242741035,
+      "rotation_null_p": 0.016611295681063124,
+      "rotation_null_median_best_abs_r": 0.20889521187855553
+    },
+    {
+      "norm": "lancaster_head",
+      "n": 5978,
+      "best_axis": 40,
+      "best_axis_label": "emphatic judgments",
+      "best_signed_r": 0.1972151240734786,
+      "best_abs_r": 0.1972151240734786,
+      "rotation_null_p": 0.49169435215946844,
+      "rotation_null_median_best_abs_r": 0.1962626538117523
+    },
+    {
+      "norm": "lancaster_mouth",
+      "n": 5978,
+      "best_axis": 43,
+      "best_axis_label": "cooking",
+      "best_signed_r": 0.27695512157787483,
+      "best_abs_r": 0.27695512157787483,
+      "rotation_null_p": 0.21262458471760798,
+      "rotation_null_median_best_abs_r": 0.24515239331081257
+    },
+    {
+      "norm": "lancaster_torso",
+      "n": 5978,
+      "best_axis": 7,
+      "best_axis_label": "scholarly publications",
+      "best_signed_r": -0.2391180896112116,
+      "best_abs_r": 0.2391180896112116,
+      "rotation_null_p": 0.10963455149501661,
+      "rotation_null_median_best_abs_r": 0.19675129617857545
+    }
+  ],
+  "mapping_to_k200": {
+    "child_abs_r": 0.5,
+    "split_means_at_least_two_children": true,
+    "n_split": 1,
+    "n_with_no_child": 27,
+    "median_n_children": 0.0,
+    "mean_n_children": 0.48,
+    "median_best_abs_r": 0.4934119256100905,
+    "median_second_abs_r": 0.3075128162222035,
+    "median_best_unmixing_abs_cos": 0.39349135774943567,
+    "n_k200_axes_that_are_a_child": 24
+  },
+  "axes": [
+    {
+      "index": 0,
+      "label": "US sports teams",
+      "description": "Names of American football, baseball, and basketball franchises.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.79,
+      "description_auc": 0.9325,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 163,
+          "k200_label": "American football",
+          "abs_r": 0.4765892621543475
+        },
+        {
+          "k200_index": 23,
+          "k200_label": "baseball",
+          "abs_r": 0.4075512226138804
+        },
+        {
+          "k200_index": 126,
+          "k200_label": "ice hockey",
+          "abs_r": 0.3300625167761602
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3655521904271256,
+      "best_unmixing_k200_index": 163,
+      "best_unmixing_k200_label": "American football"
+    },
+    {
+      "index": 1,
+      "label": "roads and directions",
+      "description": "Words for roads, routes, and compass directions.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.9475,
+      "description_auc": 0.92,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 131,
+          "k200_label": "roads and highways",
+          "abs_r": 0.5053352124957448
+        },
+        {
+          "k200_index": 139,
+          "k200_label": "US states",
+          "abs_r": 0.35260293202310944
+        },
+        {
+          "k200_index": 7,
+          "k200_label": "mountains and skiing",
+          "abs_r": 0.2928674108127349
+        }
+      ],
+      "best_unmixing_abs_cos": 0.4052930085412642,
+      "best_unmixing_k200_index": 131,
+      "best_unmixing_k200_label": "roads and highways"
+    },
+    {
+      "index": 2,
+      "label": "naval and air forces",
+      "description": "Words for warships, aircraft, and military units at sea or in the air.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.9775,
+      "description_auc": 0.9736842105263158,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 39,
+          "k200_label": "military units",
+          "abs_r": 0.514385755775371
+        },
+        {
+          "k200_index": 77,
+          "k200_label": "ships and navies",
+          "abs_r": 0.390428053417065
+        },
+        {
+          "k200_index": 18,
+          "k200_label": "aircraft",
+          "abs_r": 0.3484588131162394
+        }
+      ],
+      "best_unmixing_abs_cos": 0.4174636759091076,
+      "best_unmixing_k200_index": 39,
+      "best_unmixing_k200_label": "military units"
+    },
+    {
+      "index": 3,
+      "label": "automobiles",
+      "description": "Words for cars, engines, and vehicle body styles.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.9825,
+      "description_auc": 0.9472222222222222,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 112,
+          "k200_label": "automobiles",
+          "abs_r": 0.6735934725945117
+        },
+        {
+          "k200_index": 94,
+          "k200_label": "trains and transit",
+          "abs_r": 0.2842462566398378
+        },
+        {
+          "k200_index": 198,
+          "k200_label": "engines and gears",
+          "abs_r": 0.2147464217216171
+        }
+      ],
+      "best_unmixing_abs_cos": 0.5907498811975767,
+      "best_unmixing_k200_index": 112,
+      "best_unmixing_k200_label": "automobiles"
+    },
+    {
+      "index": 4,
+      "label": "Britain",
+      "description": "English and Welsh counties, cities, and football clubs.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.8925,
+      "description_auc": 0.945,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 106,
+          "k200_label": "English counties",
+          "abs_r": 0.4779072719039495
+        },
+        {
+          "k200_index": 16,
+          "k200_label": "European football clubs",
+          "abs_r": 0.3980713503421227
+        },
+        {
+          "k200_index": 55,
+          "k200_label": "cricket",
+          "abs_r": 0.28102723216130876
+        }
+      ],
+      "best_unmixing_abs_cos": 0.39298221393497,
+      "best_unmixing_k200_index": 106,
+      "best_unmixing_k200_label": "English counties"
+    },
+    {
+      "index": 5,
+      "label": "grammar and word classes",
+      "description": "Words for parts of speech, syllables, and other grammatical categories.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.955,
+      "description_auc": 0.9575,
+      "label_fdr": false,
+      "description_fdr": true,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 63,
+          "k200_label": "word meanings",
+          "abs_r": 0.3235906157057013
+        },
+        {
+          "k200_index": 130,
+          "k200_label": "barely present",
+          "abs_r": 0.19269887458173784
+        },
+        {
+          "k200_index": 51,
+          "k200_label": "identity documents",
+          "abs_r": 0.18914725912300245
+        }
+      ],
+      "best_unmixing_abs_cos": 0.25681354233180753,
+      "best_unmixing_k200_index": 63,
+      "best_unmixing_k200_label": "word meanings"
+    },
+    {
+      "index": 6,
+      "label": "clothing",
+      "description": "Words for garments, fabrics, and things people wear.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 119,
+          "k200_label": "clothing",
+          "abs_r": 0.6765744391491462
+        },
+        {
+          "k200_index": 70,
+          "k200_label": "visual art",
+          "abs_r": 0.2819895905952596
+        },
+        {
+          "k200_index": 129,
+          "k200_label": "construction materials",
+          "abs_r": 0.25674935232697793
+        }
+      ],
+      "best_unmixing_abs_cos": 0.5772251125522666,
+      "best_unmixing_k200_index": 119,
+      "best_unmixing_k200_label": "clothing"
+    },
+    {
+      "index": 7,
+      "label": "scholarly publications",
+      "description": "Words for articles, editions, and other academic writing.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 0.995,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 90,
+          "k200_label": "books and publishing",
+          "abs_r": 0.518352322349591
+        },
+        {
+          "k200_index": 6,
+          "k200_label": "surveys and examinations",
+          "abs_r": 0.35767413855911695
+        },
+        {
+          "k200_index": 134,
+          "k200_label": "newspapers",
+          "abs_r": 0.2060079799639601
+        }
+      ],
+      "best_unmixing_abs_cos": 0.4234894545040896,
+      "best_unmixing_k200_index": 90,
+      "best_unmixing_k200_label": "books and publishing"
+    },
+    {
+      "index": 8,
+      "label": "Spanish-language names",
+      "description": "Spanish and Latin American given names, surnames, and place names.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.7375,
+      "description_auc": 0.835,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 71,
+          "k200_label": "Hispanic male names",
+          "abs_r": 0.49554407129757516
+        },
+        {
+          "k200_index": 16,
+          "k200_label": "European football clubs",
+          "abs_r": 0.2686192079673845
+        },
+        {
+          "k200_index": 158,
+          "k200_label": "France",
+          "abs_r": 0.22700637467109694
+        }
+      ],
+      "best_unmixing_abs_cos": 0.42449311826558006,
+      "best_unmixing_k200_index": 71,
+      "best_unmixing_k200_label": "Hispanic male names"
+    },
+    {
+      "index": 9,
+      "label": "personal virtues",
+      "description": "Words for positive traits such as honesty, loyalty, and skill.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 140,
+          "k200_label": "personal virtues",
+          "abs_r": 0.6799921779352021
+        },
+        {
+          "k200_index": 150,
+          "k200_label": "emotions",
+          "abs_r": 0.256350824777305
+        },
+        {
+          "k200_index": 100,
+          "k200_label": "economic development",
+          "abs_r": 0.1762291385035024
+        }
+      ],
+      "best_unmixing_abs_cos": 0.583687502184286,
+      "best_unmixing_k200_index": 140,
+      "best_unmixing_k200_label": "personal virtues"
+    },
+    {
+      "index": 10,
+      "label": "cardinal numbers",
+      "description": "Spelled-out whole numbers, mostly from the twenties through the seventies.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.4175,
+      "description_auc": 0.4175,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 58,
+          "k200_label": "cardinal numbers",
+          "abs_r": 0.5500319737392774
+        },
+        {
+          "k200_index": 81,
+          "k200_label": "unclear",
+          "abs_r": 0.3343782860998886
+        },
+        {
+          "k200_index": 67,
+          "k200_label": "cheering crowds",
+          "abs_r": 0.18812703015940788
+        }
+      ],
+      "best_unmixing_abs_cos": 0.4521436231253971,
+      "best_unmixing_k200_index": 58,
+      "best_unmixing_k200_label": "cardinal numbers"
+    },
+    {
+      "index": 11,
+      "label": "mathematics",
+      "description": "Words for equations, algebra, probability, and other formal theory.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": false,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 103,
+          "k200_label": "mathematics",
+          "abs_r": 0.6199920426412974
+        },
+        {
+          "k200_index": 27,
+          "k200_label": "theories and cognition",
+          "abs_r": 0.25836936539684746
+        },
+        {
+          "k200_index": 6,
+          "k200_label": "surveys and examinations",
+          "abs_r": 0.22744175189457558
+        }
+      ],
+      "best_unmixing_abs_cos": 0.5000790148118397,
+      "best_unmixing_k200_index": 103,
+      "best_unmixing_k200_label": "mathematics"
+    },
+    {
+      "index": 12,
+      "label": "sports scoring",
+      "description": "Scoring and match terms from cricket, baseball, and other sports.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.5325,
+      "description_auc": 0.45,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 175,
+          "k200_label": "executive titles",
+          "abs_r": 0.2961266708585336
+        },
+        {
+          "k200_index": 174,
+          "k200_label": "scoring points",
+          "abs_r": 0.2869437965862167
+        },
+        {
+          "k200_index": 173,
+          "k200_label": "multi-game series",
+          "abs_r": 0.27383682601218223
+        }
+      ],
+      "best_unmixing_abs_cos": 0.23037406058209617,
+      "best_unmixing_k200_index": 175,
+      "best_unmixing_k200_label": "executive titles"
+    },
+    {
+      "index": 13,
+      "label": "unclear",
+      "description": "Unclear.",
+      "named": false,
+      "stable": false,
+      "label_auc": 0.42,
+      "description_auc": 0.42,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 173,
+          "k200_label": "multi-game series",
+          "abs_r": 0.28084783700754234
+        },
+        {
+          "k200_index": 133,
+          "k200_label": "family relatives",
+          "abs_r": 0.24088311745160354
+        },
+        {
+          "k200_index": 170,
+          "k200_label": "noblewomen's names",
+          "abs_r": 0.21661693035959295
+        }
+      ],
+      "best_unmixing_abs_cos": 0.24917862988167597,
+      "best_unmixing_k200_index": 173,
+      "best_unmixing_k200_label": "multi-game series"
+    },
+    {
+      "index": 14,
+      "label": "hyphenated compound modifiers",
+      "description": "Hyphenated adjectives, many of them institutional or negative compounds.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.3775,
+      "description_auc": 0.345,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 76,
+          "k200_label": "World War II",
+          "abs_r": 0.2978147971244529
+        },
+        {
+          "k200_index": 26,
+          "k200_label": "nonprofits and NGOs",
+          "abs_r": 0.28918185793744955
+        },
+        {
+          "k200_index": 122,
+          "k200_label": "royalty and monarchs",
+          "abs_r": 0.26960413172570913
+        }
+      ],
+      "best_unmixing_abs_cos": 0.24214012694048492,
+      "best_unmixing_k200_index": 76,
+      "best_unmixing_k200_label": "World War II"
+    },
+    {
+      "index": 15,
+      "label": "festivals and exhibitions",
+      "description": "Words for festivals, concerts, museums, and celebrations.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.9775,
+      "description_auc": 0.945,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 136,
+          "k200_label": "celebrations",
+          "abs_r": 0.34740595261732904
+        },
+        {
+          "k200_index": 70,
+          "k200_label": "visual art",
+          "abs_r": 0.25107690160490237
+        },
+        {
+          "k200_index": 100,
+          "k200_label": "economic development",
+          "abs_r": 0.19718255107347352
+        }
+      ],
+      "best_unmixing_abs_cos": 0.27807070259067046,
+      "best_unmixing_k200_index": 136,
+      "best_unmixing_k200_label": "celebrations"
+    },
+    {
+      "index": 16,
+      "label": "criminal law",
+      "description": "Words for crimes, charges, and criminal proceedings.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 141,
+          "k200_label": "criminal convictions",
+          "abs_r": 0.49513286434179626
+        },
+        {
+          "k200_index": 43,
+          "k200_label": "courts and lawsuits",
+          "abs_r": 0.3379284835941115
+        },
+        {
+          "k200_index": 61,
+          "k200_label": "scandals and fraud",
+          "abs_r": 0.28996888326116044
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3958769361031756,
+      "best_unmixing_k200_index": 141,
+      "best_unmixing_k200_label": "criminal convictions"
+    },
+    {
+      "index": 17,
+      "label": "waste and sanitation",
+      "description": "Words for sewage, recycling, cleanup, and disposal.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 147,
+          "k200_label": "hidden caches and loot",
+          "abs_r": 0.3454229186227437
+        },
+        {
+          "k200_index": 165,
+          "k200_label": "agriculture",
+          "abs_r": 0.24724503840166515
+        },
+        {
+          "k200_index": 160,
+          "k200_label": "organism shapes",
+          "abs_r": 0.24335501601532397
+        }
+      ],
+      "best_unmixing_abs_cos": 0.26601934664415955,
+      "best_unmixing_k200_index": 147,
+      "best_unmixing_k200_label": "hidden caches and loot"
+    },
+    {
+      "index": 18,
+      "label": "superlatives",
+      "description": "Hyphenated superlatives such as fastest, largest, and best-selling.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.5,
+      "description_auc": 0.96,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 35,
+          "k200_label": "superlatives",
+          "abs_r": 0.6139041438304706
+        },
+        {
+          "k200_index": 160,
+          "k200_label": "organism shapes",
+          "abs_r": 0.2749186089757999
+        },
+        {
+          "k200_index": 65,
+          "k200_label": "taxes and payments",
+          "abs_r": 0.22580833377537932
+        }
+      ],
+      "best_unmixing_abs_cos": 0.5318445701581088,
+      "best_unmixing_k200_index": 35,
+      "best_unmixing_k200_label": "superlatives"
+    },
+    {
+      "index": 19,
+      "label": "body parts",
+      "description": "Words for limbs, organs, and anatomical directions.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.88,
+      "description_auc": 0.96,
+      "label_fdr": false,
+      "description_fdr": true,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 198,
+          "k200_label": "engines and gears",
+          "abs_r": 0.4238187233513337
+        },
+        {
+          "k200_index": 15,
+          "k200_label": "surgery and injuries",
+          "abs_r": 0.3904469188656042
+        },
+        {
+          "k200_index": 131,
+          "k200_label": "roads and highways",
+          "abs_r": 0.23355347308865815
+        }
+      ],
+      "best_unmixing_abs_cos": 0.32307298090605135,
+      "best_unmixing_k200_index": 15,
+      "best_unmixing_k200_label": "surgery and injuries"
+    },
+    {
+      "index": 20,
+      "label": "foreign-born people",
+      "description": "Birthplace compounds and the occupations of people described that way.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.775,
+      "description_auc": 0.5975,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 164,
+          "k200_label": "foreign-born labels",
+          "abs_r": 0.6646015516269342
+        },
+        {
+          "k200_index": 49,
+          "k200_label": "personal appearance",
+          "abs_r": 0.22872744289970454
+        },
+        {
+          "k200_index": 111,
+          "k200_label": "ancient languages and peoples",
+          "abs_r": 0.21162914307215772
+        }
+      ],
+      "best_unmixing_abs_cos": 0.5616209792161796,
+      "best_unmixing_k200_index": 164,
+      "best_unmixing_k200_label": "foreign-born labels"
+    },
+    {
+      "index": 21,
+      "label": "militants and insurgency",
+      "description": "Words for armed groups, attacks, and insurgencies.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 19,
+          "k200_label": "bombings and attacks",
+          "abs_r": 0.5216251862599515
+        },
+        {
+          "k200_index": 162,
+          "k200_label": "Arabic and Islamic names",
+          "abs_r": 0.25572414700760404
+        },
+        {
+          "k200_index": 141,
+          "k200_label": "criminal convictions",
+          "abs_r": 0.24198211044499274
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3705123011378659,
+      "best_unmixing_k200_index": 19,
+      "best_unmixing_k200_label": "bombings and attacks"
+    },
+    {
+      "index": 22,
+      "label": "chemistry",
+      "description": "Words for chemical substances, gases, and related physical properties.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.9925,
+      "description_auc": 0.99,
+      "label_fdr": true,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 84,
+          "k200_label": "chemicals and pollution",
+          "abs_r": 0.489625369357483
+        },
+        {
+          "k200_index": 132,
+          "k200_label": "cell biology",
+          "abs_r": 0.3589066340766535
+        },
+        {
+          "k200_index": 129,
+          "k200_label": "construction materials",
+          "abs_r": 0.3504804619816429
+        }
+      ],
+      "best_unmixing_abs_cos": 0.38643672914250576,
+      "best_unmixing_k200_index": 84,
+      "best_unmixing_k200_label": "chemicals and pollution"
+    },
+    {
+      "index": 23,
+      "label": "buildings",
+      "description": "Words for buildings, storeys, rooms, and construction materials.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.99,
+      "description_auc": 0.9447368421052632,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 102,
+          "k200_label": "building architecture",
+          "abs_r": 0.7118543120058689
+        },
+        {
+          "k200_index": 85,
+          "k200_label": "rooms and interiors",
+          "abs_r": 0.41415576678535776
+        },
+        {
+          "k200_index": 70,
+          "k200_label": "visual art",
+          "abs_r": 0.1641236730609369
+        }
+      ],
+      "best_unmixing_abs_cos": 0.6181889946232254,
+      "best_unmixing_k200_index": 102,
+      "best_unmixing_k200_label": "building architecture"
+    },
+    {
+      "index": 24,
+      "label": "unclear",
+      "description": "Unclear.",
+      "named": false,
+      "stable": true,
+      "label_auc": 0.6075,
+      "description_auc": 0.6075,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 117,
+          "k200_label": "Chinese surnames",
+          "abs_r": 0.42496033845615827
+        },
+        {
+          "k200_index": 144,
+          "k200_label": "short abbreviations",
+          "abs_r": 0.3196059160247568
+        },
+        {
+          "k200_index": 167,
+          "k200_label": "interjections",
+          "abs_r": 0.2657948275414197
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3429213976397042,
+      "best_unmixing_k200_index": 117,
+      "best_unmixing_k200_label": "Chinese surnames"
+    },
+    {
+      "index": 25,
+      "label": "finance and markets",
+      "description": "Words for investment, banking, earnings, and traded securities.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 166,
+          "k200_label": "corporate acquisitions",
+          "abs_r": 0.45451730126175544
+        },
+        {
+          "k200_index": 41,
+          "k200_label": "finance and lending",
+          "abs_r": 0.365237363670008
+        },
+        {
+          "k200_index": 138,
+          "k200_label": "economic forecasts",
+          "abs_r": 0.3377378806799561
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3489573306916976,
+      "best_unmixing_k200_index": 166,
+      "best_unmixing_k200_label": "corporate acquisitions"
+    },
+    {
+      "index": 26,
+      "label": "regions and territories",
+      "description": "Compass-region compounds and words for territories and borders.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.968421052631579,
+      "description_auc": 0.8375,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 145,
+          "k200_label": "country names",
+          "abs_r": 0.4479012125986747
+        },
+        {
+          "k200_index": 135,
+          "k200_label": "landscapes and habitats",
+          "abs_r": 0.26096650000369126
+        },
+        {
+          "k200_index": 168,
+          "k200_label": "recorded media formats",
+          "abs_r": 0.21930589877076337
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3471625957481133,
+      "best_unmixing_k200_index": 145,
+      "best_unmixing_k200_label": "country names"
+    },
+    {
+      "index": 27,
+      "label": "English female given names",
+      "description": "Common English women's names, with a few words about casting or marriage.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.89,
+      "description_auc": 0.92,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 98,
+          "k200_label": "English male given names",
+          "abs_r": 0.802378727079336
+        },
+        {
+          "k200_index": 170,
+          "k200_label": "noblewomen's names",
+          "abs_r": 0.36780129710168863
+        },
+        {
+          "k200_index": 47,
+          "k200_label": "US presidential politics",
+          "abs_r": 0.11177053464329274
+        }
+      ],
+      "best_unmixing_abs_cos": 0.620343572287551,
+      "best_unmixing_k200_index": 98,
+      "best_unmixing_k200_label": "English male given names"
+    },
+    {
+      "index": 28,
+      "label": "championships and playoffs",
+      "description": "Words for finals, tournaments, and all-conference honors.",
+      "named": true,
+      "stable": false,
+      "label_auc": 1.0,
+      "description_auc": 0.995,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 115,
+          "k200_label": "athletic competitions",
+          "abs_r": 0.48557470369468914
+        },
+        {
+          "k200_index": 78,
+          "k200_label": "all-star sports honors",
+          "abs_r": 0.3621973096557748
+        },
+        {
+          "k200_index": 173,
+          "k200_label": "multi-game series",
+          "abs_r": 0.2487135522178074
+        }
+      ],
+      "best_unmixing_abs_cos": 0.37767719433510566,
+      "best_unmixing_k200_index": 115,
+      "best_unmixing_k200_label": "athletic competitions"
+    },
+    {
+      "index": 29,
+      "label": "elections and political parties",
+      "description": "Words for parties, candidates, and elections.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 0.9973684210526316,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 47,
+          "k200_label": "US presidential politics",
+          "abs_r": 0.44815843544031386
+        },
+        {
+          "k200_index": 3,
+          "k200_label": "political parties",
+          "abs_r": 0.3985282563835672
+        },
+        {
+          "k200_index": 175,
+          "k200_label": "executive titles",
+          "abs_r": 0.24498865579209375
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3605313652559575,
+      "best_unmixing_k200_index": 47,
+      "best_unmixing_k200_label": "US presidential politics"
+    },
+    {
+      "index": 30,
+      "label": "animals",
+      "description": "Words for species, mammals, and other animals.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 93,
+          "k200_label": "animals",
+          "abs_r": 0.6384490189306371
+        },
+        {
+          "k200_index": 56,
+          "k200_label": "plants and flowers",
+          "abs_r": 0.2688677624422732
+        },
+        {
+          "k200_index": 148,
+          "k200_label": "superheroes and monsters",
+          "abs_r": 0.18707441964211619
+        }
+      ],
+      "best_unmixing_abs_cos": 0.5339956465024162,
+      "best_unmixing_k200_index": 93,
+      "best_unmixing_k200_label": "animals"
+    },
+    {
+      "index": 31,
+      "label": "leisure and hospitality",
+      "description": "Words for trips, hotels, meals, and other leisure.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 85,
+          "k200_label": "rooms and interiors",
+          "abs_r": 0.3744595144635055
+        },
+        {
+          "k200_index": 28,
+          "k200_label": "resorts and tourism",
+          "abs_r": 0.3552748798138801
+        },
+        {
+          "k200_index": 136,
+          "k200_label": "celebrations",
+          "abs_r": 0.2852055439821143
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3073237800277365,
+      "best_unmixing_k200_index": 85,
+      "best_unmixing_k200_label": "rooms and interiors"
+    },
+    {
+      "index": 32,
+      "label": "television",
+      "description": "Words for broadcasts, channels, and television formats.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.9921052631578947,
+      "description_auc": 0.9815789473684211,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 79,
+          "k200_label": "television and radio",
+          "abs_r": 0.5199447078637508
+        },
+        {
+          "k200_index": 30,
+          "k200_label": "movies",
+          "abs_r": 0.4403609706811477
+        },
+        {
+          "k200_index": 148,
+          "k200_label": "superheroes and monsters",
+          "abs_r": 0.25898553382434797
+        }
+      ],
+      "best_unmixing_abs_cos": 0.43942671083402324,
+      "best_unmixing_k200_index": 79,
+      "best_unmixing_k200_label": "television and radio"
+    },
+    {
+      "index": 33,
+      "label": "crowd reactions",
+      "description": "Words for cheering, crying, and other reactions in a crowd.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.96,
+      "description_auc": 0.9973684210526316,
+      "label_fdr": false,
+      "description_fdr": true,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 67,
+          "k200_label": "cheering crowds",
+          "abs_r": 0.5017026174582377
+        },
+        {
+          "k200_index": 148,
+          "k200_label": "superheroes and monsters",
+          "abs_r": 0.32767345238812623
+        },
+        {
+          "k200_index": 101,
+          "k200_label": "messages and mail",
+          "abs_r": 0.26137711626178445
+        }
+      ],
+      "best_unmixing_abs_cos": 0.4333520533236349,
+      "best_unmixing_k200_index": 67,
+      "best_unmixing_k200_label": "cheering crowds"
+    },
+    {
+      "index": 34,
+      "label": "popular music",
+      "description": "Words for bands, songs, and popular-music genres.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.9789473684210527,
+      "description_auc": 1.0,
+      "label_fdr": false,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 45,
+          "k200_label": "popular music",
+          "abs_r": 0.7872708465534394
+        },
+        {
+          "k200_index": 125,
+          "k200_label": "classical music",
+          "abs_r": 0.24866897062263635
+        },
+        {
+          "k200_index": 168,
+          "k200_label": "recorded media formats",
+          "abs_r": 0.22918105605825317
+        }
+      ],
+      "best_unmixing_abs_cos": 0.7044727585924929,
+      "best_unmixing_k200_index": 45,
+      "best_unmixing_k200_label": "popular music"
+    },
+    {
+      "index": 35,
+      "label": "religion",
+      "description": "Words for prayer, scripture, and religious traditions.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.9875,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 114,
+          "k200_label": "Christian churches",
+          "abs_r": 0.5364563344068245
+        },
+        {
+          "k200_index": 50,
+          "k200_label": "condolences and mourning",
+          "abs_r": 0.29541971641965015
+        },
+        {
+          "k200_index": 148,
+          "k200_label": "superheroes and monsters",
+          "abs_r": 0.27602693009753715
+        }
+      ],
+      "best_unmixing_abs_cos": 0.4385995625855723,
+      "best_unmixing_k200_index": 114,
+      "best_unmixing_k200_label": "Christian churches"
+    },
+    {
+      "index": 36,
+      "label": "education",
+      "description": "Words for schools, universities, and levels of study.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 0.96,
+      "label_fdr": true,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 2,
+      "top_k200": [
+        {
+          "k200_index": 44,
+          "k200_label": "universities",
+          "abs_r": 0.5721832865728925
+        },
+        {
+          "k200_index": 153,
+          "k200_label": "schools and grades",
+          "abs_r": 0.5167431884133832
+        },
+        {
+          "k200_index": 125,
+          "k200_label": "classical music",
+          "abs_r": 0.15554012126755035
+        }
+      ],
+      "best_unmixing_abs_cos": 0.46777520818962437,
+      "best_unmixing_k200_index": 44,
+      "best_unmixing_k200_label": "universities"
+    },
+    {
+      "index": 37,
+      "label": "political ideologies",
+      "description": "Words for political wings, ideologies, and prejudice.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.955,
+      "description_auc": 0.88,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 3,
+          "k200_label": "political parties",
+          "abs_r": 0.46267486626069915
+        },
+        {
+          "k200_index": 105,
+          "k200_label": "racism and prejudice",
+          "abs_r": 0.2909851267904338
+        },
+        {
+          "k200_index": 100,
+          "k200_label": "economic development",
+          "abs_r": 0.1895383651284338
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3731190333767794,
+      "best_unmixing_k200_index": 3,
+      "best_unmixing_k200_label": "political parties"
+    },
+    {
+      "index": 38,
+      "label": "crises and turmoil",
+      "description": "Words for panic, unrest, disasters, and impending trouble.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.99,
+      "description_auc": 0.9775,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 150,
+          "k200_label": "emotions",
+          "abs_r": 0.3035595701364372
+        },
+        {
+          "k200_index": 11,
+          "k200_label": "shocking events",
+          "abs_r": 0.23592602490049497
+        },
+        {
+          "k200_index": 14,
+          "k200_label": "feuds and conflict",
+          "abs_r": 0.23044300915204324
+        }
+      ],
+      "best_unmixing_abs_cos": 0.2254674379174486,
+      "best_unmixing_k200_index": 182,
+      "best_unmixing_k200_label": "positive qualities"
+    },
+    {
+      "index": 39,
+      "label": "diseases",
+      "description": "Words for diseases, organs, and medical treatment.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 15,
+          "k200_label": "surgery and injuries",
+          "abs_r": 0.5609796810644009
+        },
+        {
+          "k200_index": 118,
+          "k200_label": "medicines",
+          "abs_r": 0.4175546532125698
+        },
+        {
+          "k200_index": 62,
+          "k200_label": "infectious diseases",
+          "abs_r": 0.35580507794932154
+        }
+      ],
+      "best_unmixing_abs_cos": 0.47576082538098646,
+      "best_unmixing_k200_index": 15,
+      "best_unmixing_k200_label": "surgery and injuries"
+    },
+    {
+      "index": 40,
+      "label": "emphatic judgments",
+      "description": "Intensifiers paired with insulting or strongly evaluative words.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.8775,
+      "description_auc": 0.9275,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 142,
+          "k200_label": "harsh moral judgments",
+          "abs_r": 0.5481393594374578
+        },
+        {
+          "k200_index": 182,
+          "k200_label": "positive qualities",
+          "abs_r": 0.43572769596602423
+        },
+        {
+          "k200_index": 17,
+          "k200_label": "informal speech",
+          "abs_r": 0.4035064174109472
+        }
+      ],
+      "best_unmixing_abs_cos": 0.44752807827303737,
+      "best_unmixing_k200_index": 142,
+      "best_unmixing_k200_label": "harsh moral judgments"
+    },
+    {
+      "index": 41,
+      "label": "durations of time",
+      "description": "Hyphenated spans such as two-week, four-month, and seven-year.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.555,
+      "description_auc": 1.0,
+      "label_fdr": false,
+      "description_fdr": true,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 127,
+          "k200_label": "durations of time",
+          "abs_r": 0.45609382501185936
+        },
+        {
+          "k200_index": 59,
+          "k200_label": "restructuring and transition",
+          "abs_r": 0.277008800769326
+        },
+        {
+          "k200_index": 92,
+          "k200_label": "historical periods",
+          "abs_r": 0.26545872031944806
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3685496216555995,
+      "best_unmixing_k200_index": 127,
+      "best_unmixing_k200_label": "durations of time"
+    },
+    {
+      "index": 42,
+      "label": "unclear",
+      "description": "Unclear.",
+      "named": false,
+      "stable": false,
+      "label_auc": 0.265,
+      "description_auc": 0.265,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 156,
+          "k200_label": "letter-hyphen codes",
+          "abs_r": 0.26371768072248053
+        },
+        {
+          "k200_index": 10,
+          "k200_label": "ordinal numbers",
+          "abs_r": 0.24518763154801335
+        },
+        {
+          "k200_index": 12,
+          "k200_label": "contracts and deals",
+          "abs_r": 0.16942523270177914
+        }
+      ],
+      "best_unmixing_abs_cos": 0.24424710868981633,
+      "best_unmixing_k200_index": 10,
+      "best_unmixing_k200_label": "ordinal numbers"
+    },
+    {
+      "index": 43,
+      "label": "cooking",
+      "description": "Words for ingredients, dishes, and cooking.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": false,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 177,
+          "k200_label": "cooking",
+          "abs_r": 0.8284293825803496
+        },
+        {
+          "k200_index": 190,
+          "k200_label": "drinks",
+          "abs_r": 0.25351232229298953
+        },
+        {
+          "k200_index": 56,
+          "k200_label": "plants and flowers",
+          "abs_r": 0.23096294787698665
+        }
+      ],
+      "best_unmixing_abs_cos": 0.7323892972549457,
+      "best_unmixing_k200_index": 177,
+      "best_unmixing_k200_label": "cooking"
+    },
+    {
+      "index": 44,
+      "label": "ordinal numbers",
+      "description": "Spelled-out ordinals, with a few all-conference labels mixed in.",
+      "named": true,
+      "stable": true,
+      "label_auc": 0.34,
+      "description_auc": 0.4525,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 10,
+          "k200_label": "ordinal numbers",
+          "abs_r": 0.4590291645870677
+        },
+        {
+          "k200_index": 78,
+          "k200_label": "all-star sports honors",
+          "abs_r": 0.39762020047141844
+        },
+        {
+          "k200_index": 175,
+          "k200_label": "executive titles",
+          "abs_r": 0.350772238732016
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3909400494994326,
+      "best_unmixing_k200_index": 10,
+      "best_unmixing_k200_label": "ordinal numbers"
+    },
+    {
+      "index": 45,
+      "label": "style and technique",
+      "description": "Words for artistic or musical style, rhythm, and technique.",
+      "named": true,
+      "stable": false,
+      "label_auc": 0.975,
+      "description_auc": 0.9625,
+      "label_fdr": true,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 182,
+          "k200_label": "positive qualities",
+          "abs_r": 0.3083783765995752
+        },
+        {
+          "k200_index": 95,
+          "k200_label": "opinions and attitudes",
+          "abs_r": 0.29200321713205873
+        },
+        {
+          "k200_index": 168,
+          "k200_label": "recorded media formats",
+          "abs_r": 0.23869902504006593
+        }
+      ],
+      "best_unmixing_abs_cos": 0.24413486905745274,
+      "best_unmixing_k200_index": 182,
+      "best_unmixing_k200_label": "positive qualities"
+    },
+    {
+      "index": 46,
+      "label": "smartphones and software",
+      "description": "Words for phones, apps, and other consumer software.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 0.9921052631578947,
+      "label_fdr": true,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 1,
+      "top_k200": [
+        {
+          "k200_index": 183,
+          "k200_label": "software and computing",
+          "abs_r": 0.8420138220872935
+        },
+        {
+          "k200_index": 168,
+          "k200_label": "recorded media formats",
+          "abs_r": 0.14472280948259214
+        },
+        {
+          "k200_index": 101,
+          "k200_label": "messages and mail",
+          "abs_r": 0.13961423809341952
+        }
+      ],
+      "best_unmixing_abs_cos": 0.7539202134755814,
+      "best_unmixing_k200_index": 183,
+      "best_unmixing_k200_label": "software and computing"
+    },
+    {
+      "index": 47,
+      "label": "unclear",
+      "description": "Unclear.",
+      "named": false,
+      "stable": true,
+      "label_auc": 0.6525,
+      "description_auc": 0.6525,
+      "label_fdr": false,
+      "description_fdr": false,
+      "named_stable_description": false,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 20,
+          "k200_label": "verbs of effort",
+          "abs_r": 0.4382106229242922
+        },
+        {
+          "k200_index": 5,
+          "k200_label": "professions and experts",
+          "abs_r": 0.43730402624231457
+        },
+        {
+          "k200_index": 188,
+          "k200_label": "refugees and immigrants",
+          "abs_r": 0.3302947733463961
+        }
+      ],
+      "best_unmixing_abs_cos": 0.354483283838326,
+      "best_unmixing_k200_index": 20,
+      "best_unmixing_k200_label": "verbs of effort"
+    },
+    {
+      "index": 48,
+      "label": "statistical rates",
+      "description": "Words for rates, percentages, medians, and other summary statistics.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 138,
+          "k200_label": "economic forecasts",
+          "abs_r": 0.4156421986020316
+        },
+        {
+          "k200_index": 65,
+          "k200_label": "taxes and payments",
+          "abs_r": 0.35036971951552104
+        },
+        {
+          "k200_index": 2,
+          "k200_label": "units of measurement",
+          "abs_r": 0.33545236052174854
+        }
+      ],
+      "best_unmixing_abs_cos": 0.3052261606509215,
+      "best_unmixing_k200_index": 138,
+      "best_unmixing_k200_label": "economic forecasts"
+    },
+    {
+      "index": 49,
+      "label": "laws and sanctions",
+      "description": "Words for legislation, regulations, treaties, and enforcement.",
+      "named": true,
+      "stable": true,
+      "label_auc": 1.0,
+      "description_auc": 1.0,
+      "label_fdr": true,
+      "description_fdr": true,
+      "named_stable_description": true,
+      "n_children_abs_r_0.5": 0,
+      "top_k200": [
+        {
+          "k200_index": 193,
+          "k200_label": "laws and compliance",
+          "abs_r": 0.49169098687838475
+        },
+        {
+          "k200_index": 197,
+          "k200_label": "legislation",
+          "abs_r": 0.3483710570233669
+        },
+        {
+          "k200_index": 172,
+          "k200_label": "negotiations and treaties",
+          "abs_r": 0.31344192182618724
+        }
+      ],
+      "best_unmixing_abs_cos": 0.39400050156390126,
+      "best_unmixing_k200_index": 193,
+      "best_unmixing_k200_label": "laws and compliance"
+    }
+  ]
+}
