@@ -1,0 +1,260 @@
+{
+  "k": 50,
+  "author": "agent",
+  "written_before_scoring": true,
+  "note": "Names for the existing K=50 naming-half ICA were written by the coding agent from the positive top-20 naming-half words only, before any scoring-half score and before the cross-model match was read. No LLM API was called. Axes without a coherent theme are labeled unclear.",
+  "naming_words_sha256": "d22e4f43bad1ac9025474bc17e80a5addf0fd226ea3d8a73d23e4bd5144274a1",
+  "n_unclear": 4,
+  "axes": [
+    {
+      "index": 0,
+      "label": "US sports teams",
+      "description": "Names of American football, baseball, and basketball franchises."
+    },
+    {
+      "index": 1,
+      "label": "roads and directions",
+      "description": "Words for roads, routes, and compass directions."
+    },
+    {
+      "index": 2,
+      "label": "naval and air forces",
+      "description": "Words for warships, aircraft, and military units at sea or in the air."
+    },
+    {
+      "index": 3,
+      "label": "automobiles",
+      "description": "Words for cars, engines, and vehicle body styles."
+    },
+    {
+      "index": 4,
+      "label": "Britain",
+      "description": "English and Welsh counties, cities, and football clubs."
+    },
+    {
+      "index": 5,
+      "label": "grammar and word classes",
+      "description": "Words for parts of speech, syllables, and other grammatical categories."
+    },
+    {
+      "index": 6,
+      "label": "clothing",
+      "description": "Words for garments, fabrics, and things people wear."
+    },
+    {
+      "index": 7,
+      "label": "scholarly publications",
+      "description": "Words for articles, editions, and other academic writing."
+    },
+    {
+      "index": 8,
+      "label": "Spanish-language names",
+      "description": "Spanish and Latin American given names, surnames, and place names."
+    },
+    {
+      "index": 9,
+      "label": "personal virtues",
+      "description": "Words for positive traits such as honesty, loyalty, and skill."
+    },
+    {
+      "index": 10,
+      "label": "cardinal numbers",
+      "description": "Spelled-out whole numbers, mostly from the twenties through the seventies."
+    },
+    {
+      "index": 11,
+      "label": "mathematics",
+      "description": "Words for equations, algebra, probability, and other formal theory."
+    },
+    {
+      "index": 12,
+      "label": "sports scoring",
+      "description": "Scoring and match terms from cricket, baseball, and other sports."
+    },
+    {
+      "index": 13,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 14,
+      "label": "hyphenated compound modifiers",
+      "description": "Hyphenated adjectives, many of them institutional or negative compounds."
+    },
+    {
+      "index": 15,
+      "label": "festivals and exhibitions",
+      "description": "Words for festivals, concerts, museums, and celebrations."
+    },
+    {
+      "index": 16,
+      "label": "criminal law",
+      "description": "Words for crimes, charges, and criminal proceedings."
+    },
+    {
+      "index": 17,
+      "label": "waste and sanitation",
+      "description": "Words for sewage, recycling, cleanup, and disposal."
+    },
+    {
+      "index": 18,
+      "label": "superlatives",
+      "description": "Hyphenated superlatives such as fastest, largest, and best-selling."
+    },
+    {
+      "index": 19,
+      "label": "body parts",
+      "description": "Words for limbs, organs, and anatomical directions."
+    },
+    {
+      "index": 20,
+      "label": "foreign-born people",
+      "description": "Birthplace compounds and the occupations of people described that way."
+    },
+    {
+      "index": 21,
+      "label": "militants and insurgency",
+      "description": "Words for armed groups, attacks, and insurgencies."
+    },
+    {
+      "index": 22,
+      "label": "chemistry",
+      "description": "Words for chemical substances, gases, and related physical properties."
+    },
+    {
+      "index": 23,
+      "label": "buildings",
+      "description": "Words for buildings, storeys, rooms, and construction materials."
+    },
+    {
+      "index": 24,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 25,
+      "label": "finance and markets",
+      "description": "Words for investment, banking, earnings, and traded securities."
+    },
+    {
+      "index": 26,
+      "label": "regions and territories",
+      "description": "Compass-region compounds and words for territories and borders."
+    },
+    {
+      "index": 27,
+      "label": "English female given names",
+      "description": "Common English women's names, with a few words about casting or marriage."
+    },
+    {
+      "index": 28,
+      "label": "championships and playoffs",
+      "description": "Words for finals, tournaments, and all-conference honors."
+    },
+    {
+      "index": 29,
+      "label": "elections and political parties",
+      "description": "Words for parties, candidates, and elections."
+    },
+    {
+      "index": 30,
+      "label": "animals",
+      "description": "Words for species, mammals, and other animals."
+    },
+    {
+      "index": 31,
+      "label": "leisure and hospitality",
+      "description": "Words for trips, hotels, meals, and other leisure."
+    },
+    {
+      "index": 32,
+      "label": "television",
+      "description": "Words for broadcasts, channels, and television formats."
+    },
+    {
+      "index": 33,
+      "label": "crowd reactions",
+      "description": "Words for cheering, crying, and other reactions in a crowd."
+    },
+    {
+      "index": 34,
+      "label": "popular music",
+      "description": "Words for bands, songs, and popular-music genres."
+    },
+    {
+      "index": 35,
+      "label": "religion",
+      "description": "Words for prayer, scripture, and religious traditions."
+    },
+    {
+      "index": 36,
+      "label": "education",
+      "description": "Words for schools, universities, and levels of study."
+    },
+    {
+      "index": 37,
+      "label": "political ideologies",
+      "description": "Words for political wings, ideologies, and prejudice."
+    },
+    {
+      "index": 38,
+      "label": "crises and turmoil",
+      "description": "Words for panic, unrest, disasters, and impending trouble."
+    },
+    {
+      "index": 39,
+      "label": "diseases",
+      "description": "Words for diseases, organs, and medical treatment."
+    },
+    {
+      "index": 40,
+      "label": "emphatic judgments",
+      "description": "Intensifiers paired with insulting or strongly evaluative words."
+    },
+    {
+      "index": 41,
+      "label": "durations of time",
+      "description": "Hyphenated spans such as two-week, four-month, and seven-year."
+    },
+    {
+      "index": 42,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 43,
+      "label": "cooking",
+      "description": "Words for ingredients, dishes, and cooking."
+    },
+    {
+      "index": 44,
+      "label": "ordinal numbers",
+      "description": "Spelled-out ordinals, with a few all-conference labels mixed in."
+    },
+    {
+      "index": 45,
+      "label": "style and technique",
+      "description": "Words for artistic or musical style, rhythm, and technique."
+    },
+    {
+      "index": 46,
+      "label": "smartphones and software",
+      "description": "Words for phones, apps, and other consumer software."
+    },
+    {
+      "index": 47,
+      "label": "unclear",
+      "description": "Unclear."
+    },
+    {
+      "index": 48,
+      "label": "statistical rates",
+      "description": "Words for rates, percentages, medians, and other summary statistics."
+    },
+    {
+      "index": 49,
+      "label": "laws and sanctions",
+      "description": "Words for legislation, regulations, treaties, and enforcement."
+    }
+  ]
+}
