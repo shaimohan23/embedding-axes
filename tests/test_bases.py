@@ -25,6 +25,9 @@ def test_scripts_parse():
         "04_round2.py",
         "05_k_sweep.py",
         "06_kstar_score.py",
+        "07_k50_naming_words.py",
+        "08_k50_score.py",
+        "09_cross_model.py",
     ):
         py_compile.compile(str(root / name), doraise=True)
 

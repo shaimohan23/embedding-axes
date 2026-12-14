@@ -268,22 +268,100 @@ def match_components(A: np.ndarray, B: np.ndarray) -> AxisMatch:
         raise ValueError("A and B must have the same dimensionality")
     if min(left.shape[0], right.shape[0]) == 0:
         raise ValueError("A and B must have at least one component")
-    left_unit = _row_normalize(left)
-    right_unit = _row_normalize(right)
-    cosine = left_unit @ right_unit.T
-    absolute = np.abs(cosine)
+    cosine = _row_normalize(left) @ _row_normalize(right).T
+    return _match_from_similarity(cosine)
+
+
+def match_score_axes(A: np.ndarray, B: np.ndarray) -> AxisMatch:
+    """Match columns of two word-score matrices by absolute Pearson correlation.
+
+    ``A`` and ``B`` are ``(n_words, n_axes)`` and share the same word order.
+    A sign flip is the same axis. ``AxisMatch.abs_cosines`` holds the matched
+    absolute correlations. A constant column is rejected.
+    """
+
+    left = np.asarray(A, dtype=np.float64)
+    right = np.asarray(B, dtype=np.float64)
+    if left.ndim != 2 or right.ndim != 2:
+        raise ValueError("A and B must be 2d")
+    if left.shape[0] != right.shape[0]:
+        raise ValueError("A and B must have one row per shared word")
+    if left.shape[0] < 3:
+        raise ValueError("need at least 3 words to correlate")
+    if min(left.shape[1], right.shape[1]) == 0:
+        raise ValueError("A and B must have at least one axis")
+    correlation = _column_normalize(left).T @ _column_normalize(right)
+    return _match_from_similarity(correlation)
+
+
+def triangle_universal(
+    match_ab: AxisMatch,
+    match_ac: AxisMatch,
+    match_bc: AxisMatch,
+    threshold: float = 0.7,
+) -> np.ndarray:
+    """Axes of A that clear ``threshold`` on every side of the A-B-C triangle.
+
+    ``match_ab`` and ``match_ac`` are Hungarian matches from A. ``match_bc``
+    matches B to C. Axis ``a`` is universal when its matched |similarity| with
+    B and with C are both at least ``threshold``, those two partners are the
+    Hungarian pair in ``match_bc``, and that pair also clears ``threshold``.
+    """
+
+    if not 0.0 <= threshold <= 1.0:
+        raise ValueError("threshold must be between 0 and 1")
+    ab = _match_lookup(match_ab)
+    ac = _match_lookup(match_ac)
+    bc = _match_lookup(match_bc)
+    if set(ab) != set(ac):
+        raise ValueError("matches from A must cover the same axes")
+    mask = np.zeros(max(ab) + 1 if ab else 0, dtype=bool)
+    for axis, (partner_b, similarity_b) in ab.items():
+        partner_c, similarity_c = ac[axis]
+        if partner_b not in bc:
+            continue
+        partner_from_b, similarity_bc = bc[partner_b]
+        mask[axis] = (
+            similarity_b >= threshold
+            and similarity_c >= threshold
+            and similarity_bc >= threshold
+            and partner_from_b == partner_c
+        )
+    return mask
+
+
+def _match_from_similarity(similarity: np.ndarray) -> AxisMatch:
+    signed = np.asarray(similarity, dtype=np.float64)
+    if signed.ndim != 2 or min(signed.shape) == 0:
+        raise ValueError("similarity must be a non-empty 2d matrix")
+    absolute = np.abs(signed)
     np.clip(absolute, 0.0, 1.0, out=absolute)
     row_ind, col_ind = linear_sum_assignment(1.0 - absolute)
-    matched_cosine = cosine[row_ind, col_ind]
-    signs = np.where(matched_cosine >= 0.0, 1.0, -1.0)
-    abs_cosines = np.abs(matched_cosine)
+    matched = signed[row_ind, col_ind]
+    signs = np.where(matched >= 0.0, 1.0, -1.0)
+    abs_values = np.abs(matched)
     return AxisMatch(
         row_ind=row_ind,
         col_ind=col_ind,
         signs=signs,
-        abs_cosines=abs_cosines,
-        mean_abs_cosine=float(abs_cosines.mean()),
+        abs_cosines=abs_values,
+        mean_abs_cosine=float(abs_values.mean()),
     )
+
+
+def _match_lookup(match: AxisMatch) -> dict[int, tuple[int, float]]:
+    return {
+        int(row): (int(col), float(value))
+        for row, col, value in zip(match.row_ind, match.col_ind, match.abs_cosines)
+    }
+
+
+def _column_normalize(matrix: np.ndarray) -> np.ndarray:
+    centered = matrix - matrix.mean(axis=0, keepdims=True)
+    norms = np.linalg.norm(centered, axis=0, keepdims=True)
+    if np.any(norms == 0.0):
+        raise ValueError("a score column has zero variance")
+    return centered / norms
 
 
 def _unit(vector: np.ndarray) -> np.ndarray:

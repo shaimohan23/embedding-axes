@@ -11,6 +11,8 @@ from embaxes.data import (
     ensure_glove_6b,
     is_plain_english_token,
     load_filtered_text_embeddings,
+    load_selected_text_embeddings,
+    load_selected_word2vec_binary,
     load_text_embeddings,
     load_word2vec_binary,
 )
@@ -59,6 +61,31 @@ def test_word2vec_binary_roundtrip(tmp_path):
     assert embeddings.words == ["cat"]
     assert embeddings.vectors.shape == (1, 3)
     assert np.allclose(embeddings.vectors[0], [1, 2, 3])
+
+
+def test_selected_text_keeps_requested_words_in_file_order(tmp_path):
+    path = tmp_path / "toy.vec"
+    path.write_text("4 2\ncat 1 0\ndog 0 1\nfish 1 1\nbird 0 0\n", encoding="utf-8")
+    embeddings = load_selected_text_embeddings(path, {"bird", "cat"}, expected_dim=2)
+    assert embeddings.words == ["cat", "bird"]
+    assert np.allclose(embeddings.vectors[1], [0, 0])
+
+
+def test_selected_word2vec_prefers_the_exact_token(tmp_path):
+    path = tmp_path / "toy.bin"
+    rows = [("Cat", [9, 9]), ("cat", [1, 0]), ("DOG", [0, 1]), ("missing", [3, 3])]
+    with path.open("wb") as handle:
+        handle.write(f"{len(rows)} 2\n".encode())
+        for word, vector in rows:
+            handle.write(word.encode() + b" ")
+            handle.write(np.asarray(vector, dtype="<f4").tobytes())
+    embeddings, stats = load_selected_word2vec_binary(path, {"cat", "dog", "absent"})
+    assert embeddings.words == ["cat", "dog"]
+    assert np.allclose(embeddings.vectors[0], [1, 0])
+    assert np.allclose(embeddings.vectors[1], [0, 1])
+    assert stats["n_exact"] == 1
+    assert stats["n_casefold"] == 1
+    assert stats["n_missing"] == 1
 
 
 def test_plain_english_token_rejects_urls_numbers_and_short_tokens():

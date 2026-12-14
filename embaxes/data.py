@@ -301,6 +301,117 @@ def load_word2vec_binary(path: Path | str, vocab_cap: int | None = None, source:
     return Embeddings(words=words, vectors=np.vstack(rows), source=source or str(path))
 
 
+def load_selected_text_embeddings(
+    path: Path | str,
+    wanted: set[str],
+    expected_dim: int,
+    source: str | None = None,
+) -> Embeddings:
+    """Keep the first exact token match for each word in ``wanted``.
+
+    File order is preserved. A count header is skipped. Scanning stops once
+    every requested word has been seen.
+    """
+
+    if expected_dim < 1:
+        raise ValueError("expected_dim must be positive")
+    if not wanted:
+        raise ValueError("wanted must be non-empty")
+    path = Path(path)
+    words: list[str] = []
+    rows: list[np.ndarray] = []
+    remaining = set(wanted)
+    header_checked = False
+    with _open_text(path) as handle:
+        for line in handle:
+            parts = line.split()
+            if not parts:
+                continue
+            if not header_checked:
+                header_checked = True
+                if _is_count_header(parts):
+                    continue
+            word, vec = _parse_vector_line(parts, expected_dim)
+            if word not in remaining:
+                continue
+            remaining.remove(word)
+            words.append(word)
+            rows.append(vec)
+            if not remaining:
+                break
+    if not words:
+        raise ValueError(f"none of the requested words are in {path}")
+    return Embeddings(words=words, vectors=np.vstack(rows), source=source or str(path))
+
+
+def load_selected_word2vec_binary(
+    path: Path | str,
+    wanted: set[str],
+    source: str | None = None,
+) -> tuple[Embeddings, dict[str, int]]:
+    """Keep requested words from a word2vec binary, exact token first.
+
+    If the lowercase token never occurs, the first other token whose
+    ``str.lower()`` equals it is kept. The report counts exact hits, case
+    fallbacks, and words that were absent. Underscore phrases are not rewritten.
+    """
+
+    if not wanted:
+        raise ValueError("wanted must be non-empty")
+    path = Path(path)
+    exact: dict[str, np.ndarray] = {}
+    fallback: dict[str, np.ndarray] = {}
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rb") as handle:
+        header = handle.readline().decode("utf-8", errors="replace").split()
+        if len(header) != 2:
+            raise ValueError(f"{path}: expected a 'count dim' header")
+        vocab_size, dim = int(header[0]), int(header[1])
+        for index in range(vocab_size):
+            word = _read_binary_word(handle)
+            raw = handle.read(dim * 4)
+            if len(raw) != dim * 4:
+                raise ValueError(f"{path}: truncated vector for {word!r} at row {index}")
+            if len(exact) == len(wanted):
+                break
+            vector = np.frombuffer(raw, dtype="<f4").copy()
+            if word in wanted and word not in exact:
+                exact[word] = vector
+                continue
+            lowered = word.lower()
+            if lowered in wanted and lowered not in exact and lowered not in fallback:
+                fallback[lowered] = vector
+            if index and index % 500_000 == 0:
+                print(
+                    f"scanned {index} word2vec rows, exact {len(exact)}, fallback {len(fallback)}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+    ordered_words = sorted(set(exact) | (set(fallback) & set(wanted)))
+    ordered_rows = []
+    n_casefold = 0
+    for word in ordered_words:
+        if word in exact:
+            ordered_rows.append(exact[word])
+        else:
+            ordered_rows.append(fallback[word])
+            n_casefold += 1
+    if not ordered_words:
+        raise ValueError(f"none of the requested words are in {path}")
+    stats = {
+        "n_exact": len(exact),
+        "n_casefold": n_casefold,
+        "n_missing": len(wanted) - len(ordered_words),
+        "n_found": len(ordered_words),
+    }
+    embeddings = Embeddings(
+        words=ordered_words,
+        vectors=np.vstack(ordered_rows),
+        source=source or str(path),
+    )
+    return embeddings, stats
+
+
 def _extract_named_member(zip_path: Path, name: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(zip_path) as archive:

@@ -15,9 +15,11 @@ from embaxes.validate import (
     intrusion_accuracy,
     label_intrusion_accuracy,
     match_components,
+    match_score_axes,
     max_abs_pearson_of_rotation,
     median_stability,
     nameable_by_fdr,
+    triangle_universal,
     pairwise_auc,
     projection_ranks,
     random_direction_baseline,
@@ -70,6 +72,30 @@ def test_match_components_recovers_permutation_and_sign():
     aligned = right[match.col_ind] * match.signs[:, None]
     assert np.allclose(aligned, left, atol=1e-6)
     assert len(set(match.col_ind.tolist())) == n_components
+
+
+def test_match_score_axes_recovers_a_signed_swap():
+    rng = np.random.default_rng(4)
+    words = 40
+    base = rng.normal(size=(words, 3))
+    swapped = np.column_stack([base[:, 1], -base[:, 2], base[:, 0]])
+    match = match_score_axes(base, swapped)
+    assert match.mean_abs_cosine > 0.999
+    assert list(match.col_ind[np.argsort(match.row_ind)]) == [2, 0, 1]
+
+
+def test_triangle_universal_requires_every_pair():
+    rng = np.random.default_rng(5)
+    base = rng.normal(size=(30, 3))
+    same = match_score_axes(base, base)
+    broken = base.copy()
+    broken[:, 2] = rng.normal(size=30)
+    ab = match_score_axes(base, base)
+    ac = match_score_axes(base, broken)
+    bc = match_score_axes(base, broken)
+    mask = triangle_universal(ab, ac, bc, threshold=0.7)
+    assert mask.tolist() == [True, True, False]
+    assert triangle_universal(same, same, same, threshold=0.7).all()
 
 
 def test_match_components_rejects_a_zero_row():
