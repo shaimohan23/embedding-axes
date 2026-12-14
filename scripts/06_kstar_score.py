@@ -245,8 +245,8 @@ def _evaluate_set(chosen, scores, centered, queries, full_neighbors, simlex, wor
         "wordsim_spearman": wordsim_r,
         "simlex_fraction_of_full": None if full_simlex == 0 else simlex_r / full_simlex,
         "wordsim_fraction_of_full": None if full_wordsim == 0 else wordsim_r / full_wordsim,
-        "random_ica_subset_mean": ica[0],
-        "random_subspace_mean": subspaces[0],
+        "random_ica_subset_mean": ica,
+        "random_subspace_mean": subspaces,
         "axes": chosen.astype(int).tolist(),
     }
 

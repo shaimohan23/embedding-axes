@@ -35,3 +35,13 @@ The contrast AUC, with the same two nulls and BH-FDR, calls 149/300 nameable fro
 Concreteness and arousal do not beat a 300-rotation null on their best axis. Valence, dominance, and most Lancaster modalities do. Gustatory r = +0.541 on the cooking axis. A ridge readout of all 300 scores has cross-validated r from 0.52 to 0.79, against about 0 for a shuffled norm.
 
 Named and stable axes (21) keep 4.7% of 10-NN overlap and about half of WordSim's correlation, and they lose to a random subspace of the same size. The 147 description-passing axes exceed the full space on SimLex (0.429 vs 0.360) and WordSim (0.678 vs 0.625) and keep 45% of neighbor overlap.
+
+## Round 3, 14 December 2026
+
+Rules in `956fbe0`, names in `5bcc364`, before scoring. ICA on the naming half only. No K has 80% of axes stable at 0.9, so K* = 200 by the count rule (81 stable axes, tied with K = 150; the larger K wins). K = 25–50 are the most stable as a fraction (68–74%) but have fewer stable axes.
+
+At K = 200, 181 axes were named, 81 are stable, and 66 are named, stable, and description-AUC passing. Label AUC passes 127; description AUC passes 144. None of these directions matches a round-2 named axis at absolute cosine 0.8; the closest same-name matches are about 0.70–0.77.
+
+The 66-axis sayable set keeps WordSim at 0.601 against 0.625 for the full space, and beats same-size random controls there. SimLex is 0.303 against 0.360, and 10-NN overlap is 0.245, both short of a random subspace. The full 200-axis subspace exceeds the 300-d space on both benchmarks (SimLex 0.446, WordSim 0.694).
+
+Scoring-half norms: gustatory r = +0.612 on cooking (beats every random rotation). Valence r = −0.309 and dominance r = −0.244 on harsh moral judgments, both past the rotation null. Concreteness r = −0.239 on that same axis, p = 0.219, not past it.

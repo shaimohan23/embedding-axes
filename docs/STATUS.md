@@ -1,13 +1,11 @@
 # Status
 
-Filtered GloVe 6B pilot, 34,823 words (zipf ≥ 3.25), names frozen in `b1000c4`. Round-2 rules were registered in `14e84bd` before scoring. One embedding, one naming pass, agent names.
+Round 3, 14 December 2026. ICA is fit on the naming half only. No K in {25, 50, 75, 100, 150, 200, 300} has 80% of axes stable at median matched absolute cosine 0.9, so **K\* = 200** by the pre-set count rule (81 stable axes, tied with K = 150). Smaller K is more stable as a fraction (74% at K = 50) but has fewer stable axes. K = 300 on this half is unstable (11/300).
 
-**Stability.** 22/300 ICA axes have median matched absolute cosine ≥ 0.9 across seeds 1–4. The typical matched absolute cosine is 0.64. 21 of 206 named axes are stable. Of the original three correlation-test axes, only ordinal numbers is stable.
+At K = 200 the agent named 181 of 200 axes before scoring. **66** are named, stable, and description-AUC passing (label AUC passes 127; description AUC passes 144). None matches a round-2 named axis at absolute cosine 0.8.
 
-**Naming tests.** Old correlation test: 3/300. New contrast AUC: 149/300 from the label, 147/300 from the description. Unclear axes: 0. The new test is easier because it asks whether the name separates the axis's own extremes from weak words, not whether word-level similarity tracks the whole axis.
+Those 66 axes keep WordSim at 0.601 versus 0.625 for the full space, and beat same-size random controls on WordSim. SimLex is 0.303 versus 0.360, and 10-NN overlap is 0.245; a random subspace does better on both. The full 200-axis subspace beats the 300-d space on SimLex (0.446) and WordSim (0.694).
 
-**Norms.** Best single axis beats 300 random rotations for valence, dominance, and most Lancaster senses (gustatory r = +0.541 on cooking). Concreteness and arousal do not. A linear readout of all axes predicts every norm (cross-validated r 0.52–0.79) far above a shuffled target.
+Gustatory still tracks cooking (r = +0.612, past every random rotation). Valence and dominance track harsh moral judgments and pass the rotation null. Concreteness does not (p = 0.219).
 
-**Coverage.** 21 named-and-stable axes: 4.7% of 10-NN overlap, SimLex 0.151 vs 0.360 for the full space, WordSim 0.340 vs 0.625. A random subspace of the same size does better. 147 description-passing axes: 45% of neighbor overlap, and SimLex and WordSim above the full space.
-
-Details: `docs/experiments.md`. Numbers: `data/results/`.
+Details: `docs/experiments.md`. Numbers: `data/results/k_sweep.json`, `data/results/kstar_scores.json`.
