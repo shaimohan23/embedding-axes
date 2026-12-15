@@ -420,3 +420,77 @@ The batch packs the number of axes per request, among 1, 5, and 10, that minimiz
 When names exist, scoring is the round-4 contrast on the scoring half: label-only and description-only, the same two nulls, BH-FDR 0.05. GloVe uses its own full vocabulary. Word2vec and fastText use the shared scoring half and that model's K=50 scores. Norms are the round-4 rotation-null check, 300 rotations, seed 0, on that scoring half. The scorer reads the names file and refuses to run if its hash does not match the naming-half word list. `finish --names-only` writes the names and stops, so they can be committed before `score`.
 
 **C. Robustness.** Two descriptive checks, neither of which changes K* or the names. An alternate 50/50 split of the 34,823 words, seed 1, is refit with K=50 FastICA (seed 0, tolerance 1e-4, 500 iterations) on its naming half. Hungarian absolute correlation of scores on all 34,823 words is the match to the existing basis. Separately, words with wordfreq zipf at least 4.0 are kept, the existing naming half is restricted to those words, and K=50 is refit if at least 2,000 naming words remain. The match is on that reduced naming half. For both, report the median absolute correlation and how many of the 16 named, stable, description-passing axes have matched absolute correlation at least 0.8.
+
+### Round 5 results (15 December 2026)
+
+**Alignment.** Orthogonal Procrustes, fit on the 10,268 shared naming words, does not make the full 300-dimensional spaces coincide. The relative residual is 0.794 for word2vec and 0.845 for fastText. A best scale on top of the rotation only moves those residuals to 0.779 and 0.789, so the gap is not a difference in vector length. The K=50 directions still transfer. Round 4's independent ICAs matched at median absolute correlation 0.406 (word2vec) and 0.398 (fastText). The same GloVe axis, scored in the aligned space, has median absolute correlation 0.810 on the word2vec naming half and 0.805 on its scoring half, and 0.790 and 0.783 for fastText. A random orthogonal map gives median scoring-half absolute correlation 0.049 and 0.048.
+
+| | word2vec | fastText |
+| --- | ---: | ---: |
+| Round-4 independent-ICA median absolute correlation | 0.406 | 0.398 |
+| After alignment, naming half | 0.810 | 0.790 |
+| After alignment, scoring half | 0.805 | 0.783 |
+| Named axes, scoring-half median | 0.807 | 0.786 |
+| Named axes, mean top-20 overlap | 0.499 | 0.508 |
+| Named axes passing label AUC | 29 / 46 | 23 / 46 |
+| Named axes passing description AUC | 34 / 46 | 31 / 46 |
+| Random maps, mean median absolute correlation | 0.049 | 0.048 |
+| Random maps, mean top-20 overlap | 0.003 | 0.002 |
+| Random maps, mean description passes (maximum) | 0 (0) | 0 (0) |
+
+Every named axis has scoring-half absolute correlation at least 0.656 in word2vec and 0.696 in fastText. Forty-five of 46 named axes are at or above 0.7 in word2vec, and 44 of 46 in fastText. None reaches 0.9. Cooking, the one round-4 universal axis, transfers at 0.863 (word2vec, top-20 overlap 0.40) and 0.830 (fastText, overlap 0.50), and its description passes in both. The description failures are concentrated on form-like and name-like axes: ordinals, cardinals, hyphenated compounds, durations, grammar, foreign-born labels, and English female names (word2vec overlap 0.10). Their scores still correlate; the held-out extremes in the other model are not the words the English label points at.
+
+| # | Label | word2vec abs r | word2vec top-20 | word2vec description | fastText abs r | fastText top-20 | fastText description |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| 0 | US sports teams | 0.722 | 0.20 | pass | 0.711 | 0.45 | pass |
+| 1 | roads and directions | 0.791 | 0.45 | pass | 0.798 | 0.40 | fail |
+| 2 | naval and air forces | 0.794 | 0.50 | pass | 0.781 | 0.40 | pass |
+| 3 | automobiles | 0.779 | 0.55 | pass | 0.759 | 0.60 | pass |
+| 4 | Britain | 0.656 | 0.25 | fail | 0.696 | 0.55 | pass |
+| 5 | grammar and word classes | 0.752 | 0.60 | fail | 0.736 | 0.30 | fail |
+| 6 | clothing | 0.848 | 0.55 | pass | 0.823 | 0.55 | pass |
+| 7 | scholarly publications | 0.840 | 0.65 | pass | 0.828 | 0.60 | pass |
+| 8 | Spanish-language names | 0.721 | 0.45 | fail | 0.698 | 0.40 | pass |
+| 9 | personal virtues | 0.849 | 0.75 | pass | 0.830 | 0.65 | pass |
+| 10 | cardinal numbers | 0.750 | 0.35 | fail | 0.704 | 0.30 | fail |
+| 11 | mathematics | 0.809 | 0.55 | pass | 0.790 | 0.50 | pass |
+| 12 | sports scoring | 0.766 | 0.50 | fail | 0.767 | 0.40 | fail |
+| 14 | hyphenated compound modifiers | 0.705 | 0.30 | fail | 0.702 | 0.40 | fail |
+| 15 | festivals and exhibitions | 0.839 | 0.35 | fail | 0.804 | 0.50 | fail |
+| 16 | criminal law | 0.858 | 0.75 | pass | 0.826 | 0.70 | pass |
+| 17 | waste and sanitation | 0.827 | 0.55 | pass | 0.808 | 0.60 | pass |
+| 18 | superlatives | 0.765 | 0.60 | pass | 0.762 | 0.70 | pass |
+| 19 | body parts | 0.846 | 0.45 | pass | 0.813 | 0.50 | pass |
+| 20 | foreign-born people | 0.728 | 0.45 | fail | 0.721 | 0.55 | fail |
+| 21 | militants and insurgency | 0.827 | 0.30 | pass | 0.789 | 0.40 | pass |
+| 22 | chemistry | 0.847 | 0.45 | pass | 0.826 | 0.60 | pass |
+| 23 | buildings | 0.817 | 0.55 | pass | 0.828 | 0.55 | pass |
+| 25 | finance and markets | 0.822 | 0.65 | pass | 0.781 | 0.55 | pass |
+| 26 | regions and territories | 0.797 | 0.40 | pass | 0.786 | 0.45 | fail |
+| 27 | English female given names | 0.721 | 0.10 | fail | 0.764 | 0.20 | fail |
+| 28 | championships and playoffs | 0.778 | 0.55 | pass | 0.762 | 0.50 | pass |
+| 29 | elections and political parties | 0.771 | 0.55 | pass | 0.732 | 0.55 | pass |
+| 30 | animals | 0.828 | 0.55 | pass | 0.820 | 0.50 | pass |
+| 31 | leisure and hospitality | 0.836 | 0.55 | pass | 0.772 | 0.55 | pass |
+| 32 | television | 0.760 | 0.65 | pass | 0.763 | 0.60 | pass |
+| 33 | crowd reactions | 0.821 | 0.65 | pass | 0.776 | 0.70 | pass |
+| 34 | popular music | 0.742 | 0.55 | pass | 0.752 | 0.55 | fail |
+| 35 | religion | 0.822 | 0.45 | pass | 0.810 | 0.55 | pass |
+| 36 | education | 0.803 | 0.70 | pass | 0.802 | 0.60 | pass |
+| 37 | political ideologies | 0.808 | 0.60 | pass | 0.786 | 0.65 | pass |
+| 38 | crises and turmoil | 0.873 | 0.55 | pass | 0.844 | 0.60 | pass |
+| 39 | diseases | 0.874 | 0.65 | pass | 0.819 | 0.55 | pass |
+| 40 | emphatic judgments | 0.853 | 0.45 | pass | 0.764 | 0.50 | pass |
+| 41 | durations of time | 0.763 | 0.40 | fail | 0.776 | 0.35 | fail |
+| 43 | cooking | 0.863 | 0.40 | pass | 0.830 | 0.50 | pass |
+| 44 | ordinal numbers | 0.714 | 0.25 | fail | 0.700 | 0.45 | fail |
+| 45 | style and technique | 0.806 | 0.65 | pass | 0.801 | 0.45 | fail |
+| 46 | smartphones and software | 0.788 | 0.40 | pass | 0.794 | 0.35 | pass |
+| 48 | statistical rates | 0.851 | 0.50 | fail | 0.826 | 0.50 | fail |
+| 49 | laws and sanctions | 0.859 | 0.65 | pass | 0.827 | 0.55 | fail |
+
+**LLM batch, not yet run.** `prepare` wrote 70 requests covering 350 naming tasks and 350 intrusion tasks, ten axes per request. The no-cache batch estimate for `claude-sonnet-5-5` is $0.255 at the expected output length (80,331 input tokens, 35,000 output tokens) and $0.570 if every request uses its full output cap. A 70% cache-hit estimate on the shared instructions is $0.230. Sending one axis per request would be 700 requests and $0.626. No API call has been made.
+
+**Robustness.** A second split, seed 1, recovers the existing K=50 basis at median absolute correlation 0.856. Thirty of 50 axes match at 0.8 or above, including 11 of the 16 named, stable, description-passing axes. The five that fall short are waste and sanitation (0.444), elections and political parties (0.506), finance and markets (0.693), statistical rates (0.740), and leisure and hospitality (0.747). Restricting to zipf at least 4.0 leaves 17,297 words and 8,670 naming words. The refit matches at median absolute correlation 0.684, with 12 of 50 axes at 0.8 or above and 4 of the 16 passing axes (personal virtues, popular music, diseases, cooking).
+
+**Caveats.** The Procrustes residual shows that one rotation does not align the ambient spaces; the high transferred correlations are about these 50 directions. Description AUC still uses naming-half examples inside the label text. The name test on the other model uses that model's own cosines, so a pass means the GloVe name tracks extremes of the transferred axis, not that the other model's own ICA found the same component. Intrusion items and the LLM prompts have not been sent. The zipf-4 refit drops the less frequent half of the vocabulary, which is a harder change than a new split of the same words.

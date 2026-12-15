@@ -55,3 +55,9 @@ Rules in `76783ad`, names in `54c8c8d`, before scoring. The existing K=50 naming
 Only education splits into two K=200 axes at absolute correlation 0.5. The median best match is 0.493 and the median second match is 0.308, so a K=50 axis is not a bundle of several K=200 axes.
 
 On the 20,579 words shared with word2vec Google News and fastText wiki-news, K=50 stays about as stable in each model (33 to 37 axes). One axis clears absolute correlation 0.7 on all three pairs: cooking. Rotations of the score space produce none. The Fisher tests were pre-registered and, with a single universal axis, do not show a higher pass rate. Gustatory and olfactory track cooking. Concreteness, valence, and dominance do not beat the rotation null at this K.
+
+## Round 5, 15 December 2026
+
+Rules in `a04dff3`, before these scores. Orthogonal Procrustes on the shared naming half leaves a relative residual of 0.794 (word2vec) and 0.845 (fastText), so one rotation does not line the ambient spaces up. The K=50 GloVe directions still transfer: scoring-half median absolute correlation 0.805 and 0.783, against 0.406 and 0.398 for the round-4 independent ICAs and about 0.05 for a random orthogonal map. Mean top-20 overlap is about 0.50, against about 0.002 for random maps. The existing names pass description AUC for 34 of 46 named axes in word2vec and 31 of 46 in fastText. Random maps pass none.
+
+The naming batch is prepared as 70 requests and has not been sent. The no-cache estimate is $0.26. A second split of the same vocabulary recovers the basis at median absolute correlation 0.856, with 11 of the 16 passing axes at 0.8 or above. Keeping only zipf 4.0 and refitting drops that median to 0.684.

@@ -1,13 +1,7 @@
 # Status
 
-Round 4, 14 December 2026. K = 50 is the stable GloVe size from the sweep: 37/50 axes stable at median matched absolute cosine 0.9, median match 0.980. The agent named 46 of 50 axes before scoring. **16** are named, stable, and description-AUC passing.
+Round 5, 15 December 2026. A naming-half Procrustes map does not make the full spaces coincide (relative residual 0.794 for word2vec and 0.845 for fastText). It does transfer GloVe's K=50 axes. Scoring-half median absolute correlation is **0.805** in word2vec and **0.783** in fastText, against 0.406 and 0.398 for round 4's independently fit ICAs, and against about 0.05 for a random rotation. Description AUC for the existing names passes for 34 of 46 named axes in word2vec and 31 of 46 in fastText. No random map produced a pass.
 
-Those 16 axes keep WordSim at 0.486 versus 0.625 for the full space, and SimLex at 0.249 versus 0.360, and they beat same-size random controls on neighbors, SimLex, and WordSim. The full 50-axis subspace keeps 89% of SimLex and matches WordSim (0.631 versus 0.625).
+The LLM batch is prepared and not submitted: 70 requests, estimated $0.26 for `claude-sonnet-5-5` before cache hits. A second data split recovers the K=50 basis at median absolute correlation 0.856 (11 of 16 passing axes at 0.8 or above). A zipf-4 refit matches at 0.684.
 
-They do not split into the K = 200 axes. Under the pre-set rule, only education has two K = 200 children. The median best match is 0.493 and the median second match is 0.308.
-
-On the 20,579 words present in GloVe, word2vec, and fastText, K = 50 is stable in each model (33–37 axes at 0.9). **One axis is universal at absolute correlation 0.7 on every side of the triangle: cooking.** A rotation null produces none. With one such axis, the pre-set tests do not show that universal axes are more often nameable.
-
-Gustatory and olfactory track cooking and beat the rotation null. Concreteness, valence, and dominance do not, at this K.
-
-Details: `docs/experiments.md`. Numbers: `data/results/k50_scores.json`, `data/results/cross_model.json`.
+Details: `docs/experiments.md`. Numbers: `data/results/alignment.json`, `data/results/robustness.json`.
