@@ -9,6 +9,7 @@ from embaxes.bases import (
     fit_ica,
     fit_sparse_dictionary,
     orient_by_positive_skew,
+    orthogonal_align,
     pca_varimax,
     varimax,
     varimax_criterion,
@@ -28,8 +29,21 @@ def test_scripts_parse():
         "07_k50_naming_words.py",
         "08_k50_score.py",
         "09_cross_model.py",
+        "10_alignment.py",
+        "11_robustness.py",
+        "llm_name_batch.py",
     ):
         py_compile.compile(str(root / name), doraise=True)
+
+
+def test_orthogonal_align_recovers_a_rotation():
+    rng = np.random.default_rng(0)
+    source = rng.normal(size=(30, 6))
+    rotation, _ = np.linalg.qr(rng.normal(size=(6, 6)))
+    target = source @ rotation
+    recovered = orthogonal_align(source, target)
+    assert np.allclose(source @ recovered, target, atol=1e-8)
+    assert np.allclose(recovered.T @ recovered, np.eye(6), atol=1e-8)
 
 
 def test_positive_skew_flips_a_long_left_tail():

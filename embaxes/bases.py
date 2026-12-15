@@ -15,6 +15,7 @@ fits with ``embaxes.validate.match_components``, which ignores both.
 from __future__ import annotations
 
 import numpy as np
+from scipy.linalg import orthogonal_procrustes
 from scipy.stats import skew
 from sklearn.decomposition import PCA, FastICA, MiniBatchDictionaryLearning
 
@@ -211,3 +212,21 @@ def orient_by_positive_skew(scores: np.ndarray, sample_idx: np.ndarray | None = 
     signs = np.ones(matrix.shape[1], dtype=np.float64)
     signs[np.isfinite(skewness) & (skewness < 0)] = -1.0
     return matrix * signs, signs, skewness
+
+
+def orthogonal_align(source: np.ndarray, target: np.ndarray) -> np.ndarray:
+    """Orthogonal matrix ``R`` with ``source @ R`` as close as possible to ``target``.
+
+    Both arrays are ``(n_words, dim)``. Rows are corresponding words. ``R`` may
+    have determinant -1; scipy's Procrustes solution allows a reflection.
+    The two matrices must already be translated the way the caller wants.
+    """
+
+    left = np.asarray(source, dtype=np.float64)
+    right = np.asarray(target, dtype=np.float64)
+    if left.ndim != 2 or left.shape != right.shape:
+        raise ValueError("source and target must have the same shape (n_words, dim)")
+    if left.shape[0] < left.shape[1]:
+        raise ValueError("need at least as many words as dimensions")
+    rotation, _scale = orthogonal_procrustes(left, right)
+    return np.asarray(rotation, dtype=np.float64)
